@@ -85,6 +85,33 @@ export default function FormularioCalificar({
   const [error, setError] = useState("");
   const [enviado, setEnviado] = useState(false);
   const [conectando, setConectando] = useState(false);
+  // Navegador interno de WhatsApp/Facebook/Instagram: el login con Google o
+  // Facebook sale de ahí (a la app de Facebook o al navegador del celular) y
+  // vuelve a otro navegador sin la sesión a medio hacer, y Clerk responde
+  // "Solicitud no autorizada" (authorization_invalid). Se avisa antes y se
+  // ofrece abrir el enlace en el navegador. null | "android" | "ios"
+  const [appInterna, setAppInterna] = useState(null);
+  const [enlaceCopiado, setEnlaceCopiado] = useState(false);
+  useEffect(() => {
+    const ua = navigator.userAgent || "";
+    if (!/FBAN|FBAV|FB_IAB|FBIOS|Instagram|WhatsApp|Line\/|Snapchat|TikTok|musical_ly|; wv\)/i.test(ua)) return;
+    setAppInterna(/iPhone|iPad|iPod/i.test(ua) ? "ios" : "android");
+  }, []);
+
+  const abrirEnNavegador = () => {
+    guardarBorrador();
+    const { host, pathname, search, href } = window.location;
+    // Sin paquete: Android abre el navegador predeterminado (Chrome, Brave…)
+    window.location.href = `intent://${host}${pathname}${search}#Intent;scheme=https;action=android.intent.action.VIEW;S.browser_fallback_url=${encodeURIComponent(href)};end`;
+  };
+
+  const copiarEnlace = async () => {
+    try {
+      await navigator.clipboard.writeText(window.location.href);
+      setEnlaceCopiado(true);
+      setTimeout(() => setEnlaceCopiado(false), 2500);
+    } catch {}
+  };
 
   const { isLoaded: signInListo, signIn } = useSignIn();
   const { isLoaded: userListo, isSignedIn, user } = useUser();
@@ -458,6 +485,34 @@ export default function FormularioCalificar({
               Para calificar, entra con un toque. Tu foto y tu nombre aparecerán
               junto a tu comentario.
             </p>
+            {appInterna && (
+              <div className="mb-3 rounded-lg border border-amber-300 bg-amber-50 dark:bg-amber-900/30 dark:border-amber-700 p-3 text-sm text-amber-900 dark:text-amber-100">
+                <p className="font-semibold mb-1">Abre esta página en tu navegador</p>
+                <p className="mb-2">
+                  {appInterna === "ios"
+                    ? "Desde WhatsApp o Facebook el inicio de sesión puede fallar. Toca los tres puntos o el ícono de compartir y elige «Abrir en Safari»."
+                    : "Desde WhatsApp o Facebook el inicio de sesión puede fallar. Ábrela en Chrome (o tu navegador) y entra desde ahí."}
+                </p>
+                <div className="flex flex-wrap gap-2">
+                  {appInterna === "android" && (
+                    <button
+                      type="button"
+                      onClick={abrirEnNavegador}
+                      className="bg-amber-600 hover:bg-amber-700 text-white font-semibold px-3 py-2 rounded-lg"
+                    >
+                      Abrir en el navegador
+                    </button>
+                  )}
+                  <button
+                    type="button"
+                    onClick={copiarEnlace}
+                    className="border border-amber-400 font-semibold px-3 py-2 rounded-lg"
+                  >
+                    {enlaceCopiado ? "Enlace copiado" : "Copiar enlace"}
+                  </button>
+                </div>
+              </div>
+            )}
             <div className="grid grid-cols-1 gap-2">
               {facebookDisponible && (
                 <button
