@@ -866,6 +866,189 @@
   }
 }
 
+/* ── Clima ───────────────────────────────────────────────────────────────── */
+
+.climaSection {
+  max-width: 1200px;
+  margin: 48px auto 0;
+  padding: 0 20px;
+}
+
+.climaCard {
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 16px;
+  padding: 20px;
+  color: #1f2937;
+}
+
+.climaAhora {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+}
+
+.climaTempWrap {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.climaTemp {
+  font-size: 4rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.climaIconoGrande {
+  width: 52px;
+  height: 52px;
+  color: #2563eb;
+}
+
+.climaDetalle {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  text-align: right;
+  color: #4b5563;
+
+  strong {
+    color: #111827;
+    font-size: 1.2rem;
+  }
+
+  @media (max-width: 480px) {
+    text-align: left;
+  }
+}
+
+.climaDatos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  justify-content: flex-end;
+  font-size: 0.9rem;
+
+  span {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  svg {
+    color: #2563eb;
+  }
+
+  @media (max-width: 480px) {
+    justify-content: flex-start;
+  }
+}
+
+.climaHoras,
+.climaDias {
+  list-style: none;
+  margin: 20px 0 0;
+  padding: 0 0 6px;
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: thin;
+
+  li {
+    flex: 0 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    color: #6b7280;
+  }
+}
+
+.climaHoras li {
+  min-width: 54px;
+}
+
+.climaDias li {
+  min-width: 78px;
+  padding: 10px 6px;
+  border-radius: 12px;
+  background: #f3f4f6;
+}
+
+.climaHoraTemp {
+  font-weight: 600;
+  color: #111827;
+}
+
+.climaProb {
+  min-height: 1.1em;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #2563eb;
+}
+
+.climaHora,
+.climaDiaNombre {
+  font-size: 0.85rem;
+}
+
+.climaMaxMin {
+  font-weight: 600;
+  color: #111827;
+
+  span {
+    font-weight: 400;
+    color: #6b7280;
+  }
+}
+
+.climaFuente {
+  margin: 14px 0 0;
+  font-size: 0.8rem;
+  color: #6b7280;
+}
+
+.climaMapa {
+  margin-top: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+
+  iframe {
+    width: 100%;
+    height: 420px;
+    border: 0;
+    border-radius: 12px;
+  }
+}
+
+.climaBoton {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  border: 0;
+  background: #2563eb;
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+
+  &:hover {
+    background: #1d4ed8;
+  }
+}
+
+.climaLink {
+  font-size: 0.85rem;
+  color: #2563eb;
+  text-decoration: underline;
+}
+
 /* Modo oscuro */
 :global(.dark) {
   .container {
@@ -920,6 +1103,37 @@
     background: #2d3748;
     border-color: #4a5568;
     color: #e2e8f0;
+  }
+
+  .climaCard {
+    background: #2d3748;
+    border-color: #4a5568;
+    color: #e2e8f0;
+  }
+
+  .climaDetalle,
+  .climaHoras li,
+  .climaFuente,
+  .climaMaxMin span {
+    color: #cbd5e0;
+  }
+
+  .climaDetalle strong,
+  .climaHoraTemp,
+  .climaMaxMin {
+    color: #f7fafc;
+  }
+
+  .climaDias li {
+    background: #1a202c;
+    color: #cbd5e0;
+  }
+
+  .climaProb,
+  .climaLink,
+  .climaIconoGrande,
+  .climaDatos svg {
+    color: #60a5fa;
   }
 
   .lugarCerrar {

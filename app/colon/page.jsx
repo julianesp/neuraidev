@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import styles from "./Colon.module.scss";
 import LugaresColon from "./LugaresColon";
+import ClimaColon from "./ClimaColon";
 
 export default function ColonPage() {
   const [config, setConfig] = useState(null);
@@ -63,6 +64,9 @@ export default function ColonPage() {
 
       {/* Lugares: parque, termales, iglesia… */}
       <LugaresColon lugaresDb={lugaresDb} media={media} onCambio={cargar} />
+
+      {/* Clima (modelo ECMWF, el de Windy) */}
+      <ClimaColon />
 
       {/* Grid de eventos */}
       <section className={styles.eventosSection}>
