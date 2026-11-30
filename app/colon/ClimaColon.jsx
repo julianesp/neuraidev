@@ -72,13 +72,25 @@ export default function ClimaColon() {
       .catch(() => setError(true));
   }, []);
 
+  // Acceso directo desde el inicio (/colon#clima): los lugares de arriba
+  // cargan después, así que se vuelve a bajar a la sección cuando hay datos.
+  useEffect(() => {
+    if (clima && window.location.hash === "#clima") {
+      const t = setTimeout(
+        () => document.getElementById("clima")?.scrollIntoView({ behavior: "smooth" }),
+        400
+      );
+      return () => clearTimeout(t);
+    }
+  }, [clima]);
+
   if (error) return null; // si falla, la página sigue sin la sección
 
   const actual = clima?.actual;
   const { texto, Icono } = describir(actual?.codigo ?? 3);
 
   return (
-    <section className={styles.climaSection} aria-labelledby="clima-titulo">
+    <section id="clima" className={styles.climaSection} aria-labelledby="clima-titulo">
       <h2 id="clima-titulo" className={styles.eventosTitulo}>
         Clima en Colón
       </h2>

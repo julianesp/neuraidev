@@ -703,6 +703,12 @@ export default function Inicio() {
               >
                 <span>📌</span> Cómo llegar
               </a>
+              <Link
+                href="/colon#clima"
+                className="inline-flex items-center justify-center gap-2 border-2 border-blue-600 text-blue-600 hover:bg-blue-50 dark:border-blue-400 dark:text-blue-400 dark:hover:bg-gray-800 font-semibold py-3 px-6 rounded-xl transition-colors"
+              >
+                <span>⛅</span> Clima en Colón
+              </Link>
             </div>
           </div>
         </div>
