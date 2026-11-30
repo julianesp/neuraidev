@@ -159,6 +159,20 @@ export default function ClimaColon() {
               Modelo europeo {clima.modelo} (el mismo de Windy), ajustado a la
               altura del pueblo. En montaña la lluvia es muy local: para las
               próximas 1–2 horas mira el radar.
+              <br />
+              Datos:{" "}
+              <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">
+                Open-Meteo.com
+              </a>{" "}
+              y ECMWF, licencia{" "}
+              <a
+                href="https://creativecommons.org/licenses/by/4.0/deed.es"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                CC BY 4.0
+              </a>
+              .
             </p>
           </>
         )}
