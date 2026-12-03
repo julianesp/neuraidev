@@ -5,7 +5,6 @@
  * (este módulo es el CSS compilado sin el @charset ni el comentario de cabecera).
  * Todo se dibuja dentro de un círculo de 1em; el tamaño lo da --logo-size.
  */
-
 .logo {
   position: relative;
   display: inline-block;
@@ -142,24 +141,24 @@
 }
 
 .hair {
-  left: 0.15em;
+  left: 0.14em;
   top: 0.04em;
-  width: 0.49em;
+  width: 0.66em;
   height: 0.27em;
   background: radial-gradient(circle at 14% 46%, #252525 0 5%, transparent 7%), radial-gradient(circle at 28% 24%, #252525 0 5.5%, transparent 7.5%), radial-gradient(circle at 44% 40%, #252525 0 5%, transparent 7%), radial-gradient(circle at 58% 20%, #252525 0 5.5%, transparent 7.5%), radial-gradient(circle at 72% 38%, #252525 0 5%, transparent 7%), radial-gradient(circle at 36% 62%, #252525 0 4.5%, transparent 6.5%), radial-gradient(circle at 64% 58%, #252525 0 4.5%, transparent 6.5%), radial-gradient(ellipse 42% 28% at 42% 26%, #3a3a3a, transparent), #141414;
   border: 0.018em solid #0a0a0a;
-  border-radius: 38% 62% 46% 40%/74% 70% 46% 40%;
+  border-radius: 34% 50% 34% 36%/74% 72% 36% 40%;
   z-index: 8;
 }
 .hair::before {
   content: "";
   position: absolute;
-  left: 5%;
-  top: 62%;
-  width: 11%;
-  height: 62%;
+  left: 6%;
+  top: 52%;
+  width: 12%;
+  height: 104%;
   background: #141414;
-  border-radius: 20% 0 55% 55%/10% 0 70% 60%;
+  border-radius: 20% 0 50% 50%/8% 0 60% 50%;
 }
 .hair::after {
   content: "";
@@ -174,13 +173,12 @@
 }
 
 .tuft {
-  left: 0.42em;
-  top: 0.15em;
-  width: 0.1em;
-  height: 0.09em;
+  left: 0.71em;
+  top: 0.17em;
+  width: 0.07em;
+  height: 0.19em;
   background: #141414;
-  border-radius: 20% 80% 60% 40%/30% 70% 50% 70%;
-  transform: rotate(18deg);
+  border-radius: 0 0 50% 50%/0 0 60% 60%;
   z-index: 8;
 }
 
@@ -315,7 +313,7 @@
 }
 
 .mouthR, .mouthH {
-  top: 71.5%;
+  top: 77%;
   height: 8%;
   z-index: 6;
 }
