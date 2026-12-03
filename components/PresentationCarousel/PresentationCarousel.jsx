@@ -120,7 +120,6 @@ const PresentationCarousel = () => {
                   priority={index === 0}
                   quality={85}
                   sizes="100vw"
-                  unoptimized
                 />
                 <div className={styles.overlay}></div>
               </div>

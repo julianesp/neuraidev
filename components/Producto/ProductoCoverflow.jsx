@@ -5,6 +5,7 @@ import { motion, useReducedMotion } from "framer-motion";
 import Link from "next/link";
 import styles from "./ProductoCoverflow.module.scss";
 import useGiro360 from "@/hooks/useGiro360";
+import { cloudflareImageUrl } from "@/lib/imageLoader";
 
 // Curva ease-out fuerte (mismo lenguaje que el coverflow de tecnico-sistemas).
 const EASE_OUT = [0.23, 1, 0.32, 1];
@@ -168,7 +169,7 @@ export default function ProductoCoverflow({
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src={getImagen(producto)}
+                src={cloudflareImageUrl(getImagen(producto), { width: 640, quality: 75 })}
                 alt={esCentro ? "" : ""}
                 loading="lazy"
                 draggable={false}

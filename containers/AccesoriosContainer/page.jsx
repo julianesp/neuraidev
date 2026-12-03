@@ -902,13 +902,7 @@ const AccesoriosContainer = ({
                               onError={() =>
                                 handleImageError(`main-${index}`, imagenUrl)
                               }
-                              unoptimized={
-                                imagenUrl &&
-                                typeof imagenUrl === "string" &&
-                                (imagenUrl.includes("firebasestorage.googleapis.com") ||
-                                  imagenUrl.includes("r2.dev") ||
-                                  imagenUrl.includes("images.neurai.dev"))
-                              }
+                              unoptimized={typeof imagenUrl === "string" && imagenUrl.includes("firebasestorage.googleapis.com")}
                             />
                           ) : (
                             <div className="flex flex-col items-center justify-center h-full bg-slate-100/40 backdrop-blur-sm rounded-lg">
@@ -939,7 +933,7 @@ const AccesoriosContainer = ({
                           sizes="(max-width: 768px) 100vw, 50vw"
                           className="rounded-lg object-cover"
                           priority
-                          unoptimized={typeof imagenPrincipal === "string" && (imagenPrincipal.includes("r2.dev") || imagenPrincipal.includes("images.neurai.dev"))}
+                          unoptimized={false}
                           onError={() => handleImageError("principal")}
                         />
                       ) : (
@@ -1384,7 +1378,7 @@ const AccesoriosContainer = ({
                               priority={false}
                               loading="lazy"
                               quality={85}
-                              unoptimized={typeof itemImageUrl === "string" && (itemImageUrl.includes("r2.dev") || itemImageUrl.includes("images.neurai.dev"))}
+                              unoptimized={false}
                             />
                           ) : (
                             <div className="flex items-center justify-center h-full bg-gray-200">
@@ -1555,13 +1549,7 @@ const AccesoriosContainer = ({
                                 height: "auto",
                                 minHeight: "300px",
                               }}
-                              unoptimized={
-                                imagenUrl &&
-                                typeof imagenUrl === "string" &&
-                                (imagenUrl.includes("firebasestorage.googleapis.com") ||
-                                  imagenUrl.includes("r2.dev") ||
-                                  imagenUrl.includes("images.neurai.dev"))
-                              }
+                              unoptimized={typeof imagenUrl === "string" && imagenUrl.includes("firebasestorage.googleapis.com")}
                               priority
                             />
                           </div>
@@ -1658,7 +1646,7 @@ const AccesoriosContainer = ({
                         height: "auto",
                         minHeight: "300px",
                       }}
-                      unoptimized={typeof imagenPrincipal === "string" && (imagenPrincipal.includes("r2.dev") || imagenPrincipal.includes("images.neurai.dev"))}
+                      unoptimized={false}
                       priority
                     />
                   ) : (
