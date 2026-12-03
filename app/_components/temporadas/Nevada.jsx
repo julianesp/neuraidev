@@ -14,7 +14,7 @@ const ALTO_NAVBAR = 60;
 // Elementos que van DELANTE de la nieve: se borra el copo donde se solapan.
 // Tarjetas y cajas (clases de Tailwind rounded/shadow), medios y controles:
 const SELECTOR_CAJAS =
-  "img,video,iframe,picture,input,textarea,select,button,table,svg,[role='button'],[class*='rounded'],[class*='shadow']";
+  "img,video,iframe,picture,input,textarea,select,button,table,svg,[role='button'],[class*='rounded'],[class*='shadow'],[style*='background-image'],[class*='bg-cover']";
 const MAX_RECTS = 900;
 const RUTAS_SIN_NIEVE = ["/dashboard", "/admin", "/sign-in", "/sign-up"];
 
@@ -188,7 +188,7 @@ export default function Nevada() {
       document.querySelectorAll(SELECTOR_CAJAS).forEach((el) => {
         if (nuevos.length >= MAX_RECTS || el === canvas) return;
         const r = el.getBoundingClientRect();
-        if (r.width * r.height > vw * vh * 0.45) return;
+        if (r.width * r.height > vw * vh * 0.75) return;
         agregar(r);
       });
 

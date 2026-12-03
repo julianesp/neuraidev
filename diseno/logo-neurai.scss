@@ -405,7 +405,7 @@ $wink-out: 220ms cubic-bezier(0.4, 0, 0.2, 1);
 
 .nose {
   left: 41%;
-  top: 50%;
+  top: 56%;
   width: 10%;
   height: 15%;
   border-left: $line-thin solid $ink;
@@ -414,20 +414,33 @@ $wink-out: 220ms cubic-bezier(0.4, 0, 0.2, 1);
   z-index: 6;
 }
 
-// Boca: una línea de sonrisa que arranca en el centro y sube hacia la derecha.
-// (el span .mouthH ya no se usa y se oculta)
-.logo .mouthH {
-  display: none;
+// Boca: sonrisa solo con labios, simétrica: una mitad en el lado humano y otra
+// en el lado robot, con las puntas hacia arriba.
+%sonrisa {
+  top: 76%;
+  width: 22%;
+  height: 7%;
+  border-bottom: $line-thin solid $ink;
+  z-index: 6;
+}
+
+.mouthH {
+  @extend %sonrisa;
+  left: 28%;
+  border-radius: 0 0 0 100% / 0 0 0 100%;
+  transform-origin: 100% 100%;
+  transition: transform $wink-out;
+
+  @include wink {
+    transform: rotate(4deg); // al guiñar sonríe un poco más de este lado
+    transition: transform $wink-in;
+  }
 }
 
 .mouthR {
+  @extend %sonrisa;
   left: 50%;
-  top: 70%;
-  width: 24%;
-  height: 7%;
-  border-bottom: $line-thin solid $ink;
   border-radius: 0 0 100% 0 / 0 0 100% 0;
-  z-index: 6;
 }
 
 // ---------- Lado robot: ojo ----------
