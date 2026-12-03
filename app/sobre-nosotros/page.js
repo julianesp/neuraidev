@@ -3,6 +3,7 @@
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { FaWhatsapp } from "react-icons/fa";
 
 export default function SobreNosotros() {
   const teamMembers = [
@@ -401,10 +402,7 @@ export default function SobreNosotros() {
                   Dirección
                 </h3>
                 <p className="text-gray-600 dark:text-gray-300">
-                  Mocoa, Putumayo, Colombia
-                </p>
-                <p className="text-sm text-gray-500 dark:text-gray-400 mt-1">
-                  Coordenadas: 1.189785, -76.970495
+                  Barrio Porvenir, Colón, Putumayo, Colombia
                 </p>
               </div>
               <div className="bg-gray-50 dark:bg-gray-800 p-6 rounded-xl shadow-md">
@@ -413,11 +411,17 @@ export default function SobreNosotros() {
                   Horario de atención
                 </h3>
                 <p className="text-gray-600 dark:text-gray-300">
-                  Lunes – Viernes: 8:00 am – 6:00 pm
+                  Preguntar por WhatsApp
                 </p>
-                <p className="text-gray-600 dark:text-gray-300">
-                  Sábado: 8:00 am – 2:00 pm
-                </p>
+                <a
+                  href="https://wa.me/573174503604?text=Hola,%20quisiera%20saber%20el%20horario%20de%20atenci%C3%B3n"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Preguntar el horario por WhatsApp"
+                  className="mt-3 inline-flex h-12 w-12 items-center justify-center rounded-full bg-blue-50 text-blue-600 hover:bg-blue-100 dark:bg-blue-900/40 dark:text-blue-300 dark:hover:bg-blue-900/60 transition-colors"
+                >
+                  <FaWhatsapp size={28} aria-hidden="true" />
+                </a>
               </div>
               <a
                 href="https://www.google.com/maps/dir/?api=1&destination=1.189785,-76.970495"
