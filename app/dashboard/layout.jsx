@@ -33,6 +33,7 @@ import {
   Heart,
   MessageCircle,
   Cookie,
+  Gift,
 } from "lucide-react";
 import { useState, useEffect, createContext, useContext } from "react";
 import AdminGuard from "@/components/auth/AdminGuard";
@@ -148,6 +149,13 @@ export default function DashboardLayout({ children }) {
       href: "/dashboard/calificaciones",
       icon: Star,
       current: pathname?.startsWith("/dashboard/calificaciones"),
+    },
+    {
+      name: "Descuento 15%",
+      href: "/dashboard/descuentos",
+      icon: Gift,
+      current: pathname?.startsWith("/dashboard/descuentos"),
+      badge: "Nuevo",
     },
     {
       name: "Trabajos",

@@ -37,6 +37,7 @@ import VisitasTracker from "@/components/VisitasTracker";
 import LoginTracker from "@/components/LoginTracker/LoginTracker";
 import { SpeedInsights } from "@vercel/speed-insights/next"
 import Nevada from "@/app/_components/temporadas/Nevada";
+import { clerkAppearance, clerkSocialCss } from "@/lib/clerkAppearance";
 import CookieConsent from "@/app/_components/CookieConsent";
 import NotificacionesModal from "@/app/_components/NotificacionesModal";
 
@@ -245,11 +246,14 @@ gtag('consent','update',{analytics_storage:g(m[2]),ad_storage:g(m[3]),ad_user_da
         </head>
 
         <body>
+          {/* Botones de Google/Facebook en dos columnas cuadradas, también en la
+              ventana emergente de «Entrar» */}
+          <style dangerouslySetInnerHTML={{ __html: clerkSocialCss }} />
           <StructuredData />
           <FAQSchema />
           {/* Español para todos los componentes de Clerk (inicio de sesión,
               menú del usuario, verificación…); solo funciona aquí, no por componente */}
-          <ClerkProvider localization={esES}>
+          <ClerkProvider localization={esES} appearance={clerkAppearance}>
             <ThemeProvider attribute="class" defaultTheme="light" enableSystem={false}>
               <TemaPorHora />
               <MinecraftThemeProvider>

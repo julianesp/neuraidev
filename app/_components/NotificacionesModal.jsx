@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
+import { useUser } from "@clerk/nextjs";
 import { Bell, X } from "lucide-react";
 import { EVENTO_CONSENT, leerConsentimiento } from "@/lib/consentimientoCookies";
 
@@ -45,6 +46,23 @@ export default function NotificacionesModal() {
   const [visible, setVisible] = useState(false);
   const [estado, setEstado] = useState("pregunta"); // pregunta | cargando | listo | error
   const botonRef = useRef(null);
+  const { isSignedIn, user } = useUser();
+
+  // Si el navegador ya estaba suscrito y la persona inicia sesión, se liga la
+  // suscripción a su cuenta (permite avisarle de su descuento).
+  useEffect(() => {
+    if (!isSignedIn || typeof window === "undefined" || !("serviceWorker" in navigator)) return;
+    if (!("Notification" in window) || Notification.permission !== "granted") return;
+    navigator.serviceWorker.getRegistration("/sw.js").then(async (reg) => {
+      const sub = await reg?.pushManager.getSubscription();
+      if (!sub) return;
+      fetch("/api/notifications/web/suscribir", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(sub.toJSON()),
+      }).catch(() => {});
+    }).catch(() => {});
+  }, [isSignedIn, user?.id]);
   const enPanel = pathname.startsWith("/dashboard") || pathname.startsWith("/admin") || pathname.startsWith("/sign-");
 
   useEffect(() => {

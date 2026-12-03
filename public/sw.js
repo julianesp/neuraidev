@@ -8,7 +8,9 @@ self.addEventListener("push", (event) => {
     (async () => {
       let aviso = { titulo: "neurai.dev", cuerpo: "Hay novedades en neurai.dev", url: "/" };
       try {
-        const r = await fetch("/api/notifications/web/ultima", { cache: "no-store" });
+        const sub = await self.registration.pushManager.getSubscription();
+        const q = sub ? "?endpoint=" + encodeURIComponent(sub.endpoint) : "";
+        const r = await fetch("/api/notifications/web/ultima" + q, { cache: "no-store" });
         if (r.ok) aviso = await r.json();
       } catch {}
       await self.registration.showNotification(aviso.titulo || "neurai.dev", {
