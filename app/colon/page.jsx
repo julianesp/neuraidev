@@ -5,6 +5,7 @@ import Link from "next/link";
 import styles from "./Colon.module.scss";
 import LugaresColon from "./LugaresColon";
 import ClimaColon from "./ClimaColon";
+import { Eye } from "lucide-react";
 
 export default function ColonPage() {
   const [config, setConfig] = useState(null);
@@ -12,6 +13,8 @@ export default function ColonPage() {
   const [lugaresDb, setLugaresDb] = useState(undefined); // undefined = cargando
   const [media, setMedia] = useState([]);
   const [loading, setLoading] = useState(true);
+  // Visitas de la página: la API solo devuelve el número cuando supera las 50
+  const [visitas, setVisitas] = useState(null);
 
   const cargar = useCallback(
     () =>
@@ -34,6 +37,13 @@ export default function ColonPage() {
   useEffect(() => {
     cargar();
   }, [cargar]);
+
+  useEffect(() => {
+    fetch("/api/colon/visitas")
+      .then((r) => r.json())
+      .then((d) => setVisitas(typeof d.visitas === "number" ? d.visitas : null))
+      .catch(() => {});
+  }, []);
 
   return (
     <main className={styles.container}>
@@ -58,6 +68,12 @@ export default function ColonPage() {
           <h1 className={styles.titulo}>{config?.titulo || "Colón, Putumayo"}</h1>
           {config?.descripcion && (
             <p className={styles.descripcion}>{config.descripcion}</p>
+          )}
+          {visitas !== null && (
+            <p className={styles.visitas} title="Visitas a esta página">
+              <Eye size={15} aria-hidden="true" />
+              <span>{visitas.toLocaleString("es-CO")} visitas</span>
+            </p>
           )}
         </div>
       </div>

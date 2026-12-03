@@ -108,6 +108,21 @@
   line-height: 1.6;
 }
 
+/* Contador público de visitas (solo se muestra pasadas las 50) */
+.visitas {
+  margin-top: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: #eff6ff;
+  color: #1d4ed8;
+  font-size: 0.85rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
 /* ── Grid de eventos ─────────────────────────────────────────────────────── */
 
 .eventosSection {
@@ -1067,6 +1082,11 @@
 
   .descripcion {
     color: #cbd5e0;
+  }
+
+  .visitas {
+    background: #1e3a8a;
+    color: #dbeafe;
   }
 
   .eventosTitulo {
