@@ -1,11 +1,11 @@
 "use client";
 
 import React, { useEffect, useState, useRef } from "react";
+import MapaBajoDemanda from "@/app/_components/MapaBajoDemanda";
 import dynamic from "next/dynamic";
 import Link from "next/link.js";
 import { FaWhatsapp } from "react-icons/fa";
 import styles from "./Home.module.scss";
-import Script from "next/script";
 import PresentationCarousel from "@/components/PresentationCarousel/PresentationCarousel";
 import OfertasBanner from "@/components/OfertasBanner/OfertasBanner";
 import NotificationsBanner from "@/components/NotificationsBanner";
@@ -257,19 +257,6 @@ export default function Inicio() {
 
   return (
     <>
-      <Script
-        id="facebook-jssdk"
-        src="https://connect.facebook.net/es_ES/sdk.js"
-        strategy="lazyOnload"
-        onLoad={() => {
-          window.FB?.init({
-            appId: process.env.NEXT_PUBLIC_FACEBOOK_APP_ID,
-            cookie: true,
-            xfbml: true,
-            version: "v18.0",
-          });
-        }}
-      />
       <div data-pagina
         className={`${styles.container} bg-white text-black dark:bg-gray-800 dark:text-white`}
         style={{
@@ -660,16 +647,7 @@ export default function Inicio() {
           </p>
           <div className="grid md:grid-cols-2 gap-8 items-start">
             <div className="rounded-xl overflow-hidden shadow-lg">
-              <iframe
-                src="https://www.google.com/maps?q=1.189785,-76.970495&z=17&output=embed"
-                width="100%"
-                height="380"
-                style={{ border: 0 }}
-                allowFullScreen
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-                title="Ubicación Neurai.dev"
-              />
+              <MapaBajoDemanda lat={1.189785} lng={-76.970495} titulo="Ubicación de Neurai.dev" />
             </div>
             <div className="flex flex-col gap-6 justify-center">
               <div className="bg-gray-50 dark:bg-gray-800 p-6 rounded-xl shadow-md">

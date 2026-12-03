@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import MapaBajoDemanda from "@/app/_components/MapaBajoDemanda";
 import Image from "@/components/ImagenCF";
 import Link from "next/link";
 import { FaWhatsapp } from "react-icons/fa";
@@ -383,16 +384,7 @@ export default function SobreNosotros() {
           <div className="grid md:grid-cols-2 gap-8 items-start">
             {/* Mapa */}
             <div className="rounded-xl overflow-hidden shadow-lg">
-              <iframe
-                src="https://www.google.com/maps?q=1.189785,-76.970495&z=17&output=embed"
-                width="100%"
-                height="380"
-                style={{ border: 0 }}
-                allowFullScreen
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-                title="Ubicación Neurai.dev"
-              />
+              <MapaBajoDemanda lat={1.189785} lng={-76.970495} titulo="Ubicación de Neurai.dev" />
             </div>
             {/* Info de contacto físico */}
             <div className="flex flex-col gap-6 justify-center">
