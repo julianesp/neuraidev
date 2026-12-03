@@ -129,25 +129,28 @@ $wink-out: 220ms cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 %ear {
-  top: 0.41em;
-  width: 0.09em;
-  height: 0.17em;
+  top: 0.35em;
+  width: 0.105em;
+  height: 0.19em;
   border: $line solid $ink;
   z-index: 2;
 }
 
+// oreja humana: sale hacia afuera, más ancha arriba y en el lóbulo
 .earH {
   @extend %ear;
-  left: 0.155em;
-  background: radial-gradient(ellipse at 65% 50%, $skin-shade 0 30%, $skin 34%);
-  border-radius: 60% 30% 30% 60% / 55% 40% 40% 55%;
+  left: 0.125em;
+  background: radial-gradient(ellipse at 70% 48%, $skin-shade 0 26%, $skin 32%);
+  border-radius: 55% 35% 45% 60% / 38% 32% 62% 62%;
+  transform: rotate(-8deg);
 }
 
 .earR {
   @extend %ear;
-  right: 0.155em;
-  background: radial-gradient(ellipse at 35% 50%, $robot-dark 0 30%, $robot-mid 34%);
-  border-radius: 30% 60% 60% 30% / 40% 55% 55% 40%;
+  right: 0.125em;
+  background: radial-gradient(ellipse at 30% 48%, $robot-dark 0 26%, $robot-mid 32%);
+  border-radius: 35% 55% 60% 45% / 32% 38% 62% 62%;
+  transform: rotate(8deg);
 }
 
 // ---------- Cabeza ----------
@@ -222,67 +225,60 @@ $wink-out: 220ms cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 // ---------- Pelo ----------
+// Cuña que sube de izquierda a derecha, con los mechones inclinados hacia la
+// derecha (dibujo del dueño). Cubre toda la parte alta y deja patillas cortas.
 
 .hair {
   left: 0.14em;
-  top: 0.04em;
-  width: 0.66em;
-  height: 0.27em;
+  top: 0.015em;
+  width: 0.69em;
+  height: 0.31em;
   background:
-    // rizos: brillos pequeños sobre el negro
-    radial-gradient(circle at 14% 46%, $curl 0 5%, transparent 7%),
-    radial-gradient(circle at 28% 24%, $curl 0 5.5%, transparent 7.5%),
-    radial-gradient(circle at 44% 40%, $curl 0 5%, transparent 7%),
-    radial-gradient(circle at 58% 20%, $curl 0 5.5%, transparent 7.5%),
-    radial-gradient(circle at 72% 38%, $curl 0 5%, transparent 7%),
-    radial-gradient(circle at 36% 62%, $curl 0 4.5%, transparent 6.5%),
-    radial-gradient(circle at 64% 58%, $curl 0 4.5%, transparent 6.5%),
-    radial-gradient(ellipse 42% 28% at 42% 26%, #3a3a3a, transparent),
+    // mechones inclinados hacia la derecha
+    repeating-linear-gradient(
+      115deg,
+      transparent 0 1.7%,
+      rgba(84, 84, 84, 0.8) 2% 2.6%,
+      transparent 2.9% 4.4%
+    ),
+    radial-gradient(ellipse 46% 30% at 52% 22%, #343434, transparent),
     $hair;
-  border: $line-thin solid $ink;
-  border-radius: 34% 50% 34% 36% / 74% 72% 36% 40%;
+  clip-path: polygon(
+    0% 80%, 5% 52%, 14% 34%, 28% 16%, 44% 4%, 58% 0%, 72% 6%, 86% 20%, 100% 42%,
+    97% 60%, 91% 76%, 86% 62%, 80% 74%, 73% 58%, 66% 72%, 59% 56%, 52% 70%, 45% 58%,
+    38% 76%, 31% 62%, 24% 84%, 17% 72%, 11% 96%, 4% 90%
+  );
   z-index: 8;
-
-  // patilla izquierda, corta y degradada
-  &::before {
-    content: "";
-    position: absolute;
-    left: 6%;
-    top: 52%;
-    width: 12%;
-    height: 104%;
-    background: $hair;
-    border-radius: 20% 0 50% 50% / 8% 0 60% 50%;
-  }
-
-  // mechones rizados que sobresalen por arriba y por la frente
-  &::after {
-    content: "";
-    position: absolute;
-    left: 14%;
-    top: -9%;
-    width: 22%;
-    height: 40%;
-    border-radius: 50%;
-    background: $hair;
-    box-shadow:
-      0.075em 0.004em 0 0 $hair,
-      0.155em 0.008em 0 -0.004em $hair,
-      0.22em 0.03em 0 -0.008em $hair,
-      -0.01em 0.045em 0 -0.004em $hair,
-      0.15em 0.15em 0 -0.02em $hair;
-  }
 }
 
-// patilla derecha: el pelo también cubre la sien del lado robot
-.tuft {
-  left: 0.71em;
-  top: 0.17em;
-  width: 0.07em;
-  height: 0.19em;
+// (el flequillo va dentado en el propio borde del pelo; el span se oculta)
+.logo .tuft {
+  display: none;
+}
+
+// patillas cortas (dentro de la cabeza)
+.head::before,
+.head::after {
+  content: "";
+  position: absolute;
   background: $hair;
-  border-radius: 0 0 50% 50% / 0 0 60% 60%;
-  z-index: 8;
+  z-index: 5;
+}
+
+.head::before {
+  left: 0;
+  top: 0;
+  width: 10%;
+  height: 46%;
+  border-radius: 0 0 55% 45% / 0 0 100% 100%;
+}
+
+.head::after {
+  right: 0;
+  top: 0;
+  width: 8%;
+  height: 38%;
+  border-radius: 0 0 45% 55% / 0 0 100% 100%;
 }
 
 // ---------- Lado humano (aquí ocurre el guiño) ----------

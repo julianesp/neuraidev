@@ -61,23 +61,25 @@
 }
 
 .earR, .earH {
-  top: 0.41em;
-  width: 0.09em;
-  height: 0.17em;
+  top: 0.35em;
+  width: 0.105em;
+  height: 0.19em;
   border: 0.026em solid #0a0a0a;
   z-index: 2;
 }
 
 .earH {
-  left: 0.155em;
-  background: radial-gradient(ellipse at 65% 50%, #a06d4f 0 30%, #cd9772 34%);
-  border-radius: 60% 30% 30% 60%/55% 40% 40% 55%;
+  left: 0.125em;
+  background: radial-gradient(ellipse at 70% 48%, #a06d4f 0 26%, #cd9772 32%);
+  border-radius: 55% 35% 45% 60%/38% 32% 62% 62%;
+  transform: rotate(-8deg);
 }
 
 .earR {
-  right: 0.155em;
-  background: radial-gradient(ellipse at 35% 50%, #183d66 0 30%, #1f4f80 34%);
-  border-radius: 30% 60% 60% 30%/40% 55% 55% 40%;
+  right: 0.125em;
+  background: radial-gradient(ellipse at 30% 48%, #183d66 0 26%, #1f4f80 32%);
+  border-radius: 35% 55% 60% 45%/32% 38% 62% 62%;
+  transform: rotate(8deg);
 }
 
 .head {
@@ -142,44 +144,40 @@
 
 .hair {
   left: 0.14em;
-  top: 0.04em;
-  width: 0.66em;
-  height: 0.27em;
-  background: radial-gradient(circle at 14% 46%, #252525 0 5%, transparent 7%), radial-gradient(circle at 28% 24%, #252525 0 5.5%, transparent 7.5%), radial-gradient(circle at 44% 40%, #252525 0 5%, transparent 7%), radial-gradient(circle at 58% 20%, #252525 0 5.5%, transparent 7.5%), radial-gradient(circle at 72% 38%, #252525 0 5%, transparent 7%), radial-gradient(circle at 36% 62%, #252525 0 4.5%, transparent 6.5%), radial-gradient(circle at 64% 58%, #252525 0 4.5%, transparent 6.5%), radial-gradient(ellipse 42% 28% at 42% 26%, #3a3a3a, transparent), #141414;
-  border: 0.018em solid #0a0a0a;
-  border-radius: 34% 50% 34% 36%/74% 72% 36% 40%;
+  top: 0.015em;
+  width: 0.69em;
+  height: 0.31em;
+  background: repeating-linear-gradient(115deg, transparent 0 1.7%, rgba(84, 84, 84, 0.8) 2% 2.6%, transparent 2.9% 4.4%), radial-gradient(ellipse 46% 30% at 52% 22%, #343434, transparent), #141414;
+  clip-path: polygon(0% 80%, 5% 52%, 14% 34%, 28% 16%, 44% 4%, 58% 0%, 72% 6%, 86% 20%, 100% 42%, 97% 60%, 91% 76%, 86% 62%, 80% 74%, 73% 58%, 66% 72%, 59% 56%, 52% 70%, 45% 58%, 38% 76%, 31% 62%, 24% 84%, 17% 72%, 11% 96%, 4% 90%);
   z-index: 8;
-}
-.hair::before {
-  content: "";
-  position: absolute;
-  left: 6%;
-  top: 52%;
-  width: 12%;
-  height: 104%;
-  background: #141414;
-  border-radius: 20% 0 50% 50%/8% 0 60% 50%;
-}
-.hair::after {
-  content: "";
-  position: absolute;
-  left: 14%;
-  top: -9%;
-  width: 22%;
-  height: 40%;
-  border-radius: 50%;
-  background: #141414;
-  box-shadow: 0.075em 0.004em 0 0 #141414, 0.155em 0.008em 0 -0.004em #141414, 0.22em 0.03em 0 -0.008em #141414, -0.01em 0.045em 0 -0.004em #141414, 0.15em 0.15em 0 -0.02em #141414;
 }
 
-.tuft {
-  left: 0.71em;
-  top: 0.17em;
-  width: 0.07em;
-  height: 0.19em;
+.logo .tuft {
+  display: none;
+}
+
+.head::before,
+.head::after {
+  content: "";
+  position: absolute;
   background: #141414;
-  border-radius: 0 0 50% 50%/0 0 60% 60%;
-  z-index: 8;
+  z-index: 5;
+}
+
+.head::before {
+  left: 0;
+  top: 0;
+  width: 10%;
+  height: 46%;
+  border-radius: 0 0 55% 45%/0 0 100% 100%;
+}
+
+.head::after {
+  right: 0;
+  top: 0;
+  width: 8%;
+  height: 38%;
+  border-radius: 0 0 45% 55%/0 0 100% 100%;
 }
 
 .brow {
