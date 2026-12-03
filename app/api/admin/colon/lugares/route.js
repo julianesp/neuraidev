@@ -5,6 +5,7 @@ import { isAdminServer } from '@/lib/auth/server-roles';
 import { esPuebloValido } from '@/lib/pueblos';
 import {
   ErrorMedia,
+  aplicarImagenPueblo,
   borrarClavesR2,
   lugarExiste,
   presignarSubida,
@@ -137,6 +138,12 @@ export async function PATCH(request) {
         id,
       ]);
       return NextResponse.json({ ok: true });
+    }
+
+    // Deja una imagen ya subida como portada o foto de perfil del pueblo
+    if (body.accion === 'imagen_pueblo') {
+      const r = await aplicarImagenPueblo(id);
+      return r ? NextResponse.json({ ok: true, ...r }) : err('No es una imagen de portada o perfil', 400);
     }
 
     if (body.accion === 'mover_lugar') {

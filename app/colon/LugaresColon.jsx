@@ -2,7 +2,8 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { SignInButton, useUser } from "@clerk/nextjs";
+import { useUser } from "@clerk/nextjs";
+import IniciarSesionAviso from "./IniciarSesionAviso";
 import { isAdmin } from "@/lib/auth/roles";
 import { lugares as lugaresRespaldo } from "./lugares";
 import {
@@ -472,13 +473,7 @@ function AportarMedia({ lugar, firmado, nombrePueblo }) {
           )}
         </>
       ) : (
-        <div className={styles.adminAcciones}>
-          <SignInButton mode="modal">
-            <button type="button" className={styles.adminBoton}>
-              Inicia sesión para compartir
-            </button>
-          </SignInButton>
-        </div>
+        <IniciarSesionAviso />
       )}
     </div>
   );

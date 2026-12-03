@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { d1Select, d1SelectOne } from '@/lib/db-d1';
 import { esPuebloValido } from '@/lib/pueblos';
+import { asegurarLugarPueblo } from '@/lib/colonMedia';
 
 export const dynamic = 'force-dynamic';
 
@@ -14,11 +15,14 @@ export async function GET(request) {
     const pueblo = esPuebloValido(q) ? q : 'colon';
     const esColon = pueblo === 'colon';
 
-    const config = esColon
-      ? await d1SelectOne(
-          `SELECT id, banner_url, perfil_url, titulo, descripcion FROM colon_config WHERE id = 'colon'`
-        )
-      : null;
+    // Portada y foto de perfil de cada pueblo (id = slug en colon_config)
+    const config = await d1SelectOne(
+      `SELECT id, banner_url, perfil_url, titulo, descripcion FROM colon_config WHERE id = ?`,
+      [pueblo]
+    ).catch(() => null);
+
+    // Cada pueblo siempre tiene «Fotos de <pueblo>» para poder subir contenido
+    if (!esColon) await asegurarLugarPueblo(pueblo).catch(() => {});
 
     const eventos = esColon
       ? await d1Select(

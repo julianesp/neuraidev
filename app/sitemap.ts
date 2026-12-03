@@ -35,6 +35,7 @@ const STATIC_PATHS: { path: string; priority: number }[] = [
   { path: "/ofertas", priority: 0.7 },
   { path: "/clientes", priority: 0.5 },
   { path: "/colon", priority: 0.5 },
+  { path: "/pueblos", priority: 0.5 },
   { path: "/pueblos/sibundoy", priority: 0.4 },
   { path: "/pueblos/santiago", priority: 0.4 },
   { path: "/pueblos/san-francisco", priority: 0.4 },

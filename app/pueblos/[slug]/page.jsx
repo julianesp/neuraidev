@@ -4,15 +4,19 @@ import { useCallback, useEffect, useState } from "react";
 import { useParams } from "next/navigation";
 import styles from "@/app/colon/Colon.module.scss";
 import LugaresColon from "@/app/colon/LugaresColon";
+import ImagenesPueblo from "@/app/colon/ImagenesPueblo";
+import SubirAlPueblo from "@/app/colon/SubirAlPueblo";
 import OtrosPueblos from "@/app/colon/OtrosPueblos";
 import { pueblosPorSlug } from "@/lib/pueblos";
 
-// Página de un pueblo del Alto Putumayo (Sibundoy, Santiago, San Francisco):
-// sus lugares con fotos y vídeos. Los habitantes con sesión pueden compartir los
-// suyos; se publican cuando el administrador los aprueba.
+// Página de un pueblo del Alto Putumayo (Sibundoy, Santiago, San Francisco), con
+// el mismo diseño de /colon: portada, foto de perfil y galería de lugares. Los
+// habitantes con sesión pueden subir contenido; se publica cuando el
+// administrador lo aprueba (el administrador sube directamente).
 export default function PuebloPage() {
   const { slug } = useParams();
   const pueblo = pueblosPorSlug[slug];
+  const [config, setConfig] = useState(null);
   const [lugaresDb, setLugaresDb] = useState(undefined); // undefined = cargando
   const [media, setMedia] = useState([]);
 
@@ -21,6 +25,7 @@ export default function PuebloPage() {
       fetch(`/api/colon?pueblo=${encodeURIComponent(slug)}`, { cache: "no-store" })
         .then((r) => r.json())
         .then((d) => {
+          setConfig(d.config || null);
           setLugaresDb(Array.isArray(d.lugares) ? d.lugares : []);
           setMedia(Array.isArray(d.media) ? d.media : []);
         })
@@ -36,10 +41,32 @@ export default function PuebloPage() {
 
   return (
     <main className={styles.container}>
-      <header className={styles.encabezadoPueblo}>
-        <h1 className={styles.titulo}>{pueblo.nombre}, Putumayo</h1>
-        <p className={styles.descripcion}>{pueblo.descripcion}</p>
-      </header>
+      {/* Portada + foto de perfil */}
+      <div className={styles.header}>
+        <div className={styles.banner}>
+          {config?.banner_url && (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img src={config.banner_url} alt="" />
+          )}
+        </div>
+
+        <div className={styles.perfilWrap}>
+          <div className={styles.perfil}>
+            {config?.perfil_url ? (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img src={config.perfil_url} alt={pueblo.nombre} />
+            ) : (
+              <div className={styles.perfilPlaceholder}>🏞️</div>
+            )}
+          </div>
+          <h1 className={styles.titulo}>{config?.titulo || `${pueblo.nombre}, Putumayo`}</h1>
+          <p className={styles.descripcion}>{config?.descripcion || pueblo.descripcion}</p>
+          <ImagenesPueblo pueblo={pueblo.slug} onCambio={cargar} />
+        </div>
+      </div>
+
+      {/* Botones para subir imágenes y vídeos del pueblo */}
+      <SubirAlPueblo pueblo={pueblo.slug} nombrePueblo={pueblo.nombre} onCambio={cargar} />
 
       <LugaresColon
         lugaresDb={lugaresDb}
@@ -48,12 +75,6 @@ export default function PuebloPage() {
         pueblo={pueblo.slug}
         nombrePueblo={pueblo.nombre}
       />
-
-      {lugaresDb !== undefined && lugaresDb.length === 0 && (
-        <p className={styles.vacio}>
-          Pronto verás aquí los lugares de {pueblo.nombre}. ¿Quieres aportar fotos o vídeos? Escríbenos por WhatsApp.
-        </p>
-      )}
 
       <OtrosPueblos actual={pueblo.slug} />
     </main>

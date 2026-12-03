@@ -2,7 +2,7 @@ import { NextResponse } from 'next/server';
 import { currentUser } from '@clerk/nextjs/server';
 import { d1Select, d1SelectOne, d1Execute } from '@/lib/db-d1';
 import { isAdminServer } from '@/lib/auth/server-roles';
-import { borrarClavesR2 } from '@/lib/colonMedia';
+import { aplicarImagenPueblo, borrarClavesR2 } from '@/lib/colonMedia';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -59,6 +59,8 @@ export async function PATCH(request) {
         r?.o ?? 1,
         fila.id,
       ]);
+      // Si era la portada o la foto de perfil de un pueblo, pasa a ser la actual
+      await aplicarImagenPueblo(fila.id);
       return NextResponse.json({ ok: true });
     }
     if (accion === 'rechazar') {

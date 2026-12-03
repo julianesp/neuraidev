@@ -49,6 +49,9 @@ const Footer = () => {
               <li>
                 <Link href="/directorio">Directorio Putumayo</Link>
               </li>
+              <li>
+                <Link href="/pueblos">Pueblos del Alto Putumayo</Link>
+              </li>
             </ul>
           </div>
 

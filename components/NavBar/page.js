@@ -380,6 +380,16 @@ const NavBar = () => {
 
           <li role="none">
             <Link
+              href="/pueblos"
+              title="Pueblos del Alto Putumayo: Colón, Sibundoy, Santiago y San Francisco"
+              onClick={handleLinkClick}
+            >
+              Pueblos
+            </Link>
+          </li>
+
+          <li role="none">
+            <Link
               href="/sobre-nosotros"
               title="Sobre nosotros"
               onClick={handleLinkClick}
