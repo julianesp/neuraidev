@@ -246,7 +246,7 @@ export default function ChatSoporte() {
           </div>
 
           {/* Contenido */}
-          <div className="flex-1 overflow-y-auto bg-gray-50 p-3 dark:bg-gray-800">
+          <div role="log" aria-live="polite" aria-label="Mensajes del chat" className="flex-1 overflow-y-auto bg-gray-50 p-3 dark:bg-gray-800">
             {vista === "lista" && (
               <div className="space-y-2">
                 {conversaciones.length === 0 && (

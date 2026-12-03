@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Percent, X } from "lucide-react";
 import { fechaColombia } from "@/lib/temporadas";
+import useAtraparFoco from "@/hooks/useAtraparFoco";
 import {
   DESCUENTOS_FECHA,
   claveDia,
@@ -37,6 +38,7 @@ export default function AvisoDescuento() {
   const pathname = usePathname() || "";
   const [descuento, setDescuento] = useState(null);
   const botonRef = useRef(null);
+  const dialogoRef = useRef(null);
   const excluida = RUTAS_SIN_AVISO.some((r) => pathname.startsWith(r));
 
   useEffect(() => {
@@ -61,6 +63,9 @@ export default function AvisoDescuento() {
     setDescuento(null);
   };
 
+  // Debe ir antes del efecto que enfoca el botón: así recuerda dónde estaba el foco
+  useAtraparFoco(dialogoRef, !!descuento);
+
   useEffect(() => {
     if (!descuento) return;
     botonRef.current?.focus();
@@ -82,6 +87,7 @@ export default function AvisoDescuento() {
       onClick={(e) => e.target === e.currentTarget && cerrar()}
     >
       <div
+        ref={dialogoRef}
         role="dialog"
         aria-modal="true"
         aria-labelledby="aviso-desc-titulo"

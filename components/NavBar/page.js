@@ -102,6 +102,25 @@ const NavBar = () => {
     // No hacer nada aquí - el dropdown se cerrará solo cuando el mouse salga completamente
   };
 
+  // Teclado: al enfocar con Tab el menú se abre (escritorio), Escape lo cierra
+  // y al salir el foco del grupo se cierra. El ratón y el táctil siguen igual.
+  const tecladoSubmenu = (abrir, cerrar) => ({
+    onFocus: (e) => {
+      if (window.innerWidth >= 1024 && e.target.matches?.(":focus-visible")) {
+        abrir();
+      }
+    },
+    onBlur: (e) => {
+      if (!e.currentTarget.contains(e.relatedTarget)) cerrar();
+    },
+    onKeyDown: (e) => {
+      if (e.key === "Escape") {
+        cerrar();
+        e.currentTarget.querySelector("a")?.focus();
+      }
+    },
+  });
+
   const handleLinkClick = () => {
     setBurgerOpen(false); // Close the menu when a link is clicked
     setDropdownOpen(false); // Close the dropdown when a link is clicked
@@ -199,6 +218,7 @@ const NavBar = () => {
           <li
             ref={dropdownRef}
             className={styles.dropdownContainer}
+            {...tecladoSubmenu(handleTiendaMouseEnter, () => setDropdownOpen(false))}
             onMouseEnter={handleTiendaMouseEnter}
             onMouseLeave={() => {
               if (window.innerWidth >= 1024) {
@@ -209,6 +229,8 @@ const NavBar = () => {
             <Link
               href="/accesorios"
               title="Ir a la tienda de productos"
+              aria-haspopup="true"
+              aria-expanded={dropdownOpen}
               className={`${styles.dropdown_toggle} ${dropdownOpen ? styles.active : ""}`}
               onClick={(e) => {
                 // Solo prevenir navegación en móvil para toggle
@@ -221,6 +243,7 @@ const NavBar = () => {
               Productos{" "}
               <span
                 className={`${styles.dropdown_arrow} ${dropdownOpen ? styles.rotated : ""}`}
+                aria-hidden="true"
               >
                 ▾
               </span>
@@ -258,6 +281,7 @@ const NavBar = () => {
           <li
             ref={serviciosDropdownRef}
             className={styles.dropdownContainer}
+            {...tecladoSubmenu(handleServiciosMouseEnter, () => setServiciosDropdownOpen(false))}
             onMouseEnter={handleServiciosMouseEnter}
             onMouseLeave={() => {
               if (window.innerWidth >= 1024) {
@@ -268,6 +292,8 @@ const NavBar = () => {
             <Link
               href="/servicios"
               title="Ver servicios profesionales"
+              aria-haspopup="true"
+              aria-expanded={serviciosDropdownOpen}
               className={`${styles.dropdown_toggle} ${serviciosDropdownOpen ? styles.active : ""}`}
               onClick={(e) => {
                 // Solo prevenir navegación en móvil para toggle
@@ -280,6 +306,7 @@ const NavBar = () => {
               Servicios{" "}
               <span
                 className={`${styles.dropdown_arrow} ${serviciosDropdownOpen ? styles.rotated : ""}`}
+                aria-hidden="true"
               >
                 ▾
               </span>

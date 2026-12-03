@@ -124,12 +124,14 @@ export default async function DirectorioPage({ searchParams }) {
         {filtros.abierto && <input type="hidden" name="abierto" value="1" />}
         <input
           name="q"
+          aria-label="Buscar en el directorio"
           defaultValue={filtros.q}
           placeholder="¿Qué buscas? Ej: droguería, hotel, mecánico"
           className="rounded-lg border border-gray-300 bg-white px-3 py-2.5 text-gray-900 placeholder-gray-500 dark:border-gray-700 dark:bg-gray-900 dark:text-white"
         />
         <select
           name="municipio"
+          aria-label="Lugar"
           defaultValue={filtros.municipio}
           className="rounded-lg border border-gray-300 bg-white px-3 py-2.5 text-gray-900 dark:border-gray-700 dark:bg-gray-900 dark:text-white"
         >
@@ -142,6 +144,7 @@ export default async function DirectorioPage({ searchParams }) {
         </select>
         <select
           name="categoria"
+          aria-label="Categoría"
           defaultValue={filtros.categoria}
           className="rounded-lg border border-gray-300 bg-white px-3 py-2.5 text-gray-900 dark:border-gray-700 dark:bg-gray-900 dark:text-white"
         >

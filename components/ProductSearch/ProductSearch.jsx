@@ -63,6 +63,7 @@ export default function ProductSearch() {
       <div className={styles.searchInputWrapper}>
         <input
           type="text"
+          aria-label="Buscar productos"
           placeholder="Buscar productos..."
           value={searchTerm}
           onChange={(e) => handleSearch(e.target.value)}

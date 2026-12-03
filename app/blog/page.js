@@ -283,6 +283,8 @@ export default async function Blog() {
               <form className={styles.newsletterForm}>
                 <input
                   type="email"
+                  aria-label="Correo electrónico"
+                  autoComplete="email"
                   placeholder="Su dirección de correo electrónico"
                   className={styles.newsletterInput}
                 />

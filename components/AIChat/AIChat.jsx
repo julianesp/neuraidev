@@ -240,7 +240,7 @@ export default function AIChat() {
           </div>
 
           {/* Mensajes */}
-          <div className={styles.messagesContainer}>
+          <div className={styles.messagesContainer} role="log" aria-live="polite" aria-label="Conversación con el asistente">
             {messages.map((message, index) => (
               <div
                 key={index}

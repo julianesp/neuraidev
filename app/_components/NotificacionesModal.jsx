@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { useUser } from "@clerk/nextjs";
 import { Bell, X } from "lucide-react";
+import useAtraparFoco from "@/hooks/useAtraparFoco";
 import { EVENTO_CONSENT, leerConsentimiento } from "@/lib/consentimientoCookies";
 
 const CLAVE_AVISO = "neurai_notif_modal"; // "ok" | timestamp de cuando dijo "ahora no"
@@ -46,6 +47,7 @@ export default function NotificacionesModal() {
   const [visible, setVisible] = useState(false);
   const [estado, setEstado] = useState("pregunta"); // pregunta | cargando | listo | error
   const botonRef = useRef(null);
+  const dialogoRef = useRef(null);
   const { isSignedIn, user } = useUser();
 
   // Si el navegador ya estaba suscrito y la persona inicia sesión, se liga la
@@ -91,6 +93,8 @@ export default function NotificacionesModal() {
       window.removeEventListener(EVENTO_CONSENT, alDecidir);
     };
   }, [enPanel]);
+
+  useAtraparFoco(dialogoRef, visible && !enPanel);
 
   useEffect(() => {
     if (visible) botonRef.current?.focus();
@@ -151,6 +155,7 @@ export default function NotificacionesModal() {
       onClick={(e) => e.target === e.currentTarget && cerrar()}
     >
       <div
+        ref={dialogoRef}
         role="dialog"
         aria-modal="true"
         aria-labelledby="notif-titulo"
