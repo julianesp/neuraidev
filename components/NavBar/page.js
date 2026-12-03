@@ -4,6 +4,7 @@ import Link from "next/link";
 import styles from "@/components/NavBar/NavBar.module.scss";
 import ThemeSwitcher from "@/app/_components/ThemeSwitcher";
 import AccesibilidadMenu from "@/app/_components/AccesibilidadMenu";
+import useUbicacionA11y from "@/hooks/useUbicacionA11y";
 import StoreStatus from "../StoreStatus";
 import {
   SignInButton,
@@ -22,6 +23,7 @@ import LogoNeurai from "@/components/LogoNeurai/LogoNeurai";
 const NavBar = () => {
   const { user } = useUser();
   const { isMinecraftTheme, toggleMinecraftTheme } = useMinecraftTheme();
+  const ubicacionA11y = useUbicacionA11y(); // dónde va el botón de accesibilidad según el ancho
   const [burgerOpen, setBurgerOpen] = useState(false);
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const [serviciosDropdownOpen, setServiciosDropdownOpen] = useState(false);
@@ -166,7 +168,7 @@ const NavBar = () => {
 
       <div className={styles.themeSwitcher}>
         <ThemeSwitcher />
-        <AccesibilidadMenu />
+        {ubicacionA11y === "tema" && <AccesibilidadMenu variante="tema" />}
       </div>
 
       <nav className={styles.nav_container}>
@@ -441,23 +443,6 @@ const NavBar = () => {
             </li>
           )}
 
-          {/* Accesibilidad - Solo visible en móvil */}
-          <li role="none" className={styles.mobileAccessibilityItem}>
-            <button
-              onClick={() => {
-                handleLinkClick();
-                // Trigger el evento para abrir el panel de accesibilidad
-                window.dispatchEvent(
-                  new CustomEvent("toggleAccessibilityPanel"),
-                );
-              }}
-              className={styles.accessibilityLink}
-              title="Opciones de accesibilidad"
-            >
-              ♿ Accesibilidad
-            </button>
-          </li>
-
           {/* Minecraft Theme Toggle - Solo visible en móvil */}
           <li role="none" className={styles.mobileAccessibilityItem}>
             <button
@@ -504,6 +489,14 @@ const NavBar = () => {
               </div>
             </SignedIn>
           </li>
+
+          {/* Celular (< 768 px): accesibilidad al final del menú, azul con icono blanco
+              (y al revés en modo oscuro) */}
+          {ubicacionA11y === "menu" && (
+            <li role="none" className={styles.mobileAccessibilityItem}>
+              <AccesibilidadMenu variante="menu" alAbrir={handleLinkClick} />
+            </li>
+          )}
         </ul>
       </nav>
 
@@ -511,6 +504,8 @@ const NavBar = () => {
       <div className={styles.authButtons}>
         {/* <GlobalSearch /> */}
         <CartIcon />
+        {/* Escritorio (≥ 1024 px): accesibilidad entre el carrito y el acceso */}
+        {ubicacionA11y === "derecha" && <AccesibilidadMenu variante="derecha" />}
         <SignedOut>
           <SignInButton mode="modal">
             <button className={styles.signInBtn} aria-label="Iniciar sesión">

@@ -43,7 +43,12 @@ function Opcion({ etiqueta, ayuda, activo, alCambiar }) {
  * (no depende de dónde esté el botón), con botones de 44 px y un «Cerrar».
  * En pantallas ≥ 640 px se despliega junto al botón.
  */
-export default function AccesibilidadMenu() {
+// variante (dónde está el botón):
+//   "tema"    → junto al botón del tema (768–1023 px)
+//   "derecha" → a la derecha, entre el carrito y el acceso (≥ 1024 px)
+//   "menu"    → al final del menú de la barra (< 768 px): botón ancho, azul con icono
+//               blanco (y al revés en modo oscuro)
+export default function AccesibilidadMenu({ variante = "tema", alAbrir }) {
   const [abierto, setAbierto] = useState(false);
   const [prefs, setPrefs] = useState(DEFAULT_A11Y);
   const [leyendo, setLeyendo] = useState(false);
@@ -77,10 +82,11 @@ export default function AccesibilidadMenu() {
     if (!abierto) return;
     const colocar = () => {
       const r = boton.current?.getBoundingClientRect();
-      if (r) {
-        setArriba(Math.round(r.bottom) + 8);
-        setIzquierda(Math.max(8, Math.round(r.left)));
-      }
+      if (!r) return;
+      // Desde el menú móvil el botón queda abajo: el panel va bajo la barra superior.
+      setArriba(variante === "menu" ? 64 : Math.round(r.bottom) + 8);
+      // ≥ 640 px: junto al botón, sin salirse por la derecha (panel de 320 px)
+      setIzquierda(Math.max(8, Math.min(Math.round(r.left), window.innerWidth - 320 - 12)));
     };
     colocar();
     window.addEventListener("resize", colocar);
@@ -90,7 +96,7 @@ export default function AccesibilidadMenu() {
       window.removeEventListener("resize", colocar);
       window.removeEventListener("scroll", colocar);
     };
-  }, [abierto]);
+  }, [abierto, variante]);
 
   useEffect(() => {
     if (!abierto) return;
@@ -136,14 +142,22 @@ export default function AccesibilidadMenu() {
       <button
         ref={boton}
         type="button"
-        onClick={() => setAbierto((v) => !v)}
+        onClick={() => {
+          if (!abierto) alAbrir?.();
+          setAbierto((v) => !v);
+        }}
         aria-label="Accesibilidad: tamaño de letra, contraste y lectura en voz alta"
         aria-expanded={abierto}
         aria-controls={idPanel}
         title="Accesibilidad"
-        className="inline-flex h-10 w-10 items-center justify-center rounded-full border-2 border-blue-700 bg-white text-blue-700 shadow-lg transition-transform duration-200 hover:scale-110 hover:bg-blue-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-300 focus-visible:ring-offset-2"
+        className={
+          variante === "menu"
+            ? "mx-auto flex min-h-[48px] w-[calc(100%-30px)] items-center justify-center gap-2 rounded-xl border-2 border-blue-700 bg-blue-600 px-4 py-2 font-semibold text-white transition-colors hover:bg-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-300 focus-visible:ring-offset-2 dark:border-white dark:bg-white dark:text-blue-700 dark:hover:bg-blue-50"
+            : "inline-flex h-10 w-10 items-center justify-center rounded-full border-2 border-blue-700 bg-white text-blue-700 shadow-lg transition-transform duration-200 hover:scale-110 hover:bg-blue-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-300 focus-visible:ring-offset-2"
+        }
       >
         <Accessibility className="fill-none h-5 w-5" aria-hidden="true" />
+        {variante === "menu" && <span>Accesibilidad</span>}
       </button>
 
       {abierto && montado && createPortal(
