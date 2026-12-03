@@ -3,6 +3,7 @@
 import React, { useEffect, useState, useRef } from "react";
 import dynamic from "next/dynamic";
 import Link from "next/link.js";
+import { FaWhatsapp } from "react-icons/fa";
 import styles from "./Home.module.scss";
 import Script from "next/script";
 import PresentationCarousel from "@/components/PresentationCarousel/PresentationCarousel";
@@ -686,14 +687,20 @@ export default function Inicio() {
                   Horario de atención
                 </h3>
                 <p className="text-gray-600 dark:text-gray-300">
-                  Lunes – Viernes: 8:00 am – 6:00 pm
+                  Preguntar por WhatsApp
                 </p>
-                <p className="text-gray-600 dark:text-gray-300">
-                  Sábado: 8:00 am – 2:00 pm
-                </p>
-                <p className="text-gray-600 dark:text-gray-300">
-                  Domingo: cerrado
-                </p>
+                <a
+                  href="https://wa.me/573174503604?text=Hola,%20quisiera%20saber%20el%20horario%20de%20atenci%C3%B3n"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Preguntar el horario por WhatsApp"
+                  className="group mt-3 inline-flex items-center gap-3 text-blue-600 dark:text-blue-300"
+                >
+                  <span className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-blue-50 group-hover:bg-blue-100 dark:bg-blue-900/40 dark:group-hover:bg-blue-900/60 transition-colors">
+                    <FaWhatsapp size={28} aria-hidden="true" />
+                  </span>
+                  <span className="font-semibold">Escríbeme 😉</span>
+                </a>
               </div>
               <a
                 href="https://www.google.com/maps/dir/?api=1&destination=1.189785,-76.970495"
