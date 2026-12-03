@@ -34,6 +34,7 @@ const STATIC_PATHS: { path: string; priority: number }[] = [
   { path: "/blog/desarrollo-web-pequenos-negocios", priority: 0.6 },
   { path: "/ofertas", priority: 0.7 },
   { path: "/clientes", priority: 0.5 },
+  { path: "/productos", priority: 0.7 },
   { path: "/colon", priority: 0.5 },
   { path: "/pueblos", priority: 0.5 },
   { path: "/pueblos/sibundoy", priority: 0.4 },

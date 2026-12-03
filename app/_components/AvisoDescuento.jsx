@@ -118,12 +118,12 @@ export default function AvisoDescuento() {
           </p>
           <div className="mt-5 flex flex-col gap-2 sm:flex-row sm:justify-center">
             <Link
-              href="/accesorios"
+              href="/productos"
               ref={botonRef}
               onClick={cerrar}
               className="rounded-lg bg-blue-600 px-5 py-2 text-sm font-semibold text-white hover:bg-blue-700"
             >
-              Ver la tienda
+              Ver productos
             </Link>
             <button
               type="button"
