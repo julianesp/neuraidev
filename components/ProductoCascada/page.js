@@ -11,6 +11,7 @@ import { useCart } from "../../context/CartContext";
 import { useToast } from "../../contexts/ToastContext";
 import styles from "./ProductoCascada.module.scss";
 import EtiquetaOferta from "../../app/_components/precios/EtiquetaOferta";
+import useGiro360 from "../../hooks/useGiro360";
 
 export default function ProductoCascada({
   productos,
@@ -21,6 +22,7 @@ export default function ProductoCascada({
   const [productosConEstado, setProductosConEstado] = useState([]);
   // Celular: id del producto cuya foto gira mientras se mantiene pulsado el botón «360°»
   const [giroActivo, setGiroActivo] = useState(null);
+  const giro360 = useGiro360(); // ajuste del admin (apagado por defecto)
 
   const { applySoldStatus } = useSoldProducts();
   const { addToCart } = useCart();
@@ -147,7 +149,7 @@ export default function ProductoCascada({
                   generateProductSlug(producto),
                   producto,
                 )}
-                className={`group relative rounded-2xl shadow-md overflow-hidden bg-gray-800 transition-all duration-300 hover:shadow-2xl hover:-translate-y-1 block ${styles.girarAlPasar} ${giroActivo === producto.id ? styles.girando : ""} ${
+                className={`group relative rounded-2xl shadow-md overflow-hidden bg-gray-800 transition-all duration-300 hover:shadow-2xl hover:-translate-y-1 block ${giro360 ? styles.girarAlPasar : ""} ${giro360 && giroActivo === producto.id ? styles.girando : ""} ${
                   isOutOfStock ? "opacity-70" : ""
                 } ${isHorizontal ? "col-span-2" : "col-span-1"}`}
                 style={{ height: "300px" }}
@@ -237,6 +239,7 @@ export default function ProductoCascada({
                 </button>
 
                 {/* Celular: mantener pulsado para ver el giro de 360° (en computador gira con el mouse) */}
+                {giro360 && (
                 <button
                   type="button"
                   className={styles.botonGiro}
@@ -259,6 +262,7 @@ export default function ProductoCascada({
                 >
                   360°
                 </button>
+                )}
 
                 {/* Badge de stock bajo */}
                 {!isOutOfStock && producto.stock && producto.stock <= 5 && (

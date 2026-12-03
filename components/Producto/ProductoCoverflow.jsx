@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import Link from "next/link";
 import styles from "./ProductoCoverflow.module.scss";
+import useGiro360 from "@/hooks/useGiro360";
 
 // Curva ease-out fuerte (mismo lenguaje que el coverflow de tecnico-sistemas).
 const EASE_OUT = [0.23, 1, 0.32, 1];
@@ -29,6 +30,9 @@ const LADOS = 2;
  *                                 botón de pausa y se detiene con el mouse encima
  * @param {string}   titulo        título pequeño de la sección (opcional)
  * @param {string}   etiqueta      nombre de los elementos para lectores de pantalla
+ * @param {boolean}  giro360       permite el giro de 360° de la foto central (mouse en
+ *                                 computador, botón «360°» en celular) cuando el admin lo
+ *                                 tiene activado en /dashboard/configuracion
  */
 export default function ProductoCoverflow({
   productos,
@@ -43,10 +47,13 @@ export default function ProductoCoverflow({
   autoAvance,
   etiqueta = "productos",
   titulo,
+  giro360 = false,
 }) {
   const [indice, setIndice] = useState(0);
   const [pausado, setPausado] = useState(false);
   const [mouseEncima, setMouseEncima] = useState(false);
+  const [girando, setGirando] = useState(false); // celular: botón «360°» pulsado
+  const giroActivo = useGiro360() && giro360;
   const reduce = useReducedMotion();
   const total = productos.length;
   // Deslizar con el dedo (celular): punto donde empezó el toque
@@ -104,7 +111,7 @@ export default function ProductoCoverflow({
 
   return (
     <div
-      className={styles.coverflow}
+      className={`${styles.coverflow} ${giroActivo ? styles.conGiro : ""} ${giroActivo && girando ? styles.girando : ""}`}
       onMouseEnter={avanzando ? () => setMouseEncima(true) : undefined}
       onMouseLeave={avanzando ? () => setMouseEncima(false) : undefined}
     >
@@ -220,6 +227,25 @@ export default function ProductoCoverflow({
           >
             Ver
           </Link>
+          {giroActivo && (
+            <button
+              type="button"
+              className={styles.botonGiro}
+              onPointerDown={(e) => {
+                e.preventDefault();
+                e.currentTarget.setPointerCapture?.(e.pointerId);
+                setGirando(true);
+              }}
+              onPointerUp={() => setGirando(false)}
+              onPointerCancel={() => setGirando(false)}
+              onLostPointerCapture={() => setGirando(false)}
+              onContextMenu={(e) => e.preventDefault()}
+              aria-label="Mantén pulsado para girar el producto 360 grados"
+              title="Mantén pulsado para girar"
+            >
+              360°
+            </button>
+          )}
         </div>
       )}
       </div>

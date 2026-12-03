@@ -5,6 +5,7 @@ import { Settings, User, Bell, Shield, Palette, Database } from "lucide-react";
 import { useState, useEffect } from "react";
 import { useToast } from "@/contexts/ToastContext";
 import TemporadasConfig from "@/app/_components/dashboard/TemporadasConfig";
+import GiroConfig from "@/app/_components/dashboard/GiroConfig";
 
 export default function ConfiguracionPage() {
   const { user } = useUser();
@@ -195,6 +196,9 @@ export default function ConfiguracionPage() {
 
           {/* Nieve y carnaval: vista previa antes de las fechas */}
           <TemporadasConfig />
+
+          {/* Giro de 360° de las fotos de productos (apagado por defecto) */}
+          <GiroConfig />
 
           {/* Appearance */}
           <div className="bg-white dark:bg-gray-800 rounded-lg shadow p-6">

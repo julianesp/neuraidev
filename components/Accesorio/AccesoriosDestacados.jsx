@@ -86,6 +86,7 @@ const AccesoriosDestacados = () => {
   return (
     <ProductoCoverflow
       titulo="Productos destacados"
+      giro360
       productos={destacados}
       getImagen={getAccesorioImagenUrl}
       getHref={(accesorio) =>

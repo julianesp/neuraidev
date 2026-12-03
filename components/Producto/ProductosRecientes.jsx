@@ -92,6 +92,7 @@ const ProductosRecientes = () => {
   return (
     <ProductoCoverflow
       titulo="Productos nuevos"
+      giro360
       productos={recientes}
       getImagen={getProductoImagenUrl}
       getHref={(producto) => `/accesorios/${producto.categoria}/${producto.id}`}
