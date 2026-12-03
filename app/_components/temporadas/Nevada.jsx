@@ -295,8 +295,10 @@ export default function Nevada() {
         position: "fixed",
         top: ALTO_NAVBAR,
         left: 0,
-        // Debajo del navbar (2002), menús, carrito y modales
-        zIndex: 900,
+        // Detrás de todo el contenido: z-index negativo = por encima del fondo
+        // de la página pero debajo de cualquier elemento (texto, tarjetas,
+        // botones, menús, modales). Sin crear contextos de apilamiento nuevos.
+        zIndex: -1,
         pointerEvents: "none",
       }}
     />
