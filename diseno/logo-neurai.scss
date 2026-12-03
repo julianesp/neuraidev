@@ -38,8 +38,11 @@
 
 // ---------- Paleta ----------
 $ink: #0a0a0a;
-$skin: #d08a55;
-$skin-shade: #a8663a;
+$skin: #cd9772;
+$skin-shade: #a06d4f;
+$lip: #b97b60;
+$lip-dark: #98594a;
+$curl: #252525;
 $robot: #2f6fa8;
 $robot-mid: #1f4f80;
 $robot-dark: #183d66;
@@ -154,9 +157,15 @@ $wink-out: 220ms cubic-bezier(0.4, 0, 0.2, 1);
   top: 0.1em;
   width: 0.58em;
   height: 0.69em;
-  background: linear-gradient(90deg, $skin 0 50%, $robot 50% 100%);
+  background:
+    // luz en la frente y sombra suave en la sien y el pómulo (solo lado humano)
+    radial-gradient(ellipse 22% 16% at 30% 20%, rgba(255, 226, 190, 0.22), transparent),
+    radial-gradient(ellipse 12% 36% at 4% 48%, rgba($skin-shade, 0.55), transparent),
+    radial-gradient(ellipse 16% 12% at 20% 62%, rgba($skin-shade, 0.3), transparent),
+    radial-gradient(ellipse 30% 10% at 32% 95%, rgba($skin-shade, 0.35), transparent),
+    linear-gradient(90deg, $skin 0 50%, $robot 50% 100%);
   border: $line solid $ink;
-  border-radius: 50% 50% 46% 46% / 44% 44% 56% 56%;
+  border-radius: 49% 49% 46% 46% / 41% 41% 59% 59%;
   overflow: hidden;
   z-index: 4;
 }
@@ -215,53 +224,79 @@ $wink-out: 220ms cubic-bezier(0.4, 0, 0.2, 1);
 // ---------- Pelo ----------
 
 .hair {
-  left: 0.17em;
-  top: 0.045em;
-  width: 0.44em;
-  height: 0.25em;
+  left: 0.15em;
+  top: 0.04em;
+  width: 0.49em;
+  height: 0.27em;
   background:
-    radial-gradient(ellipse 40% 25% at 45% 30%, #262626, transparent),
+    // rizos: brillos pequeños sobre el negro
+    radial-gradient(circle at 14% 46%, $curl 0 5%, transparent 7%),
+    radial-gradient(circle at 28% 24%, $curl 0 5.5%, transparent 7.5%),
+    radial-gradient(circle at 44% 40%, $curl 0 5%, transparent 7%),
+    radial-gradient(circle at 58% 20%, $curl 0 5.5%, transparent 7.5%),
+    radial-gradient(circle at 72% 38%, $curl 0 5%, transparent 7%),
+    radial-gradient(circle at 36% 62%, $curl 0 4.5%, transparent 6.5%),
+    radial-gradient(circle at 64% 58%, $curl 0 4.5%, transparent 6.5%),
+    radial-gradient(ellipse 42% 28% at 42% 26%, #3a3a3a, transparent),
     $hair;
   border: $line-thin solid $ink;
-  border-radius: 50% 55% 75% 30% / 70% 75% 65% 55%;
+  border-radius: 38% 62% 46% 40% / 74% 70% 46% 40%;
   z-index: 8;
 
-  // patilla izquierda
+  // patilla izquierda, corta y degradada
   &::before {
     content: "";
     position: absolute;
-    left: 2%;
-    top: 55%;
-    width: 16%;
-    height: 105%;
+    left: 5%;
+    top: 62%;
+    width: 11%;
+    height: 62%;
     background: $hair;
-    border-radius: 30% 0 70% 60% / 20% 0 60% 40%;
+    border-radius: 20% 0 55% 55% / 10% 0 70% 60%;
+  }
+
+  // mechones rizados que sobresalen por arriba y por la frente
+  &::after {
+    content: "";
+    position: absolute;
+    left: 14%;
+    top: -9%;
+    width: 22%;
+    height: 40%;
+    border-radius: 50%;
+    background: $hair;
+    box-shadow:
+      0.075em 0.004em 0 0 $hair,
+      0.155em 0.008em 0 -0.004em $hair,
+      0.22em 0.03em 0 -0.008em $hair,
+      -0.01em 0.045em 0 -0.004em $hair,
+      0.15em 0.15em 0 -0.02em $hair;
   }
 }
 
-// copete hacia la derecha
+// mechón que cae sobre la frente
 .tuft {
-  left: 0.45em;
-  top: 0.055em;
-  width: 0.17em;
-  height: 0.12em;
+  left: 0.42em;
+  top: 0.15em;
+  width: 0.1em;
+  height: 0.09em;
   background: $hair;
-  border-radius: 10% 90% 20% 80% / 20% 90% 30% 70%;
-  transform: rotate(14deg);
+  border-radius: 20% 80% 60% 40% / 30% 70% 50% 70%;
+  transform: rotate(18deg);
   z-index: 8;
 }
 
 // ---------- Lado humano (aquí ocurre el guiño) ----------
 
 .brow {
-  left: 12%;
-  top: 36%;
-  width: 30%;
-  height: 6%;
+  left: 10%;
+  top: 33.5%;
+  width: 33%;
+  height: 6.5%;
   background: $hair;
-  border-radius: 40% 60% 30% 30% / 70% 90% 30% 30%;
+  border-radius: 30% 55% 40% 35% / 60% 70% 40% 40%;
   transform-origin: 80% 50%;
-  transform: rotate(-4deg);
+  transform: rotate(-3deg);
   transition: transform $wink-out;
   z-index: 6;
 
@@ -272,14 +307,16 @@ $wink-out: 220ms cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .eyeH {
-  left: 14%;
-  top: 45%;
-  width: 27%;
-  height: 9.5%;
+  left: 13%;
+  top: 43.5%;
+  width: 29%;
+  height: 12%;
   background: $eye-white;
   border: $line-thin solid $ink;
-  border-radius: 50% 50% 45% 45% / 80% 80% 50% 50%;
+  border-top-width: 0.022em;
+  border-radius: 60% 45% 50% 50% / 85% 75% 50% 50%;
   overflow: hidden;
+  transform: rotate(-2.5deg); // comisura externa algo caída
   transition: opacity 60ms linear 60ms;
   z-index: 6;
 
@@ -290,14 +327,24 @@ $wink-out: 220ms cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .iris {
-  left: 30%;
+  left: 22%;
   top: 2%;
-  width: 46%;
-  height: 120%;
+  width: 56%;
+  height: 118%;
   border-radius: 50%;
   background:
     radial-gradient(circle at 36% 32%, #fff 0 12%, transparent 14%),
-    radial-gradient(circle at 50% 50%, #120a05 0 30%, #5a3418 34% 70%, #2a1608 74%);
+    radial-gradient(circle at 50% 50%, #0b0503 0 34%, #3b2210 38% 72%, #1c0f06 76%);
+}
+
+// sombra del párpado superior (se ve en reposo)
+.eyeH::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 32%;
+  background: linear-gradient(180deg, rgba($ink, 0.28), transparent);
+  pointer-events: none;
 }
 
 // párpado: baja desde arriba en el guiño
@@ -337,10 +384,10 @@ $wink-out: 220ms cubic-bezier(0.4, 0, 0.2, 1);
 // pómulo: sube un poco al guiñar
 .cheek {
   left: 12%;
-  top: 56%;
-  width: 26%;
+  top: 54.5%;
+  width: 28%;
   height: 8%;
-  border-top: $line-thin solid $skin-shade;
+  border-top: $line-thin solid rgba($skin-shade, 0.9);
   border-radius: 50% 50% 0 0 / 100% 100% 0 0;
   opacity: 0.85;
   transition: transform $wink-out;
@@ -353,34 +400,83 @@ $wink-out: 220ms cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .nose {
-  left: 39%;
-  top: 55%;
-  width: 11%;
-  height: 11%;
-  border-left: $line-thin solid $ink;
-  border-bottom: $line-thin solid $ink;
-  border-radius: 0 0 0 70%;
-  background: linear-gradient(90deg, transparent 40%, rgba($skin-shade, 0.6));
+  left: 40.5%;
+  top: 47%;
+  width: 9.5%;
+  height: 21%;
+  border-left: 0.01em solid rgba($skin-shade, 0.7); // sombra del puente
   z-index: 6;
+
+  // ala y fosa de la nariz (ancha, como en la foto)
+  &::before {
+    content: "";
+    position: absolute;
+    left: -75%;
+    bottom: -4%;
+    width: 105%;
+    height: 32%;
+    border-bottom: 0.012em solid $ink;
+    border-left: 0.012em solid $ink;
+    border-radius: 0 0 0 80%;
+  }
+
+  // punta: sombra bajo la nariz
+  &::after {
+    content: "";
+    position: absolute;
+    left: 30%;
+    bottom: -14%;
+    width: 85%;
+    height: 22%;
+    border-radius: 50%;
+    background: radial-gradient(ellipse, rgba($skin-shade, 0.55), transparent 70%);
+  }
 }
 
 %mouth {
-  top: 70%;
-  height: 7%;
-  border-bottom: $line solid $ink;
+  top: 71.5%;
+  height: 8%;
   z-index: 6;
 }
 
+// labios del lado humano: llenos, el inferior más grueso
 .mouthH {
   @extend %mouth;
-  left: 22%;
-  width: 29%;
-  border-radius: 0 0 0 100% / 0 0 0 100%;
+  left: 30%;
+  width: 20%;
+  background: linear-gradient(180deg, $lip-dark 0 34%, $lip 36% 100%);
+  border: 0.008em solid rgba($ink, 0.55);
+  border-right: 0;
+  border-radius: 45% 0 0 80% / 70% 0 0 100%;
   transform-origin: 100% 100%;
   transition: transform $wink-out;
 
+  // línea de unión de los labios
+  &::before {
+    content: "";
+    position: absolute;
+    left: 6%;
+    right: 0;
+    top: 34%;
+    height: 0;
+    border-top: 0.012em solid $ink;
+    border-radius: 60% 40% 0 0;
+  }
+
+  // brillo del labio inferior
+  &::after {
+    content: "";
+    position: absolute;
+    left: 24%;
+    top: 58%;
+    width: 38%;
+    height: 14%;
+    border-radius: 50%;
+    background: rgba(255, 226, 200, 0.28);
+  }
+
   @include wink {
-    transform: rotate(7deg); // sonríe más del lado humano
+    transform: rotate(5deg); // sonríe un poco del lado humano
     transition: transform $wink-in;
   }
 }
@@ -388,7 +484,9 @@ $wink-out: 220ms cubic-bezier(0.4, 0, 0.2, 1);
 .mouthR {
   @extend %mouth;
   left: 50%;
-  width: 22%;
+  width: 17%;
+  height: 8%;
+  border-bottom: $line-thin solid $ink;
   border-radius: 0 0 100% 0 / 0 0 100% 0;
 }
 
