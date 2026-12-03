@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useId, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { Accessibility, Minus, Plus, RotateCcw, Square, Volume2, X } from "lucide-react";
 import { A11Y_EVENT, DEFAULT_A11Y, FONT_STEPS, getA11yPrefs, setA11yPrefs } from "@/lib/a11y";
 import { dejarDeLeer, estaLeyendo, leer, puedeLeer, textoALeer } from "@/lib/a11yVoz";
@@ -46,14 +47,19 @@ export default function AccesibilidadMenu() {
   const [abierto, setAbierto] = useState(false);
   const [prefs, setPrefs] = useState(DEFAULT_A11Y);
   const [leyendo, setLeyendo] = useState(false);
+  const [arriba, setArriba] = useState(64); // celular: borde superior del panel
+  const [izquierda, setIzquierda] = useState(0); // ≥640 px: junto al botón
   const idPanel = useId();
   const contenedor = useRef(null);
+  const panelRef = useRef(null);
+  const [montado, setMontado] = useState(false);
   const boton = useRef(null);
   const cerrarRef = useRef(null);
 
   useEffect(() => {
     const sincronizar = () => setPrefs(getA11yPrefs());
     sincronizar();
+    setMontado(true);
     window.addEventListener(A11Y_EVENT, sincronizar);
     // El elemento «Accesibilidad» del menú móvil abre este panel
     const abrir = () => {
@@ -69,9 +75,28 @@ export default function AccesibilidadMenu() {
 
   useEffect(() => {
     if (!abierto) return;
+    const colocar = () => {
+      const r = boton.current?.getBoundingClientRect();
+      if (r) {
+        setArriba(Math.round(r.bottom) + 8);
+        setIzquierda(Math.max(8, Math.round(r.left)));
+      }
+    };
+    colocar();
+    window.addEventListener("resize", colocar);
+    window.addEventListener("scroll", colocar, { passive: true });
     cerrarRef.current?.focus();
+    return () => {
+      window.removeEventListener("resize", colocar);
+      window.removeEventListener("scroll", colocar);
+    };
+  }, [abierto]);
+
+  useEffect(() => {
+    if (!abierto) return;
     const fuera = (e) => {
-      if (contenedor.current && !contenedor.current.contains(e.target)) setAbierto(false);
+      const dentro = contenedor.current?.contains(e.target) || panelRef.current?.contains(e.target);
+      if (!dentro) setAbierto(false);
     };
     const tecla = (e) => {
       if (e.key === "Escape") {
@@ -116,17 +141,19 @@ export default function AccesibilidadMenu() {
         aria-expanded={abierto}
         aria-controls={idPanel}
         title="Accesibilidad"
-        className="inline-flex h-10 w-10 items-center justify-center rounded-full border-2 border-blue-700 bg-blue-600 text-white shadow-lg transition-transform duration-200 hover:scale-110 hover:bg-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-300 focus-visible:ring-offset-2"
+        className="inline-flex h-10 w-10 items-center justify-center rounded-full border-2 border-blue-700 bg-white text-blue-700 shadow-lg transition-transform duration-200 hover:scale-110 hover:bg-blue-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-300 focus-visible:ring-offset-2"
       >
-        <Accessibility className="h-5 w-5" aria-hidden="true" />
+        <Accessibility className="fill-none h-5 w-5" aria-hidden="true" />
       </button>
 
-      {abierto && (
+      {abierto && montado && createPortal(
         <div
+          ref={panelRef}
           id={idPanel}
           role="dialog"
           aria-label="Opciones de accesibilidad"
-          className="fixed inset-x-3 top-16 z-[100000] max-h-[calc(100dvh-5rem)] overflow-y-auto overscroll-contain rounded-2xl border border-gray-200 bg-white p-3 text-left shadow-2xl dark:border-gray-700 dark:bg-gray-900 sm:absolute sm:inset-x-auto sm:left-0 sm:top-full sm:mt-2 sm:w-80 sm:max-h-[80vh]"
+          style={{ "--a11y-top": `${arriba}px`, "--a11y-left": `${izquierda}px` }}
+          className="fixed inset-x-3 top-[var(--a11y-top)] z-[100000] max-h-[calc(100dvh-var(--a11y-top)-0.75rem)] overflow-y-auto overscroll-contain rounded-2xl border border-gray-200 bg-white p-3 text-left shadow-2xl dark:border-gray-700 dark:bg-gray-900 sm:inset-x-auto sm:left-[var(--a11y-left)] sm:w-80"
         >
           <div className="mb-1 flex items-center justify-between px-2">
             <p className="text-base font-bold text-gray-900 dark:text-white">Accesibilidad</p>
@@ -140,7 +167,7 @@ export default function AccesibilidadMenu() {
               aria-label="Cerrar accesibilidad"
               className="flex h-11 w-11 items-center justify-center rounded-xl text-gray-700 hover:bg-gray-100 dark:text-gray-200 dark:hover:bg-gray-800"
             >
-              <X className="h-5 w-5" aria-hidden="true" />
+              <X className="fill-none h-5 w-5" aria-hidden="true" />
             </button>
           </div>
 
@@ -154,7 +181,7 @@ export default function AccesibilidadMenu() {
                 aria-label="Letra más pequeña"
                 className={botonPaso}
               >
-                <Minus className="h-4 w-4" aria-hidden="true" />
+                <Minus className="fill-none h-4 w-4" aria-hidden="true" />
               </button>
               <span className="w-12 text-center text-sm tabular-nums text-gray-900 dark:text-gray-100" aria-live="polite">
                 {pct}%
@@ -166,7 +193,7 @@ export default function AccesibilidadMenu() {
                 aria-label="Letra más grande"
                 className={botonPaso}
               >
-                <Plus className="h-4 w-4" aria-hidden="true" />
+                <Plus className="fill-none h-4 w-4" aria-hidden="true" />
               </button>
             </div>
           </div>
@@ -182,7 +209,7 @@ export default function AccesibilidadMenu() {
                 onClick={alternarLectura}
                 className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-blue-600 px-3 py-2 text-[0.95rem] font-semibold text-white hover:bg-blue-700"
               >
-                {leyendo ? <Square className="h-4 w-4" aria-hidden="true" /> : <Volume2 className="h-4 w-4" aria-hidden="true" />}
+                {leyendo ? <Square className="h-4 w-4" aria-hidden="true" /> : <Volume2 className="h-4 w-4 fill-none" aria-hidden="true" />}
                 {leyendo ? "Detener lectura" : "Leer en voz alta"}
               </button>
               <p className="mt-1 px-2 text-xs text-gray-600 dark:text-gray-400">
@@ -196,10 +223,11 @@ export default function AccesibilidadMenu() {
             onClick={() => cambiar(DEFAULT_A11Y)}
             className="mt-2 flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-xl px-3 py-2 text-sm font-medium text-gray-700 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-800"
           >
-            <RotateCcw className="h-4 w-4" aria-hidden="true" />
+            <RotateCcw className="fill-none h-4 w-4" aria-hidden="true" />
             Restablecer
           </button>
-        </div>
+        </div>,
+        document.body
       )}
     </div>
   );
