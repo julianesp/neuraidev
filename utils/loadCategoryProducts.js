@@ -2,6 +2,7 @@ import { findProductBySlug, generateProductSlug } from "./slugify";
 import { getSupabaseServerClient } from "../lib/db";
 import { obtenerCampanasVigentes } from "../lib/ofertas-server";
 import { aplicarPrecioVigente } from "../lib/precios";
+import { leerMetadata } from "../lib/stockColor";
 
 async function obtenerProductos(filtros = {}) {
   const db = getSupabaseServerClient();
@@ -55,13 +56,20 @@ function normalizarProducto(p, campanas = []) {
  * @param {string} categoria - El nombre de la categoría
  * @returns {Promise<Array>} - Array de productos disponibles
  */
-export async function loadCategoryProducts(categoria) {
+// Los productos unidos con «Agrupar por color» quedan en la base (con
+// metadata.agrupado_en = id del principal) pero no deben listarse: el principal
+// ya incluye sus colores. Solo se incluyen si se piden (para enlaces viejos).
+const estaAgrupado = (p) => !!leerMetadata(p.metadata).agrupado_en;
+
+export async function loadCategoryProducts(categoria, { incluirAgrupados = false } = {}) {
   try {
     const [data, campanas] = await Promise.all([
       obtenerProductos({ categoria }),
       obtenerCampanasVigentes(),
     ]);
-    return (data || []).map((p) => normalizarProducto(p, campanas));
+    return (data || [])
+      .filter((p) => incluirAgrupados || !estaAgrupado(p))
+      .map((p) => normalizarProducto(p, campanas));
   } catch (error) {
     console.error(
       `[loadCategoryProducts] Error loading ${categoria} products:`,
@@ -79,18 +87,27 @@ export async function loadCategoryProducts(categoria) {
  */
 export async function loadProductBySlug(categoria, slug) {
   try {
-    const productos = await loadCategoryProducts(categoria);
+    // Con los agrupados incluidos: un enlace viejo a un producto que se unió a
+    // otro debe llevar al producto principal (con todos sus colores).
+    const todos = await loadCategoryProducts(categoria, { incluirAgrupados: true });
+    const productos = todos.filter((p) => !leerMetadata(p.metadata).agrupado_en);
 
-    if (productos.length === 0) {
+    if (todos.length === 0) {
       return { producto: null, otrosProductos: [] };
     }
 
     // Buscar producto por slug (usando SKU como fallback)
-    let producto = findProductBySlug(productos, slug);
+    let producto = findProductBySlug(todos, slug);
 
     // Si no se encuentra por slug, intentar buscar por SKU
     if (!producto) {
-      producto = productos.find((p) => p.sku === slug || p.id === slug);
+      producto = todos.find((p) => p.sku === slug || p.id === slug);
+    }
+
+    // Producto agrupado: se muestra el principal
+    const principalId = producto ? leerMetadata(producto.metadata).agrupado_en : null;
+    if (principalId) {
+      producto = todos.find((p) => String(p.id) === String(principalId)) || producto;
     }
 
     if (!producto) {
