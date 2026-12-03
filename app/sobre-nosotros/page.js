@@ -418,9 +418,12 @@ export default function SobreNosotros() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Preguntar el horario por WhatsApp"
-                  className="mt-3 inline-flex h-12 w-12 items-center justify-center rounded-full bg-blue-50 text-blue-600 hover:bg-blue-100 dark:bg-blue-900/40 dark:text-blue-300 dark:hover:bg-blue-900/60 transition-colors"
+                  className="group mt-3 inline-flex items-center gap-3 text-blue-600 dark:text-blue-300"
                 >
-                  <FaWhatsapp size={28} aria-hidden="true" />
+                  <span className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-blue-50 group-hover:bg-blue-100 dark:bg-blue-900/40 dark:group-hover:bg-blue-900/60 transition-colors">
+                    <FaWhatsapp size={28} aria-hidden="true" />
+                  </span>
+                  <span className="font-semibold">Escríbeme 😉</span>
                 </a>
               </div>
               <a
