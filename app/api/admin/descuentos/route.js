@@ -162,8 +162,10 @@ function correoHtml(nombre, texto) {
 <h1 style="margin:0 0 16px;font-size:24px;line-height:1.25">Tienes ${PORCENTAJE_DESCUENTO_CLIENTE}% de descuento esperándote</h1>
 <p style="margin:0 0 12px;font-size:16px;line-height:1.5">${hola}</p>
 <p style="margin:0 0 20px;font-size:16px;line-height:1.5">${texto}</p>
-<p style="margin:0 0 24px;font-size:14px;line-height:1.5;color:#4b5563">Inicia sesión con la misma cuenta con la que nos calificaste y el descuento se aplica solo en tu carrito, en una compra.</p>
-<a href="${SITIO}" style="display:inline-block;background:#2563eb;color:#ffffff;text-decoration:none;font-weight:bold;padding:12px 24px;border-radius:10px">Ir a la tienda</a>
+<p style="margin:0 0 24px;font-size:14px;line-height:1.5;color:#4b5563">Inicia sesión con la misma cuenta con la que nos calificaste y el descuento se aplica solo en tu carrito, en una compra pagando con ePayco (Davipay).</p>
+<p style="margin:0 0 24px;font-size:14px;line-height:1.5;color:#4b5563"><strong>Novedad:</strong> ya puedes dejar tu WhatsApp en tu perfil para recibir noticias, productos nuevos y ofertas. Solo lo usamos para eso y puedes quitarlo cuando quieras.</p>
+<a href="${SITIO}/perfil#whatsapp" style="display:inline-block;background:#2563eb;color:#ffffff;text-decoration:none;font-weight:bold;padding:12px 24px;border-radius:10px">Dejar mi WhatsApp</a>
+<a href="${SITIO}" style="display:inline-block;color:#2563eb;text-decoration:none;font-weight:bold;padding:12px 16px">Ir a la tienda</a>
 </div>
 <p style="text-align:center;font-size:12px;color:#6b7280;margin-top:16px">Recibes este correo porque calificaste a neurai.dev con tu cuenta.</p>
 </div></body></html>`;
@@ -173,7 +175,7 @@ async function avisarUno(u, texto) {
   const titulo = `Tienes ${PORCENTAJE_DESCUENTO_CLIENTE}% de descuento en neurai.dev`;
   const res = { user_id: u.user_id, web: 0, app: 0, email: false };
   try {
-    res.web = (await enviarWebPushAUsuario(u.user_id, { titulo, cuerpo: texto, url: "/" })).enviados;
+    res.web = (await enviarWebPushAUsuario(u.user_id, { titulo, cuerpo: texto, url: "/perfil#whatsapp" })).enviados;
   } catch (e) {
     console.error("[descuentos] web", e?.message);
   }
@@ -189,7 +191,7 @@ async function avisarUno(u, texto) {
         to: u.email,
         subject: `Tienes ${PORCENTAJE_DESCUENTO_CLIENTE}% de descuento en neurai.dev`,
         html: correoHtml(u.nombre, texto),
-        text: `${texto}\n\nInicia sesión y se aplica solo en el carrito: ${SITIO}`,
+        text: `${texto}\n\nInicia sesión y se aplica solo en el carrito: ${SITIO}\nDeja tu WhatsApp en tu perfil: ${SITIO}/perfil#whatsapp`,
       });
       res.email = !!r?.success;
     } catch (e) {
@@ -241,7 +243,7 @@ export async function POST(request) {
 
   const texto =
     String(body.mensaje || "").trim().slice(0, 200) ||
-    `Gracias por calificarnos: tienes ${PORCENTAJE_DESCUENTO_CLIENTE}% de descuento en tu próxima compra. ¡Aprovéchalo!`;
+    `Gracias por calificarnos: tienes ${PORCENTAJE_DESCUENTO_CLIENTE}% de descuento en tu próxima compra (pagando con ePayco). Y ya puedes dejar tu WhatsApp en tu perfil para recibir noticias.`;
 
   try {
     const usuarios = await cargarUsuarios();

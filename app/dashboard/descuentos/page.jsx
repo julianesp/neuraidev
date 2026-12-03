@@ -221,7 +221,7 @@ export default function DescuentosPage() {
               onChange={(e) => setMensaje(e.target.value)}
               maxLength={200}
               rows={2}
-              placeholder={`Gracias por calificarnos: tienes ${data.porcentaje}% de descuento en tu próxima compra. ¡Aprovéchalo!`}
+              placeholder={`Gracias por calificarnos: tienes ${data.porcentaje}% de descuento en tu próxima compra (pagando con ePayco). Y ya puedes dejar tu WhatsApp en tu perfil para recibir noticias.`}
               className="mt-1 w-full rounded-lg border border-gray-300 bg-white p-2 text-sm text-gray-900 dark:border-gray-600 dark:bg-gray-900 dark:text-white"
             />
             <div className="mt-3 flex flex-wrap items-center gap-3">

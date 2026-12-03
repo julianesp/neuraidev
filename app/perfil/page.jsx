@@ -12,6 +12,7 @@ import MisDirecciones from "@/components/Perfil/MisDirecciones";
 import MisFavoritos from "@/components/Perfil/MisFavoritos";
 import HistorialCompras from "@/components/Perfil/HistorialCompras";
 import MisCalificaciones from "@/app/_components/perfil/MisCalificaciones";
+import WhatsAppAvisos from "@/app/_components/perfil/WhatsAppAvisos";
 
 // Iconos
 import {
@@ -136,7 +137,7 @@ export default function PerfilPage() {
               🎁 Tienes {descuento.porcentaje || 15}% de descuento
             </p>
             <p className="text-sm text-gray-700 dark:text-gray-300">
-              Se aplica solo en el carrito en tu próxima compra de la tienda, con esta cuenta.
+              Se aplica solo en el carrito en tu próxima compra de la tienda, con esta cuenta y pagando con ePayco (Davipay). Es de una sola compra.
             </p>
           </div>
           <Link
@@ -168,6 +169,9 @@ export default function PerfilPage() {
           Tu calificación está en revisión: cuando la apruebe se activa tu 15% de descuento.
         </p>
       ) : null}
+
+      {/* WhatsApp para recibir noticias y avisos */}
+      <WhatsAppAvisos />
 
       {/* Navegación por pestañas */}
       <div className={`${styles.tabsContainer} mt-8`}>
