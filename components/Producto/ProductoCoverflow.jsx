@@ -152,6 +152,7 @@ export default function ProductoCoverflow({
                 esCentro ? "Producto actual" : `Ir al producto ${i + 1}`
               }
               aria-hidden={!esCentro}
+              tabIndex={esCentro ? 0 : -1}
               onClick={() => irA(i)}
               initial={false}
               animate={

@@ -97,7 +97,7 @@ const ProductosRecientes = () => {
       getImagen={getProductoImagenUrl}
       getHref={(producto) => `/accesorios/${producto.categoria}/${producto.id}`}
       renderBadgeIzq={() => (
-        <div className="bg-blue-500 text-white px-2 py-1 rounded-full text-xs font-bold">
+        <div className="bg-blue-600 text-white px-2 py-1 rounded-full text-xs font-bold">
           NUEVO
         </div>
       )}

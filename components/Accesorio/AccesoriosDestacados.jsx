@@ -99,7 +99,7 @@ const AccesoriosDestacados = () => {
       )}
       renderBadgeIzq={(accesorio) =>
         accesorio.stock && accesorio.stock <= 5 && accesorio.stock > 0 ? (
-          <div className="bg-blue-500 text-white text-xs font-bold px-2 py-1 rounded-full">
+          <div className="bg-blue-600 text-white text-xs font-bold px-2 py-1 rounded-full">
             ¡{accesorio.stock} unidades!
           </div>
         ) : null

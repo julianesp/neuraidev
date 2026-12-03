@@ -170,7 +170,7 @@ export default function AIChat() {
       <button
         className={`${styles.floatingButton} ${isOpen ? styles.open : ""}`}
         onClick={() => setIsOpen(!isOpen)}
-        aria-label="Abrir chat de asistencia"
+        aria-label="AI: abrir chat de asistencia"
       >
         {isOpen ? (
           <svg

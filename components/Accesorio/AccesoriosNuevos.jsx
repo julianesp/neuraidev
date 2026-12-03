@@ -167,7 +167,7 @@ const AccesoriosNuevos = () => {
         <button
           onClick={scrollLeft}
           disabled={currentIndex === 0}
-          className={`bg-blue-500 text-white p-2 rounded-full shadow-md transition-transform hover:scale-105 focus:outline-none ${currentIndex === 0 ? "opacity-50 cursor-not-allowed" : ""}`}
+          className={`bg-blue-600 text-white p-2 rounded-full shadow-md transition-transform hover:scale-105 focus:outline-none ${currentIndex === 0 ? "opacity-50 cursor-not-allowed" : ""}`}
           aria-label="Anterior accesorio"
         >
           <svg
@@ -193,7 +193,7 @@ const AccesoriosNuevos = () => {
         <button
           onClick={scrollRight}
           disabled={currentIndex === destacados.length - 1}
-          className={`bg-blue-500 text-justify flex justify-center items-center text-white p-2 rounded-full shadow-md transition-transform hover:scale-105 focus:outline-none ${currentIndex === destacados.length - 1 ? "opacity-50 cursor-not-allowed" : ""}`}
+          className={`bg-blue-600 text-justify flex justify-center items-center text-white p-2 rounded-full shadow-md transition-transform hover:scale-105 focus:outline-none ${currentIndex === destacados.length - 1 ? "opacity-50 cursor-not-allowed" : ""}`}
           aria-label="Siguiente accesorio"
         >
           <svg
@@ -326,7 +326,7 @@ const AccesoriosNuevos = () => {
               scrollToItem(index);
             }}
             className={`h-2 rounded-full transition-all duration-300 focus:outline-none
-              ${currentIndex === index ? "bg-blue-500 w-4" : "bg-gray-300 w-2"}`}
+              ${currentIndex === index ? "bg-blue-600 w-4" : "bg-gray-300 w-2"}`}
             aria-label={`Ir al accesorio ${index + 1}`}
           ></button>
         ))}
@@ -338,7 +338,7 @@ const AccesoriosNuevos = () => {
         </p> */}
         <Link
           href="/accesorios/nuevos"
-          className="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-md transition-colors"
+          className="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-md transition-colors"
         >
           Ver todos los nuevos
         </Link>

@@ -148,8 +148,6 @@ const NavBar = () => {
     <div
       className={`${styles.container} dark:text-white`}
       ref={menuRef}
-      role="navigation"
-      aria-label="Navegación principal"
     >
       <div className={styles.logo}>
         <Link href="/" aria-label="Ir a la página principal">
@@ -171,29 +169,26 @@ const NavBar = () => {
         {ubicacionA11y === "tema" && <AccesibilidadMenu variante="tema" />}
       </div>
 
-      <nav className={styles.nav_container}>
+      <nav className={styles.nav_container} aria-label="Navegación principal">
         <ul
           className={`${styles.enlaces__menu}  ${
             burgerOpen ? styles.open : styles.closed
           } `}
-          role="menubar"
         >
-          <li role="none">
+          <li>
             <Link
               className="text-black"
               href="/"
-              role="menuitem"
               onClick={handleLinkClick}
               title="Ir a la página principal"
             >
               Inicio
             </Link>
           </li>
-          <li role="none">
+          <li>
             <Link
               href="/blog"
               title="Ir al blog"
-              role="menuitem"
               onClick={handleLinkClick}
             >
               Blog
@@ -202,7 +197,6 @@ const NavBar = () => {
 
           {/* Dropdown de Tienda */}
           <li
-            role="none"
             ref={dropdownRef}
             className={styles.dropdownContainer}
             onMouseEnter={handleTiendaMouseEnter}
@@ -262,7 +256,6 @@ const NavBar = () => {
 
           {/* Dropdown de Servicios */}
           <li
-            role="none"
             ref={serviciosDropdownRef}
             className={styles.dropdownContainer}
             onMouseEnter={handleServiciosMouseEnter}
@@ -334,7 +327,6 @@ const NavBar = () => {
 
           {/* Dropdown de Negocios Externos */}
           {/* <li
-            role="none"
             ref={negociosDropdownRef}
             className={styles.dropdownContainer}
             onMouseEnter={handleNegociosMouseEnter}
@@ -372,7 +364,7 @@ const NavBar = () => {
             )}
           </li> */}
 
-          <li role="none">
+          <li>
             <Link
               href="/directorio"
               title="Directorio de negocios y servicios del Putumayo"
@@ -382,7 +374,7 @@ const NavBar = () => {
             </Link>
           </li>
 
-          <li role="none">
+          <li>
             <Link
               href="/sobre-nosotros"
               title="Sobre nosotros"
@@ -394,7 +386,7 @@ const NavBar = () => {
 
           {/* Enlace a Mi Cuenta solo para usuarios autenticados */}
           <SignedIn>
-            <li role="none">
+            <li>
               <Link
                 href="/perfil"
                 title="Ir a mi cuenta"
@@ -405,7 +397,7 @@ const NavBar = () => {
             </li>
             {/* Mis Anuncios solo para el admin */}
             {mounted && userIsAdmin && (
-              <li role="none">
+              <li>
                 <Link
                   href="/mis-anuncios"
                   title="Gestionar mis anuncios"
@@ -417,7 +409,7 @@ const NavBar = () => {
             )}
             {/* Enlace a panel de tienda para dueños de tienda */}
             {mounted && userIsTienda && (
-              <li role="none">
+              <li>
                 <Link
                   href="/tienda/dashboard"
                   title="Ir al panel de mi tienda"
@@ -431,7 +423,7 @@ const NavBar = () => {
 
           {/* Botón de Dashboard solo para admins */}
           {mounted && userIsAdmin && (
-            <li role="none">
+            <li>
               <Link
                 href="/dashboard"
                 title="Ir al dashboard"
@@ -444,7 +436,7 @@ const NavBar = () => {
           )}
 
           {/* Minecraft Theme Toggle - Solo visible en móvil */}
-          <li role="none" className={styles.mobileAccessibilityItem}>
+          <li className={styles.mobileAccessibilityItem}>
             <button
               onClick={() => {
                 toggleMinecraftTheme();
@@ -464,7 +456,7 @@ const NavBar = () => {
           </li>
 
           {/* Botones de autenticación en móvil */}
-          <li role="none" className={styles.mobileAuthItem}>
+          <li className={styles.mobileAuthItem}>
             <SignedOut>
               <SignInButton mode="modal">
                 <button
@@ -493,7 +485,7 @@ const NavBar = () => {
           {/* Celular (< 768 px): accesibilidad al final del menú, azul con icono blanco
               (y al revés en modo oscuro) */}
           {ubicacionA11y === "menu" && (
-            <li role="none" className={styles.mobileAccessibilityItem}>
+            <li className={styles.mobileAccessibilityItem}>
               <AccesibilidadMenu variante="menu" alAbrir={handleLinkClick} />
             </li>
           )}

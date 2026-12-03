@@ -28,13 +28,13 @@
     position: absolute;
     top: -5px;
     right: -5px;
-    background: #ff4757;
-    color: white;
-    font-size: 10px;
+    background: #fff;
+    color: #1d4ed8;
+    font-size: 11px;
     font-weight: bold;
     padding: 3px 6px;
     border-radius: 10px;
-    box-shadow: 0 2px 8px rgba(255, 71, 87, 0.4);
+    box-shadow: 0 2px 8px rgba(29, 78, 216, 0.4);
   }
 
   &:hover {
@@ -47,10 +47,10 @@
   }
 
   &.open {
-    background: #ff4757;
+    background: #1d4ed8;
 
     &:hover {
-      box-shadow: 0 6px 25px rgba(255, 71, 87, 0.5);
+      box-shadow: 0 6px 25px rgba(29, 78, 216, 0.5);
     }
   }
 }

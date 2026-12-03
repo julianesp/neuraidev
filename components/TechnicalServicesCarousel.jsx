@@ -173,7 +173,7 @@ const TechnicalServicesCarousel = () => {
               }}
             />
             <div className="absolute top-4 left-4">
-              <div className="bg-blue-500 text-white p-3 rounded-full text-2xl">
+              <div className="bg-blue-600 text-white p-3 rounded-full text-2xl">
                 {currentService.icon}
               </div>
             </div>
@@ -285,7 +285,7 @@ const TechnicalServicesCarousel = () => {
             href="https://wa.me/573174503604?text=Hola, necesito información sobre servicios técnicos"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center bg-green-500 text-white px-6 py-3 rounded-lg font-medium hover:bg-green-600 transition-colors"
+            className="inline-flex items-center bg-green-700 text-white px-6 py-3 rounded-lg font-medium hover:bg-green-800 transition-colors"
           >
             <svg
               className="w-5 h-5 mr-2"
@@ -299,7 +299,7 @@ const TechnicalServicesCarousel = () => {
 
           {/* <Link
             href="tel:+573174503604"
-            className="inline-flex items-center bg-blue-500 text-white px-6 py-3 rounded-lg font-medium hover:bg-blue-600 transition-colors"
+            className="inline-flex items-center bg-blue-600 text-white px-6 py-3 rounded-lg font-medium hover:bg-blue-700 transition-colors"
           >
             <svg
               className="w-5 h-5 mr-2"

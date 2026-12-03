@@ -128,6 +128,7 @@ Hola, me gustaría obtener información sobre este producto:
             <div
               className={styles.barra}
               role="progressbar"
+              aria-label="Progreso del formulario"
               aria-valuemin={1}
               aria-valuemax={PASOS.length}
               aria-valuenow={paso + 1}

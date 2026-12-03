@@ -147,7 +147,7 @@ export default function ShoppingCart() {
       />
 
       {/* Drawer lateral derecho (una sola columna) */}
-      <aside
+      <div
         role="dialog"
         aria-modal="true"
         aria-label="Carrito de compras"
@@ -448,7 +448,7 @@ export default function ShoppingCart() {
             )}
           </>
         )}
-      </aside>
+      </div>
 
       {/* Modal de Selección de Método de Pago */}
       <CartPaymentMethodModal

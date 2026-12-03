@@ -1,6 +1,8 @@
 /** @type {import('tailwindcss').Config} */
 module.exports = {
   darkMode: ["class"],
+  // Clases usadas en components/ y containers/ (no se escanean): colores accesibles (contraste AA)
+  safelist: ["bg-blue-600", "hover:bg-blue-700", "bg-green-700", "hover:bg-green-800"],
   content: [
     "./src/pages/**/*.{js,ts,jsx,tsx,mdx}",
     "./src/components/**/*.{js,ts,jsx,tsx,mdx}",

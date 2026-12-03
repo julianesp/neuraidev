@@ -118,7 +118,7 @@ const SoldMarker = ({ producto, onToggleSold, showAdmin = true }) => {
               {/* Botón de configuración */}
               <button
                 onClick={() => setShowSettings(true)}
-                className="w-full bg-blue-500 hover:bg-blue-600 text-white py-2 px-3 rounded text-sm flex items-center justify-center gap-2"
+                className="w-full bg-blue-600 hover:bg-blue-700 text-white py-2 px-3 rounded text-sm flex items-center justify-center gap-2"
               >
                 <Settings size={16} />
                 Configurar estilos
@@ -280,7 +280,7 @@ const SoldMarker = ({ producto, onToggleSold, showAdmin = true }) => {
               </button>
               <button
                 onClick={saveStyles}
-                className="flex-1 px-4 py-2 bg-blue-500 hover:bg-blue-600 text-white rounded transition-colors flex items-center justify-center gap-2"
+                className="flex-1 px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded transition-colors flex items-center justify-center gap-2"
               >
                 <Save size={16} />
                 Guardar
