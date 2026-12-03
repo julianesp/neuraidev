@@ -20,6 +20,7 @@ import {
   subirArchivosLugar,
   textoEstado,
 } from "@/app/colon/subirMedia";
+import { PUEBLOS, pueblosPorSlug } from "@/lib/pueblos";
 
 /**
  * Lugares de Colón (parque, termales, iglesia…): nombre, descripción, orden,
@@ -31,19 +32,21 @@ export default function LugaresAdmin() {
   const [cargando, setCargando] = useState(true);
   const [nuevo, setNuevo] = useState("");
   const [creando, setCreando] = useState(false);
+  const [pueblo, setPueblo] = useState("colon");
 
   const cargar = useCallback(async () => {
     try {
-      const r = await fetch("/api/colon", { cache: "no-store" });
+      const r = await fetch(`/api/colon?pueblo=${pueblo}`, { cache: "no-store" });
       const d = await r.json();
       setLugares(Array.isArray(d.lugares) ? d.lugares : []);
       setMedia(Array.isArray(d.media) ? d.media : []);
     } finally {
       setCargando(false);
     }
-  }, []);
+  }, [pueblo]);
 
   useEffect(() => {
+    setCargando(true);
     cargar();
   }, [cargar]);
 
@@ -67,7 +70,7 @@ export default function LugaresAdmin() {
     e.preventDefault();
     if (!nuevo.trim()) return;
     setCreando(true);
-    await accion("POST", { accion: "crear_lugar", titulo: nuevo });
+    await accion("POST", { accion: "crear_lugar", titulo: nuevo, pueblo });
     setNuevo("");
     setCreando(false);
   };
@@ -76,8 +79,28 @@ export default function LugaresAdmin() {
     <section id="lugares" className="mb-10 scroll-mt-24">
       <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-1">Lugares</h2>
       <p className="text-sm text-gray-500 dark:text-gray-400 mb-3">
-        Tarjetas de «Lugares de Colón». La primera foto de cada lugar es su portada.
+        Tarjetas de «Lugares de {pueblosPorSlug[pueblo].nombre}». La primera foto de cada lugar es su portada
+        (con la estrella eliges otra).
       </p>
+
+      <div className="mb-3 flex flex-wrap gap-2" role="tablist" aria-label="Pueblo">
+        {PUEBLOS.map((p) => (
+          <button
+            key={p.slug}
+            type="button"
+            role="tab"
+            aria-selected={pueblo === p.slug}
+            onClick={() => setPueblo(p.slug)}
+            className={`rounded-full px-4 py-1.5 text-sm font-semibold ${
+              pueblo === p.slug
+                ? "bg-blue-600 text-white"
+                : "border border-gray-300 text-gray-700 hover:bg-gray-50 dark:border-gray-600 dark:text-gray-300 dark:hover:bg-gray-700"
+            }`}
+          >
+            {p.nombre}
+          </button>
+        ))}
+      </div>
 
       <form
         onSubmit={crear}

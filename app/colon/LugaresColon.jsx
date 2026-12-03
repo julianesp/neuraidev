@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { useUser } from "@clerk/nextjs";
+import { SignInButton, useUser } from "@clerk/nextjs";
 import { isAdmin } from "@/lib/auth/roles";
 import { lugares as lugaresRespaldo } from "./lugares";
 import {
@@ -11,6 +11,7 @@ import {
   fechaLegible,
   subirArchivosLugar,
   textoEstado,
+  API_APORTES,
 } from "./subirMedia";
 import styles from "./Colon.module.scss";
 
@@ -24,8 +25,14 @@ import styles from "./Colon.module.scss";
  * pueden crear lugares y subir/borrar fotos y vídeos aquí mismo.
  * lugaresDb: undefined = cargando · null = la API falló (se usa app/colon/lugares.js).
  */
-export default function LugaresColon({ lugaresDb, media = [], onCambio }) {
-  const { user } = useUser();
+export default function LugaresColon({
+  lugaresDb,
+  media = [],
+  onCambio,
+  pueblo = "colon",
+  nombrePueblo = "Colón",
+}) {
+  const { user, isSignedIn } = useUser();
   const admin = isAdmin(user);
 
   const lugares = useMemo(() => {
@@ -82,11 +89,12 @@ export default function LugaresColon({ lugaresDb, media = [], onCambio }) {
   return (
     <section className={styles.lugaresSection} aria-labelledby="lugares-titulo">
       <h2 id="lugares-titulo" className={styles.eventosTitulo}>
-        Lugares de Colón
+        Lugares de {nombrePueblo}
       </h2>
 
       {admin && (
         <NuevoLugar
+          pueblo={pueblo}
           onCreado={async (lugar) => {
             await onCambio?.();
             setAbierto(lugar.id);
@@ -164,6 +172,10 @@ export default function LugaresColon({ lugaresDb, media = [], onCambio }) {
             />
           )}
 
+          {!admin && (
+            <AportarMedia lugar={lugarAbierto} firmado={!!isSignedIn} nombrePueblo={nombrePueblo} />
+          )}
+
           {lugarAbierto.fotos.length === 0 ? (
             <p className={styles.vacio}>Este lugar aún no tiene fotos ni vídeos.</p>
           ) : (
@@ -203,7 +215,10 @@ export default function LugaresColon({ lugaresDb, media = [], onCambio }) {
                     )}
                   </button>
                   {admin && foto.id && (
-                    <BorrarMedia id={foto.id} tipo={foto.tipo} onCambio={onCambio} />
+                    <>
+                      <PortadaMedia id={foto.id} esPortada={i === 0} onCambio={onCambio} />
+                      <BorrarMedia id={foto.id} tipo={foto.tipo} onCambio={onCambio} />
+                    </>
                   )}
                 </div>
               ))}
@@ -227,6 +242,7 @@ export default function LugaresColon({ lugaresDb, media = [], onCambio }) {
 
 function SubirMedia({ lugar, onCambio, onLugarBorrado }) {
   const inputRef = useRef(null);
+  const portadaRef = useRef(null);
   const [cola, setCola] = useState([]); // { nombre, estado, progreso, error }
   const ocupado = cola.some((c) => c.estado === "subiendo" || c.estado === "procesando");
 
@@ -235,6 +251,23 @@ function SubirMedia({ lugar, onCambio, onLugarBorrado }) {
     e.target.value = "";
     if (archivos.length === 0) return;
     const ok = await subirArchivosLugar(lugar.id, archivos, setCola);
+    if (ok > 0) await onCambio?.();
+  };
+
+  // Sube una foto nueva y la deja como portada del lugar
+  const elegirPortada = async (e) => {
+    const archivo = e.target.files?.[0];
+    e.target.value = "";
+    if (!archivo) return;
+    let nueva = null;
+    const ok = await subirArchivosLugar(lugar.id, [archivo], setCola, { onMedia: (m) => (nueva = m) });
+    if (ok > 0 && nueva?.id) {
+      try {
+        await apiLugares("PATCH", { accion: "portada", id: nueva.id });
+      } catch (err) {
+        window.alert(err.message);
+      }
+    }
     if (ok > 0) await onCambio?.();
   };
 
@@ -260,6 +293,15 @@ function SubirMedia({ lugar, onCambio, onLugarBorrado }) {
         >
           <IconoSubir /> {ocupado ? "Subiendo…" : "Subir fotos o vídeos"}
         </button>
+        <button
+          type="button"
+          className={styles.adminBotonSecundario}
+          onClick={() => portadaRef.current?.click()}
+          disabled={ocupado}
+          title="Sube una imagen nueva y la deja como portada de este lugar"
+        >
+          <IconoImagen /> Cambiar imagen de portada
+        </button>
         <a href="/dashboard/colon#lugares" className={styles.adminBotonSecundario}>
           Editar nombre y orden
         </a>
@@ -274,6 +316,7 @@ function SubirMedia({ lugar, onCambio, onLugarBorrado }) {
           hidden
           onChange={elegir}
         />
+        <input ref={portadaRef} type="file" accept="image/*" hidden onChange={elegirPortada} />
       </div>
       <p className={styles.adminNota}>
         Se publican al instante. Las fotos se reducen y llevan la marca «Foto tomada por neurai.dev».
@@ -319,7 +362,100 @@ function BorrarMedia({ id, tipo, onCambio }) {
   );
 }
 
-function NuevoLugar({ onCreado }) {
+function PortadaMedia({ id, esPortada, onCambio }) {
+  const [guardando, setGuardando] = useState(false);
+  const poner = async () => {
+    setGuardando(true);
+    try {
+      await apiLugares("PATCH", { accion: "portada", id });
+      await onCambio?.();
+    } catch (err) {
+      window.alert(err.message);
+    }
+    setGuardando(false);
+  };
+  if (esPortada) {
+    return <span className={styles.adminPortadaActual}>Portada</span>;
+  }
+  return (
+    <button
+      type="button"
+      className={styles.adminPortada}
+      onClick={poner}
+      disabled={guardando}
+      aria-label="Usar como portada del lugar"
+      title="Usar como portada"
+    >
+      <IconoEstrella />
+    </button>
+  );
+}
+
+// ── Aportes de habitantes (con sesión; el admin los aprueba) ──────────────────
+
+function AportarMedia({ lugar, firmado, nombrePueblo }) {
+  const inputRef = useRef(null);
+  const [cola, setCola] = useState([]);
+  const [enviados, setEnviados] = useState(0);
+  const ocupado = cola.some((c) => c.estado === "subiendo" || c.estado === "procesando");
+
+  const elegir = async (e) => {
+    const archivos = [...(e.target.files || [])];
+    e.target.value = "";
+    if (archivos.length === 0) return;
+    const ok = await subirArchivosLugar(lugar.id, archivos, setCola, { api: API_APORTES });
+    setEnviados((n) => n + ok);
+  };
+
+  return (
+    <div className={styles.aportePanel}>
+      <p className={styles.aporteTitulo}>¿Tienes fotos o vídeos de {lugar.titulo}?</p>
+      <p className={styles.adminNota}>
+        Compártelos con la comunidad de {nombrePueblo}. Se publican cuando el administrador los revisa y aprueba.
+      </p>
+      {firmado ? (
+        <>
+          <div className={styles.adminAcciones}>
+            <button
+              type="button"
+              className={styles.adminBoton}
+              onClick={() => inputRef.current?.click()}
+              disabled={ocupado}
+            >
+              <IconoSubir /> {ocupado ? "Enviando…" : "Compartir fotos o vídeos"}
+            </button>
+            <input ref={inputRef} type="file" accept="image/*,video/*" multiple hidden onChange={elegir} />
+          </div>
+          {enviados > 0 && !ocupado && (
+            <p className={styles.aporteGracias} role="status">
+              ¡Gracias! Recibimos {enviados === 1 ? "tu aporte" : `tus ${enviados} aportes`}. Aparecerá{enviados === 1 ? "" : "n"} cuando lo revise el administrador.
+            </p>
+          )}
+          {cola.length > 0 && (
+            <ul className={styles.adminCola}>
+              {cola.map((c, i) => (
+                <li key={i} className={c.estado === "error" ? styles.adminColaError : undefined}>
+                  <span className={styles.adminColaNombre}>{c.nombre}</span>
+                  <span>{c.estado === "listo" ? "Enviado: pendiente de aprobación" : textoEstado(c)}</span>
+                </li>
+              ))}
+            </ul>
+          )}
+        </>
+      ) : (
+        <div className={styles.adminAcciones}>
+          <SignInButton mode="modal">
+            <button type="button" className={styles.adminBoton}>
+              Inicia sesión para compartir
+            </button>
+          </SignInButton>
+        </div>
+      )}
+    </div>
+  );
+}
+
+function NuevoLugar({ onCreado, pueblo = "colon" }) {
   const [abierto, setAbierto] = useState(false);
   const [titulo, setTitulo] = useState("");
   const [descripcion, setDescripcion] = useState("");
@@ -331,7 +467,7 @@ function NuevoLugar({ onCreado }) {
     setGuardando(true);
     setError("");
     try {
-      const { lugar } = await apiLugares("POST", { accion: "crear_lugar", titulo, descripcion });
+      const { lugar } = await apiLugares("POST", { accion: "crear_lugar", titulo, descripcion, pueblo });
       setTitulo("");
       setDescripcion("");
       setAbierto(false);
@@ -761,6 +897,22 @@ function IconoPlay() {
   return (
     <svg {...svgProps} width={28} height={28} fill="currentColor" stroke="none">
       <path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z" />
+    </svg>
+  );
+}
+function IconoImagen() {
+  return (
+    <svg {...svgProps} width={18} height={18}>
+      <rect x="3" y="4" width="18" height="16" rx="2" />
+      <circle cx="9" cy="10" r="1.5" />
+      <path d="M21 16l-5-5-8 9" />
+    </svg>
+  );
+}
+function IconoEstrella() {
+  return (
+    <svg {...svgProps} width={18} height={18}>
+      <path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z" />
     </svg>
   );
 }

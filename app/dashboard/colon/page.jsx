@@ -12,6 +12,7 @@ import {
   Star,
 } from "lucide-react";
 import LugaresAdmin from "./LugaresAdmin";
+import AportesPendientes from "./AportesPendientes";
 
 // Sube un archivo a R2 vía el endpoint existente. Devuelve { url, path }.
 async function subirArchivoR2(file) {
@@ -459,7 +460,10 @@ export default function ColonDashboardPage() {
             </div>
           </div>
 
-          {/* ── Lugares: parque, termales, iglesia… ── */}
+          {/* ── Aportes de habitantes por aprobar ── */}
+          <AportesPendientes />
+
+          {/* ── Lugares de cada pueblo: parque, termales, iglesia… ── */}
           <LugaresAdmin />
 
           {/* ── Eventos ── */}

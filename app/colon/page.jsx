@@ -6,6 +6,7 @@ import styles from "./Colon.module.scss";
 import LugaresColon from "./LugaresColon";
 import ClimaColon from "./ClimaColon";
 import { Eye } from "lucide-react";
+import OtrosPueblos from "./OtrosPueblos";
 
 export default function ColonPage() {
   const [config, setConfig] = useState(null);
@@ -119,6 +120,9 @@ export default function ColonPage() {
           </div>
         )}
       </section>
+
+      {/* Sibundoy, Santiago y San Francisco */}
+      <OtrosPueblos actual="colon" />
     </main>
   );
 }

@@ -4,9 +4,11 @@
 // versiones de la foto con la marca y lo registra en D1.
 
 export const API_LUGARES = "/api/admin/colon/lugares";
+// Aportes de habitantes con sesión: quedan por aprobar
+export const API_APORTES = "/api/colon/aportes";
 
-export async function apiLugares(method, body) {
-  const r = await fetch(API_LUGARES, {
+export async function apiLugares(method, body, url = API_LUGARES) {
+  const r = await fetch(url, {
     method,
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(body),
@@ -64,7 +66,8 @@ function subirConProgreso(url, archivo, contentType, onProgreso) {
  * { nombre, estado: esperando|subiendo|procesando|listo|error, progreso, error }
  * Devuelve cuántos se subieron bien.
  */
-export async function subirArchivosLugar(lugarId, archivos, onCola) {
+export async function subirArchivosLugar(lugarId, archivos, onCola, opciones = {}) {
+  const { api = API_LUGARES, onMedia } = opciones;
   let cola = archivos.map((a) => ({ nombre: a.name, estado: "esperando", progreso: 0 }));
   const actualizar = (i, cambios) => {
     cola = cola.map((item, j) => (j === i ? { ...item, ...cambios } : item));
@@ -76,20 +79,29 @@ export async function subirArchivosLugar(lugarId, archivos, onCola) {
   for (const [i, archivo] of archivos.entries()) {
     try {
       actualizar(i, { estado: "subiendo" });
-      const { uploadUrl, key, contentType, tipo } = await apiLugares("POST", {
-        accion: "presign",
-        lugar_id: lugarId,
-        fileName: archivo.name,
-        contentType: archivo.type,
-      });
+      const { uploadUrl, key, contentType, tipo } = await apiLugares(
+        "POST",
+        {
+          accion: "presign",
+          lugar_id: lugarId,
+          fileName: archivo.name,
+          contentType: archivo.type,
+        },
+        api
+      );
       await subirConProgreso(uploadUrl, archivo, contentType, (p) => actualizar(i, { progreso: p }));
       actualizar(i, { estado: "procesando", progreso: 100 });
-      await apiLugares("POST", {
-        accion: tipo,
-        lugar_id: lugarId,
-        key,
-        fecha_archivo: fechaArchivo(archivo),
-      });
+      const { media } = await apiLugares(
+        "POST",
+        {
+          accion: tipo,
+          lugar_id: lugarId,
+          key,
+          fecha_archivo: fechaArchivo(archivo),
+        },
+        api
+      );
+      onMedia?.(media);
       actualizar(i, { estado: "listo" });
       ok++;
     } catch (err) {
