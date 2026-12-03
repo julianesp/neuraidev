@@ -73,7 +73,8 @@ export default function AvisoDescuento() {
 
   const faltan = diasFaltan(descuento);
   const cuando = faltan <= 0 ? "¡Es hoy!" : faltan === 1 ? "Es mañana" : `Faltan ${faltan} días`;
-  const fecha = fechaLarga(descuento);
+  const texto = fechaLarga(descuento);
+  const fecha = texto.charAt(0).toUpperCase() + texto.slice(1); // «Lunes, 7 de diciembre»
 
   return (
     <div
@@ -104,7 +105,7 @@ export default function AvisoDescuento() {
         </div>
 
         <div className="p-6 text-center">
-          <h2 id="aviso-desc-titulo" className="text-lg font-bold capitalize text-gray-900 dark:text-white">
+          <h2 id="aviso-desc-titulo" className="text-lg font-bold text-gray-900 dark:text-white">
             {fecha}
           </h2>
           <p className="mt-1 inline-block rounded-full bg-blue-50 px-3 py-0.5 text-sm font-semibold text-blue-700 dark:bg-blue-900/40 dark:text-blue-300">
