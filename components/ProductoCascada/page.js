@@ -145,13 +145,13 @@ export default function ProductoCascada({
                   generateProductSlug(producto),
                   producto,
                 )}
-                className={`group relative rounded-2xl shadow-md overflow-hidden transition-all duration-300 hover:shadow-2xl hover:-translate-y-1 block ${
+                className={`group relative rounded-2xl shadow-md overflow-hidden bg-gray-800 transition-all duration-300 hover:shadow-2xl hover:-translate-y-1 block ${styles.girarAlPasar} ${
                   isOutOfStock ? "opacity-70" : ""
                 } ${isHorizontal ? "col-span-2" : "col-span-1"}`}
                 style={{ height: "300px" }}
               >
                 {/* Imagen de fondo con overlay */}
-                <div className="absolute inset-0 w-full h-full">
+                <div className={`absolute inset-0 w-full h-full ${styles.imagenGira}`}>
                   {images.map((img, idx) => {
                     const imageErrorKey = `${producto.id}-${idx}`;
                     const hasImageError = imageErrors[imageErrorKey];

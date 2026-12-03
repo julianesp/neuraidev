@@ -10,3 +10,23 @@
     padding: 0;
    } 
 }
+
+
+/* Giro de 360° de la foto al pasar el mouse (solo computador con mouse y si no
+   se pidió reducir el movimiento). Las fotos son estáticas: el giro da la
+   sensación de producto en 3D. El título y el botón del carrito no giran. */
+@keyframes giro360 {
+  from {
+    transform: perspective(900px) rotateY(0deg);
+  }
+  to {
+    transform: perspective(900px) rotateY(360deg);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .girarAlPasar:hover .imagenGira {
+    animation: giro360 0.9s cubic-bezier(0.4, 0, 0.2, 1) 1;
+    will-change: transform;
+  }
+}
