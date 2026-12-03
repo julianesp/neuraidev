@@ -26,7 +26,7 @@ const Footer = () => {
         <div className={styles.footerLinks}>
           {/* Columna 1: Navegación */}
           <div className={styles.linkColumn}>
-            <h4 className={`${styles.columnTitle} text-white`}>Navegación</h4>
+            <h3 className={`${styles.columnTitle} text-white`}>Navegación</h3>
             <ul className={styles.linkList}>
               <li>
                 <Link href="/">Inicio</Link>
@@ -57,7 +57,7 @@ const Footer = () => {
 
           {/* Columna 2: Tienda */}
           <div className={styles.linkColumn}>
-            <h4 className={`${styles.columnTitle} text-white`}>Tienda</h4>
+            <h3 className={`${styles.columnTitle} text-white`}>Tienda</h3>
             <ul className={styles.linkList}>
               <li>
                 <Link href="/accesorios/destacados">Destacados</Link>
@@ -76,7 +76,7 @@ const Footer = () => {
 
           {/* Columna 3: Servicios */}
           <div className={styles.linkColumn}>
-            <h4 className={`${styles.columnTitle} text-white`}>Servicios</h4>
+            <h3 className={`${styles.columnTitle} text-white`}>Servicios</h3>
             <ul className={styles.linkList}>
               <li>
                 <Link href="/servicios/tecnico-sistemas">
@@ -101,7 +101,7 @@ const Footer = () => {
 
           {/* Columna 4: Contacto */}
           <div className={styles.linkColumn}>
-            <h4 className={`${styles.columnTitle} text-white`}>Contacto</h4>
+            <h3 className={`${styles.columnTitle} text-white`}>Contacto</h3>
             <ul className={styles.linkList}>
               <li>
                 <Link
@@ -122,7 +122,6 @@ const Footer = () => {
               <li>
                 <Link
                   href="https://wa.me/573174503604"
-                aria-label="WhatsApp (se abre en una pestaña nueva)"
                   target="_blank"
                   className={styles.contactLink}
                 >
@@ -232,6 +231,7 @@ const Footer = () => {
               </Link>
               <Link
                 href="https://wa.me/573174503604"
+                aria-label="WhatsApp (se abre en una pestaña nueva)"
                 target="_blank"
                 rel="noreferrer"
                 className={styles.socialIcon}

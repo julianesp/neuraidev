@@ -166,7 +166,7 @@ export default async function DirectorioPage({ searchParams }) {
       <div className="mt-3 flex justify-center">
         <Link
           href={href(base, { abierto: filtros.abierto ? "" : "1", pagina: "" })}
-          aria-pressed={filtros.abierto}
+          aria-current={filtros.abierto ? "true" : undefined}
           className={`inline-flex items-center gap-2 rounded-full border px-4 py-1.5 text-sm font-medium transition ${
             filtros.abierto
               ? "border-blue-600 bg-blue-600 !text-white"

@@ -243,26 +243,32 @@
   left: 50%;
   transform: translateX(-50%);
   display: flex;
-  gap: 10px;
+  gap: 0;
   z-index: 105; // Mayor que el carouselContainer
 }
 
 .indicator {
-  width: 12px;
-  height: 12px;
+  // Punto visual de 12 px dentro de un área táctil de 24 px (WCAG 2.5.8)
+  box-sizing: border-box;
+  width: 24px;
+  height: 24px;
+  padding: 6px;
+  background-clip: content-box;
   border-radius: 50%;
   border: none;
   background: rgba(255, 255, 255, 0.5);
+  background-clip: content-box;
   cursor: pointer;
   transition: all 0.3s ease;
 
   &.active {
     background: white;
+    background-clip: content-box;
     transform: scale(1.2);
   }
 
   &:hover {
-    background: rgba(255, 255, 255, 0.8);
+    background-color: rgba(255, 255, 255, 0.8);
   }
 }
 

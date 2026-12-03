@@ -261,7 +261,8 @@ const TechnicalServicesCarousel = () => {
             <button
               key={index}
               onClick={() => goToSlide(index)}
-              className={`w-3 h-3 rounded-full transition-all duration-300 ${
+              style={{ width: 24, height: 24, padding: 6, backgroundClip: "content-box" }}
+              className={`rounded-full transition-all duration-300 ${
                 index === currentIndex
                   ? "bg-white shadow-lg scale-125"
                   : "bg-white/40 hover:bg-white/60 hover:scale-110"
