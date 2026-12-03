@@ -89,11 +89,11 @@ export default function ProductDetailWrapper({ apiUrl, categoryName }) {
 
   if (loading) {
     return (
-      <main className="py-14">
+      <div data-pagina className="py-14">
         <div className="max-w-6xl mx-auto px-4 flex justify-center items-center min-h-64">
           <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary"></div>
         </div>
-      </main>
+      </div>
     );
   }
 
@@ -101,7 +101,7 @@ export default function ProductDetailWrapper({ apiUrl, categoryName }) {
     const categorySlug = apiUrl.replace(/^\//, '').replace(/\.json$/, '');
     
     return (
-      <main className="py-14">
+      <div data-pagina className="py-14">
         <div className="max-w-6xl mx-auto px-4 text-center">
           <h1 className="text-2xl font-bold mb-4">Producto no encontrado</h1>
           <p className="text-gray-600 mb-4">
@@ -114,18 +114,18 @@ export default function ProductDetailWrapper({ apiUrl, categoryName }) {
             Ver todos los accesorios de {categoryName}
           </a>
         </div>
-      </main>
+      </div>
     );
   }
 
   return (
-    <main className="py-14">
+    <div data-pagina className="py-14">
       <div className="max-w-6xl mx-auto px-4">
         <AccesoriosContainer
           accesorio={productData}
           otrosAccesorios={otherProducts}
         />
       </div>
-    </main>
+    </div>
   );
 }

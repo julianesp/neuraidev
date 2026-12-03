@@ -77,7 +77,7 @@ export default function Servicios() {
   ];
 
   return (
-    <main className={styles.container}>
+    <div data-pagina className={styles.container}>
       {/* Hero Section */}
       <section className={styles.hero}>
         <div className={styles.heroContent}>
@@ -278,6 +278,6 @@ export default function Servicios() {
           </div>
         </div>
       </section>
-    </main>
+    </div>
   );
 }

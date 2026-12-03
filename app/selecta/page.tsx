@@ -211,7 +211,7 @@ export default function SelectaFMPage() {
         </header>
 
         {/* Main Content */}
-        <main className="max-w-4xl mx-auto px-4 py-4">
+        <div data-pagina className="max-w-4xl mx-auto px-4 py-4">
           {/* Card Principal del Reproductor */}
           <div className="bg-gradient-to-br from-white/10 to-white/5 backdrop-blur-xl rounded-3xl border border-white/20 p-12 mb-8 shadow-2xl">
             {/* Albumart / Logo */}
@@ -478,7 +478,7 @@ export default function SelectaFMPage() {
               )} */}
             </div>
           </div>
-        </main>
+        </div>
 
         {/* Footer */}
         <footer className="border-t border-white/10 bg-black/30 backdrop-blur mt-16">

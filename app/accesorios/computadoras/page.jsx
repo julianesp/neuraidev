@@ -45,7 +45,7 @@ export default async function ComputadorasPage({ searchParams }) {
     : "Accesorios para Computadoras";
 
   return (
-    <main className="py-14 min-h-screen bg-gray-50 dark:bg-gray-900">
+    <div data-pagina className="py-14 min-h-screen bg-gray-50 dark:bg-gray-900">
       <div className="max-w-7xl mx-auto px-4">
         <CategoryProductGrid
           productos={productosFiltrados}
@@ -54,6 +54,6 @@ export default async function ComputadorasPage({ searchParams }) {
           subcategoria={subcategoria}
         />
       </div>
-    </main>
+    </div>
   );
 }

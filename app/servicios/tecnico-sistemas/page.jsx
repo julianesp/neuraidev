@@ -252,7 +252,7 @@ export default function TecnicoSistemas() {
   ];
 
   return (
-    <main className={styles.container}>
+    <div data-pagina className={styles.container}>
       {/* Hero */}
       <section className={styles.hero}>
         <div className={styles.heroContent}>
@@ -396,6 +396,6 @@ export default function TecnicoSistemas() {
           </Link>
         </div>
       </section>
-    </main>
+    </div>
   );
 }

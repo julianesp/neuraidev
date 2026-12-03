@@ -270,7 +270,7 @@ export default function Inicio() {
           });
         }}
       />
-      <main
+      <div data-pagina
         className={`${styles.container} bg-white text-black dark:bg-gray-800 dark:text-white`}
         style={{
           margin: 0,
@@ -641,7 +641,7 @@ export default function Inicio() {
         <div className="mb-16 md:mb-0">
           <BackToTop />
         </div>
-      </main>
+      </div>
 
       {/* Vitrina de clientes + testimonios (prueba social).
           siempreFormulario: el formulario para dejar opinión se muestra

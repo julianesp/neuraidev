@@ -29,7 +29,7 @@ export default async function CartelPage({ params }) {
   });
 
   return (
-    <main className="pb-16 pt-24 print:p-0">
+    <div data-pagina className="pb-16 pt-24 print:p-0">
       {/* Al imprimir, el cartel cubre toda la hoja y oculta navbar y footer. */}
       <style>{`
         @page { size: A4; margin: 0; }
@@ -74,6 +74,6 @@ export default async function CartelPage({ params }) {
           <p className="text-xs text-gray-500">Directorio de negocios del Putumayo</p>
         </div>
       </section>
-    </main>
+    </div>
   );
 }

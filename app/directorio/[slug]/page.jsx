@@ -144,7 +144,7 @@ export default async function FichaNegocioPage({ params }) {
   };
 
   return (
-    <main className="mx-auto w-full max-w-4xl px-4 pt-24 pb-8 sm:pt-28">
+    <div data-pagina className="mx-auto w-full max-w-4xl px-4 pt-24 pb-8 sm:pt-28">
       <RegistrarVista negocioId={n.id} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
@@ -382,6 +382,6 @@ export default async function FichaNegocioPage({ params }) {
           </a>
         </aside>
       </div>
-    </main>
+    </div>
   );
 }

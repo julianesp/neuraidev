@@ -46,7 +46,7 @@ export default async function GeneralesPage({ searchParams }) {
       : "Accesorios Generales";
 
     return (
-      <main className="py-14 min-h-screen bg-gray-50 dark:bg-gray-900">
+      <div data-pagina className="py-14 min-h-screen bg-gray-50 dark:bg-gray-900">
         <div className="max-w-7xl mx-auto px-4">
           <CategoryProductGrid
             productos={productosFiltrados}
@@ -55,19 +55,19 @@ export default async function GeneralesPage({ searchParams }) {
             subcategoria={subcategoria}
           />
         </div>
-      </main>
+      </div>
     );
   } catch (error) {
     console.error("[GeneralesPage] Error:", error);
     return (
-      <main className="py-14">
+      <div data-pagina className="py-14">
         <div className="max-w-6xl mx-auto px-4">
           <div className="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded">
             <p className="font-bold">Error al cargar productos</p>
             <p>{error.message}</p>
           </div>
         </div>
-      </main>
+      </div>
     );
   }
 }

@@ -125,7 +125,7 @@ export default function TiendaLayout({ children }) {
 
         {/* Contenido */}
         <div className={`transition-all duration-300 min-h-screen ${sidebarOpen ? "lg:pl-64" : "lg:pl-0"}`}>
-          <main className="p-6 lg:p-8 pb-24">{children}</main>
+          <div data-pagina className="p-6 lg:p-8 pb-24">{children}</div>
         </div>
 
         {/* Overlay móvil */}

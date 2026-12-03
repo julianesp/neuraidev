@@ -109,7 +109,7 @@ export default async function DirectorioPage({ searchParams }) {
   const base = { q: filtros.q, municipio: filtros.municipio, categoria: filtros.categoria, abierto: filtros.abierto ? "1" : "" };
 
   return (
-    <main className="mx-auto w-full max-w-6xl px-4 pt-24 pb-8 sm:pt-28 sm:pb-12">
+    <div data-pagina className="mx-auto w-full max-w-6xl px-4 pt-24 pb-8 sm:pt-28 sm:pb-12">
       <header className="text-center">
         <h1 className="text-3xl font-bold text-gray-900 dark:text-white sm:text-4xl">
           Directorio de negocios del Putumayo
@@ -291,6 +291,6 @@ export default async function DirectorioPage({ searchParams }) {
       </section>
 
       {productos.length > 0 && <CarruselProductos productos={productos} />}
-    </main>
+    </div>
   );
 }

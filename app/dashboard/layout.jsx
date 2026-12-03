@@ -371,7 +371,7 @@ export default function DashboardLayout({ children }) {
           <div
             className={`transition-all duration-300 min-h-screen dark:bg-gray-700 ${sidebarOpen ? "lg:pl-64" : "lg:pl-0"}`}
           >
-            <main className="px-3 py-6 lg:px-8 lg:py-8 pb-24">{children}</main>
+            <div data-pagina className="px-3 py-6 lg:px-8 lg:py-8 pb-24">{children}</div>
           </div>
 
           {/* Overlay for mobile */}

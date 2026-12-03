@@ -992,7 +992,7 @@ export default function BusinessPage() {
 
   if (loading) {
     return (
-      <main className="min-h-screen py-14">
+      <div data-pagina className="min-h-screen py-14">
         <div className="max-w-7xl mx-auto px-4 flex justify-center items-center min-h-64">
           <div className="text-center">
             <div className="animate-spin rounded-full h-16 w-16 border-b-2 border-primary mx-auto mb-4"></div>
@@ -1001,13 +1001,13 @@ export default function BusinessPage() {
             </p>
           </div>
         </div>
-      </main>
+      </div>
     );
   }
 
   if (!business) {
     return (
-      <main className="min-h-screen py-14">
+      <div data-pagina className="min-h-screen py-14">
         <div className="max-w-4xl mx-auto px-4 text-center">
           <h1 className="text-2xl font-bold mb-4">Negocio no encontrado</h1>
           <p className="text-gray-600 mb-4">
@@ -1021,14 +1021,14 @@ export default function BusinessPage() {
             Volver al inicio
           </Link>
         </div>
-      </main>
+      </div>
     );
   }
 
   const whatsappUrl = `https://wa.me/${business.whatsapp}?text=${encodeURIComponent(`Hola, vi su negocio "${business.name}" en NeuraIdev y me gustaría obtener más información.`)}`;
 
   return (
-    <main className="min-h-screen py-8 bg-gray-50 dark:bg-gray-900">
+    <div data-pagina className="min-h-screen py-8 bg-gray-50 dark:bg-gray-900">
       <div className="max-w-7xl mx-auto px-4 pt-12">
         {/* Navegación de regreso */}
         <div className="mb-6">
@@ -1429,6 +1429,6 @@ export default function BusinessPage() {
           />
         )}
       </div>
-    </main>
+    </div>
   );
 }

@@ -77,7 +77,7 @@ export default function DesarrolladorSoftware() {
   const portafolio = portafolioSitios;
 
   return (
-    <main className={styles.container}>
+    <div data-pagina className={styles.container}>
       <section className={styles.hero}>
         <div className={styles.heroContent}>
           <h1 className={styles.title}>Desarrollador Web</h1>
@@ -210,6 +210,6 @@ export default function DesarrolladorSoftware() {
         </div>
       </section>
       <OpinionesFormateo tipo="web" />
-    </main>
+    </div>
   );
 }

@@ -97,6 +97,7 @@ body {
   .dark .layoutContainer,
   .dark .mainContent,
   .dark main,
+  .dark [data-pagina],
   .dark section,
   .dark div {
     color-scheme: dark;

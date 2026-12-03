@@ -54,7 +54,7 @@ const PREGUNTAS = DIRECTORIO_GRATIS ? PREGUNTAS_GRATIS : PREGUNTAS_PAGO;
 
 export default function PublicarPage() {
   return (
-    <main className="mx-auto w-full max-w-5xl px-4 pb-16 pt-24 sm:pt-28">
+    <div data-pagina className="mx-auto w-full max-w-5xl px-4 pb-16 pt-24 sm:pt-28">
       {/* Hero */}
       <section className="text-center">
         <p className="mb-3 inline-block rounded-full bg-blue-50 px-3 py-1 text-sm font-medium text-blue-700 dark:bg-blue-900/40 dark:text-blue-200">
@@ -195,6 +195,6 @@ export default function PublicarPage() {
           Publicar mi negocio gratis
         </Link>
       </section>
-    </main>
+    </div>
   );
 }

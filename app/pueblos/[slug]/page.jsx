@@ -40,7 +40,7 @@ export default function PuebloPage() {
   if (!pueblo) return null;
 
   return (
-    <main className={styles.container}>
+    <div data-pagina className={styles.container}>
       {/* Portada + foto de perfil */}
       <div className={styles.header}>
         <div className={styles.banner}>
@@ -76,6 +76,6 @@ export default function PuebloPage() {
       />
 
       <OtrosPueblos actual={pueblo.slug} />
-    </main>
+    </div>
   );
 }

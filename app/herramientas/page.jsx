@@ -21,7 +21,7 @@ const herramientas = [
 
 export default function HerramientasPage() {
   return (
-    <main className="min-h-screen bg-gray-50 dark:bg-gray-900 pt-24 pb-16 px-4">
+    <div data-pagina className="min-h-screen bg-gray-50 dark:bg-gray-900 pt-24 pb-16 px-4">
       <div className="max-w-5xl mx-auto">
         <h1 className="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white">
           Herramientas
@@ -55,6 +55,6 @@ export default function HerramientasPage() {
           ))}
         </div>
       </div>
-    </main>
+    </div>
   );
 }

@@ -47,7 +47,7 @@ export default function ColonPage() {
   }, []);
 
   return (
-    <main className={styles.container}>
+    <div data-pagina className={styles.container}>
       {/* Banner + foto de perfil */}
       <div className={styles.header}>
         <div className={styles.banner}>
@@ -123,6 +123,6 @@ export default function ColonPage() {
 
       {/* Sibundoy, Santiago y San Francisco */}
       <OtrosPueblos actual="colon" />
-    </main>
+    </div>
   );
 }

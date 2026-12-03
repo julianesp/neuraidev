@@ -11,7 +11,7 @@ export const metadata = {
 
 export default function PueblosPage() {
   return (
-    <main className={styles.container}>
+    <div data-pagina className={styles.container}>
       <header className={styles.encabezadoPueblo}>
         <h1 className={styles.titulo}>Pueblos del Alto Putumayo</h1>
         <p className={styles.descripcion}>
@@ -27,6 +27,6 @@ export default function PueblosPage() {
           </li>
         ))}
       </ul>
-    </main>
+    </div>
   );
 }

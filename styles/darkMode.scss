@@ -11,7 +11,8 @@
   body,
   .layoutContainer,
   .mainContent,
-  main {
+  main,
+  [data-pagina] {
     background-color: #121212 !important;
     color: #e0e0e0 !important;
   }

@@ -193,7 +193,7 @@ export default async function ProductoPage({ params }: Props) {
 
     return (
       <>
-        <main className="py-14">
+        <div data-pagina className="py-14">
           {/* Registra la visita silenciosamente al cargar la página */}
           <ViewTracker productId={id} />
           <div className="max-w-6xl mx-auto px-4">
@@ -203,7 +203,7 @@ export default async function ProductoPage({ params }: Props) {
               otrosAccesorios={otrosProductosNormalizados as any}
             />
           </div>
-        </main>
+        </div>
       </>
     );
   } catch (error) {

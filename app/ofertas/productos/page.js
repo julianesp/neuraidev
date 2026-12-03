@@ -28,7 +28,7 @@ export default async function ProductosEnOfertaPage() {
 
   if (productos.length === 0) {
     return (
-      <main className="max-w-4xl mx-auto px-4 py-16 text-center">
+      <div data-pagina className="max-w-4xl mx-auto px-4 py-16 text-center">
         <h1 className="text-3xl font-bold mb-4 text-gray-900 dark:text-white">
           Ofertas y lanzamientos
         </h1>
@@ -41,12 +41,12 @@ export default async function ProductosEnOfertaPage() {
         >
           Volver al inicio
         </Link>
-      </main>
+      </div>
     );
   }
 
   return (
-    <main className="max-w-7xl mx-auto px-4 py-10">
+    <div data-pagina className="max-w-7xl mx-auto px-4 py-10">
       <div className="mb-8">
         <Link href="/" className="text-sm font-medium text-blue-600 hover:underline">
           ← Volver al inicio
@@ -110,6 +110,6 @@ export default async function ProductosEnOfertaPage() {
           );
         })}
       </div>
-    </main>
+    </div>
   );
 }

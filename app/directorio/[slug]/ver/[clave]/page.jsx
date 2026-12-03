@@ -68,7 +68,7 @@ export default async function FotoNegocioPage({ params }) {
   const { negocio: n, url, producto: p } = d;
 
   return (
-    <main className="mx-auto w-full max-w-3xl px-4 pt-24 pb-10 sm:pt-28">
+    <div data-pagina className="mx-auto w-full max-w-3xl px-4 pt-24 pb-10 sm:pt-28">
       <Link href={`/directorio/${n.slug}`} className="inline-flex items-center gap-1 text-sm text-blue-600 hover:underline">
         <ArrowLeft className="h-4 w-4" /> Ver {n.nombre}
       </Link>
@@ -96,6 +96,6 @@ export default async function FotoNegocioPage({ params }) {
           Ver el negocio
         </Link>
       </div>
-    </main>
+    </div>
   );
 }

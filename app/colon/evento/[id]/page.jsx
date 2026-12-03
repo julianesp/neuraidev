@@ -58,7 +58,7 @@ export default function EventoDetallePage() {
   }
 
   return (
-    <main className={styles.container}>
+    <div data-pagina className={styles.container}>
       <div className={styles.hero}>
         {evento.portada_url && (
           // eslint-disable-next-line @next/next/no-img-element
@@ -94,6 +94,6 @@ export default function EventoDetallePage() {
           </>
         )}
       </div>
-    </main>
+    </div>
   );
 }

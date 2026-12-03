@@ -11,9 +11,9 @@ export default function LayoutClient({ children }) {
     <ThemeSwitcher>
       <div className={styles.layoutContainer}>
         <NavBar />
-        <main id="main-content" className={styles.mainContent}>
+        <div data-pagina id="main-content" className={styles.mainContent}>
           {children}
-        </main>
+        </div>
         <Footer />
       </div>
     </ThemeSwitcher>

@@ -64,7 +64,7 @@ export default function AccesoriosDestacadosPage() {
 
   if (loading) {
     return (
-      <main className="py-14 min-h-screen bg-gray-50 dark:bg-gray-900">
+      <div data-pagina className="py-14 min-h-screen bg-gray-50 dark:bg-gray-900">
         <div className="max-w-6xl mx-auto px-4">
           <div className="text-center">
             <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-yellow-500 mx-auto"></div>
@@ -73,24 +73,24 @@ export default function AccesoriosDestacadosPage() {
             </p>
           </div>
         </div>
-      </main>
+      </div>
     );
   }
 
   if (error) {
     return (
-      <main className="py-14 min-h-screen bg-gray-50 dark:bg-gray-900">
+      <div data-pagina className="py-14 min-h-screen bg-gray-50 dark:bg-gray-900">
         <div className="max-w-6xl mx-auto px-4">
           <div className="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded">
             <p>{error}</p>
           </div>
         </div>
-      </main>
+      </div>
     );
   }
 
   return (
-    <main className="py-14 min-h-screen bg-gray-50 dark:bg-gray-900">
+    <div data-pagina className="py-14 min-h-screen bg-gray-50 dark:bg-gray-900">
       <div className="max-w-7xl mx-auto px-4">
         <div className="flex flex-col lg:flex-row gap-8">
           {/* Main content */}
@@ -260,6 +260,6 @@ export default function AccesoriosDestacadosPage() {
           </div>
         </div>
       </div>
-    </main>
+    </div>
   );
 }

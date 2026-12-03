@@ -39,7 +39,7 @@ export default async function ProductosPage({ searchParams }) {
   const botones = [{ slug: null, nombre: "Todos", n: total }, ...CATEGORIAS.map((c) => ({ ...c, n: conteo[c.slug] }))];
 
   return (
-    <main className="min-h-screen bg-gray-50 py-14 dark:bg-gray-900">
+    <div data-pagina className="min-h-screen bg-gray-50 py-14 dark:bg-gray-900">
       <div className="mx-auto max-w-7xl px-4">
         <h1 className="mb-6 text-center text-3xl font-bold text-gray-900 dark:text-white md:text-4xl">
           Productos
@@ -72,6 +72,6 @@ export default async function ProductosPage({ searchParams }) {
           categoryName={activa ? CATEGORIAS.find((c) => c.slug === activa).nombre : "Todos los productos"}
         />
       </div>
-    </main>
+    </div>
   );
 }

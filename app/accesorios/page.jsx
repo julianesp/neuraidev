@@ -177,7 +177,7 @@ export default async function AccesoriosPage({ searchParams }) {
     const categoryName = (activeFilterNames || "Filtros aplicados") + priceLabel;
 
     return (
-      <main className="min-h-screen py-14 bg-gray-50 dark:bg-gray-900">
+      <div data-pagina className="min-h-screen py-14 bg-gray-50 dark:bg-gray-900">
         <div className="max-w-7xl mx-auto px-4">
           <CategoryProductGrid
             productos={productos}
@@ -185,7 +185,7 @@ export default async function AccesoriosPage({ searchParams }) {
             categoryName={categoryName}
           />
         </div>
-      </main>
+      </div>
     );
   }
 
@@ -196,7 +196,7 @@ export default async function AccesoriosPage({ searchParams }) {
   );
 
   return (
-    <main className="min-h-screen py-14">
+    <div data-pagina className="min-h-screen py-14">
       <div className="max-w-7xl mx-auto px-4">
         <div className="text-center mb-12">
           <h1 className="text-4xl md:text-5xl font-bold text-gray-900 dark:text-white mb-4">
@@ -245,6 +245,6 @@ export default async function AccesoriosPage({ searchParams }) {
           </Link>
         </div> */}
       </div>
-    </main>
+    </div>
   );
 }

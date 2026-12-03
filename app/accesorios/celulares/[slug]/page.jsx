@@ -32,14 +32,14 @@ export default async function CelularesProductPage({ params }) {
 
   return (
     <>
-      <main className="py-14">
+      <div data-pagina className="py-14">
         <div className="max-w-6xl mx-auto px-4">
           <AccesoriosContainer
             accesorio={producto}
             otrosAccesorios={otrosProductos}
           />
         </div>
-      </main>
+      </div>
     </>
   );
 }
