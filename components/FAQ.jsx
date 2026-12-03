@@ -15,7 +15,7 @@ const faqData = [
   {
     question: "¿Realizan envíos a todo el país?",
     answer:
-      "Sí, realizamos envíos a todo el país. Los costos de envío van por cuenta del cliente. ¡IMPORTANTE! Aplica ENVÍO GRATIS para cualquier compra si vives en el Alto Putumayo (Valle de Sibundoy, Colón, Sibundoy, Santiago o San Francisco). En cualquier otro caso, el envío tiene costo adicional que será calculado según tu ubicación.",
+      "Sí, realizamos envíos a todo el país. ¡IMPORTANTE! El envío es GRATIS en compras desde $50.000 si vives en el Alto Putumayo (Valle de Sibundoy, Colón, Sibundoy, Santiago o San Francisco), y GRATIS a toda Colombia en compras desde $200.000. En compras menores, el costo del envío va por cuenta del cliente y se calcula según tu ubicación; lo coordinamos por WhatsApp.",
   },
   {
     question: "¿Tienen garantía los productos?",

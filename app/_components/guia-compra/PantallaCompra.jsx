@@ -137,7 +137,7 @@ export default function PantallaCompra({ step }) {
               {PRODUCTO.precio}
             </p>
             <p className="mt-1 text-[11px] text-slate-500">
-              Inalámbrico · 12.000 DPI · Envío gratis en el Alto Putumayo
+              Inalámbrico · 12.000 DPI · Envío gratis desde $50.000 en el Alto Putumayo
             </p>
           </div>
           <Btn tap={step === 0} tapDelay={500}>

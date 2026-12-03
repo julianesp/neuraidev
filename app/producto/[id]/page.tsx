@@ -75,7 +75,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   // Meta description optimizada con CTA
   const metaDescription = descripcionLimpia
     ? descripcionLimpia
-    : `Compra ${producto.nombre} en neurai.dev. Envío gratis en el Valle de Sibundoy y envíos a toda Colombia.`;
+    : `Compra ${producto.nombre} en neurai.dev. Envío gratis en el Alto Putumayo desde $50.000 y a toda Colombia desde $200.000.`;
 
   // Esta ruta duplica la ficha de /accesorios/[categoria]/[slug]: esa es la canónica
   const canonicalUrl = `${baseUrl}/accesorios/${producto.categoria}/${generateProductSlug(producto)}`;

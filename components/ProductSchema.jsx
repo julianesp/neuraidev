@@ -3,7 +3,8 @@ import { htmlToPlainText } from "@/utils/htmlToText";
 
 const R2_URL = "https://pub-c0883d14d3e84a69bf84546fa108aa0b.r2.dev";
 
-// Envío gratis en el Alto Putumayo (CO-PUT); el checkout no cobra envío
+// Envío gratis en el Alto Putumayo (CO-PUT) en compras desde $50.000; el checkout no cobra envío
+// (a toda Colombia es gratis desde $200.000, ver EpaycoCheckout)
 const SHIPPING_DETAILS = {
   "@type": "OfferShippingDetails",
   shippingRate: { "@type": "MonetaryAmount", value: 0, currency: "COP" },

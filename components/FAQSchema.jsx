@@ -14,7 +14,7 @@ export default function FAQSchema() {
         "name": "¿Hacen envíos a toda Colombia?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Sí, realizamos envíos a todo Colombia. Los productos se envían desde Valle de Sibundoy, Putumayo. El tiempo de entrega varía según la ubicación, generalmente entre 3 a 7 días hábiles."
+          "text": "Sí, realizamos envíos a todo Colombia. Los productos se envían desde Valle de Sibundoy, Putumayo. El tiempo de entrega varía según la ubicación, generalmente entre 3 a 7 días hábiles. El envío es gratis en el Alto Putumayo en compras desde $50.000 y a toda Colombia en compras desde $200.000."
         }
       },
       {

@@ -21,7 +21,7 @@ const graph = {
       name: "neurai.dev",
       alternateName: "Neurai",
       description:
-        "Tienda de tecnología y técnico en sistemas en Colón, Putumayo: accesorios para celulares y computadoras, formateo y mantenimiento de computadores y desarrollo web. Envío gratis en todo el Alto Putumayo.",
+        "Tienda de tecnología y técnico en sistemas en Colón, Putumayo: accesorios para celulares y computadoras, formateo y mantenimiento de computadores y desarrollo web. Envío gratis en el Alto Putumayo desde $50.000.",
       url: SITE_URL,
       logo: LOGO_URL,
       image: LOGO_URL,

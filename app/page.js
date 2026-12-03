@@ -6,7 +6,7 @@ export const metadata = {
       "neurai.dev | Tienda de tecnología y técnico en sistemas en Colón, Putumayo",
   },
   description:
-    "Tienda de tecnología en Colón, Putumayo: accesorios para celulares y computadoras, formateo y mantenimiento de computadores y desarrollo web. Envío gratis en todo el Alto Putumayo.",
+    "Tienda de tecnología en Colón, Putumayo: accesorios para celulares y computadoras, formateo y mantenimiento de computadores y desarrollo web. Envío gratis en el Alto Putumayo desde $50.000.",
   authors: [{ name: "neurai.dev" }],
   creator: "neurai.dev",
   publisher: "neurai.dev",
@@ -22,7 +22,7 @@ export const metadata = {
   openGraph: {
     title: "neurai.dev | Tienda Online de Tecnología y Servicios Profesionales",
     description:
-      "Tienda de tecnología en Colón, Putumayo: accesorios para celulares y computadoras, formateo y mantenimiento de computadores y desarrollo web. Envío gratis en todo el Alto Putumayo.",
+      "Tienda de tecnología en Colón, Putumayo: accesorios para celulares y computadoras, formateo y mantenimiento de computadores y desarrollo web. Envío gratis en el Alto Putumayo desde $50.000.",
     siteName: "neurai.dev",
     url: "https://neurai.dev",
     locale: "es_CO",
