@@ -33,10 +33,8 @@ import AnnouncementsProvider from "@/components/AnnouncementsProvider";
 import AccessibilityPanel from "@/components/AccessibilityPanel";
 import { MinecraftThemeProvider } from "@/contexts/MinecraftThemeContext";
 import MinecraftThemeFloatingButton from "@/components/MinecraftThemeFloatingButton";
-import { Analytics } from "@vercel/analytics/next";
 import VisitasTracker from "@/components/VisitasTracker";
 import LoginTracker from "@/components/LoginTracker/LoginTracker";
-import { SpeedInsights } from "@vercel/speed-insights/next"
 import Nevada from "@/app/_components/temporadas/Nevada";
 import { clerkAppearance, clerkSocialCss } from "@/lib/clerkAppearance";
 import CookieConsent from "@/app/_components/CookieConsent";
@@ -70,7 +68,6 @@ export const metadata = {
   icons: {
     icon: [
       { url: "/favicon.ico", sizes: "any" },
-      { url: "/favicon.svg", type: "image/svg+xml" },
       { url: "/favicon-16x16.png", sizes: "16x16", type: "image/png" },
       { url: "/favicon-32x32.png", sizes: "32x32", type: "image/png" },
       { url: "/favicon-96x96.png", sizes: "96x96", type: "image/png" },
@@ -184,7 +181,6 @@ export default function RootLayout({ children }) {
             href="/favicon-96x96.png"
             sizes="96x96"
           />
-          <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
           <link rel="shortcut icon" href="/favicon.ico" />
           <link
             rel="apple-touch-icon"
@@ -282,8 +278,6 @@ gtag('consent','update',{analytics_storage:g(m[2]),ad_storage:g(m[3]),ad_user_da
                       >
                         {children}
                         {/* <NotificationManager /> */}
-                        <Analytics />
-                        <SpeedInsights />
                         <VisitasTracker />
                         <LoginTracker />
                       </main>
