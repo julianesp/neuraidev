@@ -147,8 +147,8 @@
   top: 0.015em;
   width: 0.69em;
   height: 0.31em;
-  background: repeating-linear-gradient(115deg, transparent 0 1.7%, rgba(84, 84, 84, 0.8) 2% 2.6%, transparent 2.9% 4.4%), radial-gradient(ellipse 46% 30% at 52% 22%, #343434, transparent), #141414;
-  clip-path: polygon(0% 80%, 5% 52%, 14% 34%, 28% 16%, 44% 4%, 58% 0%, 72% 6%, 86% 20%, 100% 42%, 97% 60%, 91% 76%, 86% 62%, 80% 74%, 73% 58%, 66% 72%, 59% 56%, 52% 70%, 45% 58%, 38% 76%, 31% 62%, 24% 84%, 17% 72%, 11% 96%, 4% 90%);
+  background: repeating-linear-gradient(112deg, transparent 0 2.2%, rgba(104, 104, 104, 0.42) 2.5% 3%, transparent 3.3% 5.1%), repeating-linear-gradient(121deg, transparent 0 3.7%, rgba(70, 70, 70, 0.55) 4% 4.4%, transparent 4.7% 7.3%), radial-gradient(ellipse 50% 26% at 50% 18%, rgba(120, 120, 120, 0.35), transparent), #141414;
+  clip-path: polygon(0% 80%, 4% 54%, 9% 44%, 17% 22%, 17% 36%, 27% 10%, 26% 24%, 38% 3%, 36% 14%, 50% 0%, 48% 11%, 62% 2%, 60% 13%, 74% 8%, 72% 21%, 86% 18%, 84% 31%, 100% 44%, 97% 60%, 91% 76%, 86% 62%, 80% 74%, 73% 58%, 66% 72%, 59% 56%, 52% 70%, 45% 58%, 38% 76%, 31% 62%, 24% 84%, 17% 72%, 11% 96%, 4% 90%);
   z-index: 8;
 }
 
@@ -281,82 +281,99 @@
 }
 
 .nose {
-  left: 40.5%;
-  top: 47%;
-  width: 9.5%;
-  height: 21%;
-  border-left: 0.01em solid rgba(160, 109, 79, 0.7);
+  left: 41%;
+  top: 44%;
+  width: 18%;
+  height: 24%;
+  border-left: 0.014em solid #a06d4f;
+  border-right: 0.014em solid #183d66;
+  border-bottom: 0.018em solid #0a0a0a;
+  border-radius: 0 0 50% 50%/0 0 40% 40%;
+  background: linear-gradient(90deg, rgba(160, 109, 79, 0.28), transparent 45%), linear-gradient(270deg, rgba(24, 61, 102, 0.35), transparent 45%);
   z-index: 6;
 }
 .nose::before {
   content: "";
   position: absolute;
-  left: -75%;
-  bottom: -4%;
-  width: 105%;
-  height: 32%;
-  border-bottom: 0.012em solid #0a0a0a;
-  border-left: 0.012em solid #0a0a0a;
-  border-radius: 0 0 0 80%;
+  left: 12%;
+  bottom: 10%;
+  width: 26%;
+  height: 17%;
+  border-radius: 50%;
+  background: #0a0a0a;
+  transform: rotate(-12deg);
 }
 .nose::after {
   content: "";
   position: absolute;
-  left: 30%;
-  bottom: -14%;
-  width: 85%;
-  height: 22%;
+  right: 12%;
+  bottom: 10%;
+  width: 26%;
+  height: 17%;
   border-radius: 50%;
-  background: radial-gradient(ellipse, rgba(160, 109, 79, 0.55), transparent 70%);
+  background: #061b30;
+  transform: rotate(12deg);
 }
 
 .mouthR, .mouthH {
-  top: 77%;
-  height: 8%;
+  top: 74.5%;
+  height: 12%;
+  width: 22%;
   z-index: 6;
 }
 
 .mouthH {
-  left: 30%;
-  width: 20%;
-  background: linear-gradient(180deg, #98594a 0 34%, #b97b60 36% 100%);
-  border: 0.008em solid rgba(10, 10, 10, 0.55);
-  border-right: 0;
-  border-radius: 45% 0 0 80%/70% 0 0 100%;
+  left: 28%;
+  background: linear-gradient(180deg, transparent 0 50%, #b97b60 52% 100%);
+  border-bottom: 0.014em solid #0a0a0a;
+  border-radius: 0 0 55% 70%/0 0 100% 100%;
   transform-origin: 100% 100%;
   transition: transform 220ms cubic-bezier(0.4, 0, 0.2, 1);
 }
 .mouthH::before {
   content: "";
   position: absolute;
-  left: 6%;
+  left: 0;
   right: 0;
-  top: 34%;
-  height: 0;
-  border-top: 0.012em solid #0a0a0a;
-  border-radius: 60% 40% 0 0;
+  top: 0;
+  height: 62%;
+  background: #98594a;
+  border: 0.014em solid #0a0a0a;
+  border-bottom: 0;
+  border-radius: 100% 100% 0 0/100% 100% 0 0;
 }
 .mouthH::after {
   content: "";
   position: absolute;
-  left: 24%;
-  top: 58%;
-  width: 38%;
+  left: 26%;
+  top: 62%;
+  width: 36%;
   height: 14%;
   border-radius: 50%;
-  background: rgba(255, 226, 200, 0.28);
+  background: rgba(255, 226, 200, 0.3);
 }
 .logo:hover .mouthH, a:hover .logo .mouthH, a:focus-visible .logo .mouthH, .logo[data-wink=true] .mouthH {
-  transform: rotate(5deg);
+  transform: rotate(4deg);
   transition: transform 120ms cubic-bezier(0.3, 0, 0.2, 1);
 }
 
 .mouthR {
   left: 50%;
-  width: 17%;
-  height: 8%;
-  border-bottom: 0.018em solid #0a0a0a;
-  border-radius: 0 0 100% 0/0 0 100% 0;
+  background: linear-gradient(180deg, transparent 0 50%, #1f4f80 52% 100%);
+  border-bottom: 0.014em solid #0a0a0a;
+  border-radius: 0 0 70% 55%/0 0 100% 100%;
+}
+.mouthR::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 62%;
+  background: #183d66;
+  border: 0.014em solid #0a0a0a;
+  border-bottom: 0;
+  border-radius: 100% 100% 0 0/100% 100% 0 0;
 }
 
 .socket {
