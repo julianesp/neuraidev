@@ -16,6 +16,7 @@ import "../styles/minecraft-theme.css";
 import styles from "../styles/components/Layout.module.scss";
 import { ThemeProvider } from "next-themes";
 import { TEMA_INIT_SCRIPT } from "@/lib/tema";
+import { A11Y_INIT_SCRIPT } from "@/lib/a11y";
 import { TemaPorHora } from "@/app/_components/ThemeSwitcher";
 import Script from "next/script";
 // import NotificationManager from "../components/NotificationManager";
@@ -173,6 +174,8 @@ export default function RootLayout({ children }) {
           {/* Tema claro/oscuro según la hora o el modo fijado (lib/tema.js),
               antes de pintar para que no parpadee */}
           <script dangerouslySetInnerHTML={{ __html: TEMA_INIT_SCRIPT }} />
+          {/* Ayudas de accesibilidad guardadas (letra, contraste…) antes de pintar */}
+          <script dangerouslySetInnerHTML={{ __html: A11Y_INIT_SCRIPT }} />
           {/* Intro del logo: solo la primera carga de la sesión */}
           <script dangerouslySetInnerHTML={{ __html: INTRO_LOGO_SCRIPT }} />
           <link
@@ -247,6 +250,10 @@ gtag('consent','update',{analytics_storage:g(m[2]),ad_storage:g(m[3]),ad_user_da
         </head>
 
         <body>
+          {/* Enlace para saltar la barra de navegación (visible al enfocarlo con teclado) */}
+          <a href="#main-content" className="saltar-contenido">
+            Saltar al contenido
+          </a>
           {/* Botones de Google/Facebook en dos columnas cuadradas, también en la
               ventana emergente de «Entrar» */}
           <style dangerouslySetInnerHTML={{ __html: clerkSocialCss }} />

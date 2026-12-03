@@ -716,3 +716,50 @@ html[data-transicion-tema="anochecer"]::view-transition-new(root) {
     transform: translateX(-50%);
   }
 }
+
+
+/* ==========================================================================
+   Accesibilidad (lib/a11y.js; menú en app/_components/AccesibilidadMenu.jsx)
+   Las clases las pone el visitante desde el menú y se aplican antes de pintar.
+   ========================================================================== */
+
+/* Alto contraste: en el elemento raíz el filtro no rompe position: fixed. */
+html.a11y-contrast {
+  filter: contrast(1.35) saturate(1.15);
+}
+html.a11y-contrast :focus-visible {
+  outline: 3px solid #1d4ed8 !important;
+  outline-offset: 2px !important;
+}
+
+html.a11y-underline a {
+  text-decoration: underline !important;
+  text-underline-offset: 3px;
+}
+
+html.a11y-reduce-motion *,
+html.a11y-reduce-motion *::before,
+html.a11y-reduce-motion *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+  scroll-behavior: auto !important;
+}
+
+/* Enlace «Saltar al contenido»: oculto hasta que se enfoca con el teclado */
+.saltar-contenido {
+  position: fixed;
+  left: 12px;
+  top: -80px;
+  z-index: 200000;
+  padding: 12px 18px;
+  border-radius: 10px;
+  background: #1d4ed8;
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+  transition: top 0.15s ease;
+}
+.saltar-contenido:focus {
+  top: 12px;
+}

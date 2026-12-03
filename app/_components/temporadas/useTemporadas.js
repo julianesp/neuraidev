@@ -7,6 +7,7 @@ import {
   PREVIEW_KEY,
   TEMPORADAS_EVENTO,
 } from "@/lib/temporadas";
+import { A11Y_EVENT, sinAnimacionesA11y } from "@/lib/a11y";
 
 // Estado de las temporadas, recalculado cada 15 minutos (para que el cambio
 // de día llegue sin recargar) y cuando el admin cambia la vista previa,
@@ -35,14 +36,19 @@ export default function useTemporadas() {
 }
 
 // true si el usuario pidió reducir el movimiento en su sistema
+// (del sistema o por «Sin animaciones» del menú de accesibilidad del sitio)
 export function useMovimientoReducido() {
   const [reducido, setReducido] = useState(false);
   useEffect(() => {
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const cambio = () => setReducido(mq.matches);
+    const cambio = () => setReducido(mq.matches || sinAnimacionesA11y());
     cambio();
     mq.addEventListener("change", cambio);
-    return () => mq.removeEventListener("change", cambio);
+    window.addEventListener(A11Y_EVENT, cambio);
+    return () => {
+      mq.removeEventListener("change", cambio);
+      window.removeEventListener(A11Y_EVENT, cambio);
+    };
   }, []);
   return reducido;
 }

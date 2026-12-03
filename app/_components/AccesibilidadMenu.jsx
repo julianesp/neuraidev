@@ -1,0 +1,206 @@
+"use client";
+
+import { useEffect, useId, useRef, useState } from "react";
+import { Accessibility, Minus, Plus, RotateCcw, Square, Volume2, X } from "lucide-react";
+import { A11Y_EVENT, DEFAULT_A11Y, FONT_STEPS, getA11yPrefs, setA11yPrefs } from "@/lib/a11y";
+import { dejarDeLeer, estaLeyendo, leer, puedeLeer, textoALeer } from "@/lib/a11yVoz";
+
+// Interruptor accesible (role=switch) con zona táctil grande
+function Opcion({ etiqueta, ayuda, activo, alCambiar }) {
+  return (
+    <button
+      type="button"
+      role="switch"
+      aria-checked={activo}
+      onClick={() => alCambiar(!activo)}
+      className="flex min-h-[48px] w-full items-center justify-between gap-3 rounded-xl px-3 py-2 text-left hover:bg-gray-50 dark:hover:bg-gray-800"
+    >
+      <span className="min-w-0">
+        <span className="block text-[0.95rem] font-medium text-gray-900 dark:text-gray-100">{etiqueta}</span>
+        {ayuda && <span className="block text-xs text-gray-600 dark:text-gray-400">{ayuda}</span>}
+      </span>
+      <span
+        aria-hidden="true"
+        className={`relative h-7 w-12 shrink-0 rounded-full transition-colors ${
+          activo ? "bg-blue-600" : "bg-gray-300 dark:bg-gray-600"
+        }`}
+      >
+        <span
+          className={`absolute top-0.5 h-6 w-6 rounded-full bg-white shadow transition-transform ${
+            activo ? "translate-x-[22px]" : "translate-x-0.5"
+          }`}
+        />
+      </span>
+    </button>
+  );
+}
+
+/**
+ * Menú de accesibilidad: letra más grande, alto contraste, enlaces subrayados,
+ * sin animaciones y leer en voz alta. Se guarda por dispositivo (lib/a11y.js).
+ * Pensado para celular: el panel ocupa el ancho de la pantalla bajo la barra
+ * (no depende de dónde esté el botón), con botones de 44 px y un «Cerrar».
+ * En pantallas ≥ 640 px se despliega junto al botón.
+ */
+export default function AccesibilidadMenu() {
+  const [abierto, setAbierto] = useState(false);
+  const [prefs, setPrefs] = useState(DEFAULT_A11Y);
+  const [leyendo, setLeyendo] = useState(false);
+  const idPanel = useId();
+  const contenedor = useRef(null);
+  const boton = useRef(null);
+  const cerrarRef = useRef(null);
+
+  useEffect(() => {
+    const sincronizar = () => setPrefs(getA11yPrefs());
+    sincronizar();
+    window.addEventListener(A11Y_EVENT, sincronizar);
+    // El elemento «Accesibilidad» del menú móvil abre este panel
+    const abrir = () => {
+      setPrefs(getA11yPrefs());
+      setAbierto(true);
+    };
+    window.addEventListener("toggleAccessibilityPanel", abrir);
+    return () => {
+      window.removeEventListener(A11Y_EVENT, sincronizar);
+      window.removeEventListener("toggleAccessibilityPanel", abrir);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!abierto) return;
+    cerrarRef.current?.focus();
+    const fuera = (e) => {
+      if (contenedor.current && !contenedor.current.contains(e.target)) setAbierto(false);
+    };
+    const tecla = (e) => {
+      if (e.key === "Escape") {
+        setAbierto(false);
+        boton.current?.focus();
+      }
+    };
+    document.addEventListener("pointerdown", fuera);
+    document.addEventListener("keydown", tecla);
+    return () => {
+      document.removeEventListener("pointerdown", fuera);
+      document.removeEventListener("keydown", tecla);
+    };
+  }, [abierto]);
+
+  const cambiar = (parche) => {
+    const nuevo = { ...prefs, ...parche };
+    setPrefs(nuevo);
+    setA11yPrefs(nuevo);
+  };
+
+  const alternarLectura = () => {
+    if (leyendo || estaLeyendo()) {
+      dejarDeLeer();
+      setLeyendo(false);
+      return;
+    }
+    if (leer(textoALeer(), () => setLeyendo(false))) setLeyendo(true);
+  };
+
+  const pct = FONT_STEPS[prefs.fontStep] ?? 100;
+  const botonPaso =
+    "flex h-11 w-11 items-center justify-center rounded-xl border border-gray-300 text-gray-900 hover:bg-gray-100 disabled:opacity-40 dark:border-gray-600 dark:text-gray-100 dark:hover:bg-gray-800";
+
+  return (
+    <div ref={contenedor} className="relative">
+      <button
+        ref={boton}
+        type="button"
+        onClick={() => setAbierto((v) => !v)}
+        aria-label="Accesibilidad: tamaño de letra, contraste y lectura en voz alta"
+        aria-expanded={abierto}
+        aria-controls={idPanel}
+        title="Accesibilidad"
+        className="inline-flex h-10 w-10 items-center justify-center rounded-full border-2 border-blue-700 bg-blue-600 text-white shadow-lg transition-transform duration-200 hover:scale-110 hover:bg-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-300 focus-visible:ring-offset-2"
+      >
+        <Accessibility className="h-5 w-5" aria-hidden="true" />
+      </button>
+
+      {abierto && (
+        <div
+          id={idPanel}
+          role="dialog"
+          aria-label="Opciones de accesibilidad"
+          className="fixed inset-x-3 top-16 z-[100000] max-h-[calc(100dvh-5rem)] overflow-y-auto overscroll-contain rounded-2xl border border-gray-200 bg-white p-3 text-left shadow-2xl dark:border-gray-700 dark:bg-gray-900 sm:absolute sm:inset-x-auto sm:left-0 sm:top-full sm:mt-2 sm:w-80 sm:max-h-[80vh]"
+        >
+          <div className="mb-1 flex items-center justify-between px-2">
+            <p className="text-base font-bold text-gray-900 dark:text-white">Accesibilidad</p>
+            <button
+              ref={cerrarRef}
+              type="button"
+              onClick={() => {
+                setAbierto(false);
+                boton.current?.focus();
+              }}
+              aria-label="Cerrar accesibilidad"
+              className="flex h-11 w-11 items-center justify-center rounded-xl text-gray-700 hover:bg-gray-100 dark:text-gray-200 dark:hover:bg-gray-800"
+            >
+              <X className="h-5 w-5" aria-hidden="true" />
+            </button>
+          </div>
+
+          <div className="flex items-center justify-between gap-2 rounded-xl px-3 py-2">
+            <span className="text-[0.95rem] font-medium text-gray-900 dark:text-gray-100">Tamaño de letra</span>
+            <div className="flex items-center gap-1">
+              <button
+                type="button"
+                onClick={() => cambiar({ fontStep: Math.max(0, prefs.fontStep - 1) })}
+                disabled={prefs.fontStep === 0}
+                aria-label="Letra más pequeña"
+                className={botonPaso}
+              >
+                <Minus className="h-4 w-4" aria-hidden="true" />
+              </button>
+              <span className="w-12 text-center text-sm tabular-nums text-gray-900 dark:text-gray-100" aria-live="polite">
+                {pct}%
+              </span>
+              <button
+                type="button"
+                onClick={() => cambiar({ fontStep: Math.min(FONT_STEPS.length - 1, prefs.fontStep + 1) })}
+                disabled={prefs.fontStep === FONT_STEPS.length - 1}
+                aria-label="Letra más grande"
+                className={botonPaso}
+              >
+                <Plus className="h-4 w-4" aria-hidden="true" />
+              </button>
+            </div>
+          </div>
+
+          <Opcion etiqueta="Alto contraste" ayuda="Colores más marcados" activo={prefs.contrast} alCambiar={(v) => cambiar({ contrast: v })} />
+          <Opcion etiqueta="Subrayar enlaces" activo={prefs.underlineLinks} alCambiar={(v) => cambiar({ underlineLinks: v })} />
+          <Opcion etiqueta="Sin animaciones" ayuda="Quita movimientos, nieve y transiciones" activo={prefs.reduceMotion} alCambiar={(v) => cambiar({ reduceMotion: v })} />
+
+          {puedeLeer() && (
+            <div className="mt-2 border-t border-gray-100 pt-3 dark:border-gray-800">
+              <button
+                type="button"
+                onClick={alternarLectura}
+                className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-blue-600 px-3 py-2 text-[0.95rem] font-semibold text-white hover:bg-blue-700"
+              >
+                {leyendo ? <Square className="h-4 w-4" aria-hidden="true" /> : <Volume2 className="h-4 w-4" aria-hidden="true" />}
+                {leyendo ? "Detener lectura" : "Leer en voz alta"}
+              </button>
+              <p className="mt-1 px-2 text-xs text-gray-600 dark:text-gray-400">
+                Lee lo que tengas seleccionado o, si no hay nada, la página.
+              </p>
+            </div>
+          )}
+
+          <button
+            type="button"
+            onClick={() => cambiar(DEFAULT_A11Y)}
+            className="mt-2 flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-xl px-3 py-2 text-sm font-medium text-gray-700 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-800"
+          >
+            <RotateCcw className="h-4 w-4" aria-hidden="true" />
+            Restablecer
+          </button>
+        </div>
+      )}
+    </div>
+  );
+}

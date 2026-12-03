@@ -3,6 +3,7 @@ import React, { useState, useRef, useEffect } from "react";
 import Link from "next/link";
 import styles from "@/components/NavBar/NavBar.module.scss";
 import ThemeSwitcher from "@/app/_components/ThemeSwitcher";
+import AccesibilidadMenu from "@/app/_components/AccesibilidadMenu";
 import StoreStatus from "../StoreStatus";
 import {
   SignInButton,
@@ -165,6 +166,7 @@ const NavBar = () => {
 
       <div className={styles.themeSwitcher}>
         <ThemeSwitcher />
+        <AccesibilidadMenu />
       </div>
 
       <nav className={styles.nav_container}>
