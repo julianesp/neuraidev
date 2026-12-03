@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { cloudflareImageUrl } from "@/lib/imageLoader";
 import { Monitor, Disc3, Wrench, HardDrive, Zap, ShieldCheck, ArrowRight, Camera } from "lucide-react";
 
 // Los mismos servicios que muestra /servicios/tecnico-sistemas
@@ -60,7 +61,7 @@ export default function VitrinaTecnico() {
               // eslint-disable-next-line @next/next/no-img-element
               <img
                 key={src}
-                src={src}
+                src={cloudflareImageUrl(src, { width: i === 0 ? 800 : 400, quality: 75 })}
                 alt="Trabajo realizado en un computador"
                 loading="lazy"
                 className={`w-full h-full min-h-0 object-cover transition-transform duration-500 group-hover:scale-105 ${
