@@ -32,10 +32,7 @@ export default function SubirAlPueblo({ pueblo, nombrePueblo, onCambio }) {
   };
 
   return (
-    <section className={styles.subirPueblo} aria-labelledby="subir-pueblo-titulo">
-      <h2 id="subir-pueblo-titulo" className={styles.eventosTitulo}>
-        Fotos y vídeos de {nombrePueblo}
-      </h2>
+    <section className={styles.subirPueblo} aria-label={`Fotos y vídeos de ${nombrePueblo}`}>
       <p className={styles.otrosPueblosNota}>
         {admin
           ? "Se publican al instante."

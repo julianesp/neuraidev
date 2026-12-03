@@ -60,7 +60,6 @@ export default function PuebloPage() {
             )}
           </div>
           <h1 className={styles.titulo}>{config?.titulo || `${pueblo.nombre}, Putumayo`}</h1>
-          <p className={styles.descripcion}>{config?.descripcion || pueblo.descripcion}</p>
           <ImagenesPueblo pueblo={pueblo.slug} onCambio={cargar} />
         </div>
       </div>
