@@ -1,9 +1,9 @@
-import { NextResponse } from 'next/server';
+import { NextResponse, after } from 'next/server';
 import { getSupabaseClient } from '@/lib/db';
 import { auth } from '@clerk/nextjs/server';
 import { getCurrentUserWithRole } from '@/lib/auth/server-roles';
 import { authenticateRequest } from '@/lib/auth/api-auth';
-import { enviarPushExpo, todosLosTokens } from '@/lib/pushService';
+import { avisarPublicacion } from '@/lib/avisosPublicacion';
 
 // Cliente D1 compatible con API Supabase
 function createAdminClient() {
@@ -138,73 +138,22 @@ export async function POST(request) {
 
     console.log('✅ [API] Producto creado:', data.id);
 
-    // Push a la app móvil (Expo): avisa a TODOS los dispositivos con la app
-    // instalada. Independiente del email a suscriptores web (más abajo).
-    // A prueba de fallos: si el push falla, no rompe la creación del producto.
-    let pushResult = null;
+    // Avisos de producto nuevo: Telegram al admin + push a la app y a los
+    // navegadores suscritos. Corre DESPUÉS de responder (after) para no hacer
+    // esperar al panel. `send_notifications: false` lo desactiva.
     if (send_notifications && data) {
-      try {
-        const tokens = await todosLosTokens();
-        if (tokens.length > 0) {
-          console.log(`📱 [API] Enviando push Expo a ${tokens.length} dispositivos:`, data.nombre);
-          pushResult = await enviarPushExpo(tokens, {
-            title: 'Nuevo producto en neurai.dev',
-            body: data.nombre,
-            data: { tipo: 'nuevo_producto', productoId: data.id },
-          });
-        }
-      } catch (pushError) {
-        console.error('⚠️ [API] Error al enviar push Expo (no crítico):', pushError);
-      }
+      after(() =>
+        avisarPublicacion({
+          tipo: 'producto',
+          titulo: data.nombre,
+          detalle: data.precio ? `$${Number(data.precio).toLocaleString('es-CO')}` : '',
+          url: '/accesorios/' + (data.categoria || 'generales'),
+          publico: data.activo !== 0 && data.activo !== false,
+        })
+      );
     }
 
-    // Enviar notificaciones por email a suscriptores web si está habilitado
-    let notificationResult = null;
-    if (send_notifications && data) {
-      try {
-        console.log('📧 [API] Enviando notificaciones para producto:', data.nombre);
-
-        // Llamar al endpoint de notificaciones
-        const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000';
-        const notificationResponse = await fetch(`${baseUrl}/api/notifications/send-new-product`, {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            // Pasar el token de autenticación para que la API de notificaciones
-            // pueda verificar que es una llamada interna autorizada
-            'Authorization': `Bearer ${userId}`,
-          },
-          body: JSON.stringify({
-            producto: {
-              id: data.id,
-              nombre: data.nombre,
-              descripcion: data.descripcion,
-              precio: data.precio,
-              categoria: data.categoria,
-              imagenes: data.imagenes,
-            },
-          }),
-        });
-
-        if (notificationResponse.ok) {
-          notificationResult = await notificationResponse.json();
-          console.log('✅ [API] Notificaciones enviadas:', notificationResult.notificaciones_enviadas);
-        } else {
-          console.warn('⚠️ [API] Error enviando notificaciones:', await notificationResponse.text());
-        }
-      } catch (notificationError) {
-        // No fallar la creación del producto si las notificaciones fallan
-        console.error('⚠️ [API] Error al enviar notificaciones (no crítico):', notificationError);
-      }
-    }
-
-    return NextResponse.json({
-      ...data,
-      _notifications: notificationResult ? {
-        enviadas: notificationResult.notificaciones_enviadas || 0,
-        fallidas: notificationResult.notificaciones_fallidas || 0,
-      } : null,
-    }, { status: 201 });
+    return NextResponse.json(data, { status: 201 });
 
   } catch (error) {
     console.error('❌ [API] Error inesperado:', error);

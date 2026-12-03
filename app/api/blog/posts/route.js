@@ -1,6 +1,8 @@
-import { NextResponse } from "next/server";
+import { NextResponse, after } from "next/server";
 import { getSupabaseServerClient } from "@/lib/db";
-import { auth } from "@clerk/nextjs/server";
+import { auth, currentUser } from "@clerk/nextjs/server";
+import { isAdminServer } from "@/lib/auth/server-roles";
+import { avisarPublicacion } from "@/lib/avisosPublicacion";
 
 /**
  * GET /api/blog/posts
@@ -137,6 +139,21 @@ export async function POST(request) {
     if (error) {
       console.error("Error creating post:", error);
       return NextResponse.json({ error: error.message }, { status: 500 });
+    }
+
+    if (data) {
+      // Telegram al admin siempre; push al público solo si ya está publicado
+      // y lo creó un admin
+      const autor = await currentUser().catch(() => null);
+      after(() =>
+        avisarPublicacion({
+          tipo: "blog",
+          titulo: data.title || title,
+          detalle: data.excerpt || excerpt || "",
+          url: `/blog/${data.slug || slug}`,
+          publico: !!data.published && isAdminServer(autor),
+        })
+      );
     }
 
     return NextResponse.json({ post: data }, { status: 201 });

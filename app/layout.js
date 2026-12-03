@@ -38,6 +38,7 @@ import LoginTracker from "@/components/LoginTracker/LoginTracker";
 import { SpeedInsights } from "@vercel/speed-insights/next"
 import Nevada from "@/app/_components/temporadas/Nevada";
 import CookieConsent from "@/app/_components/CookieConsent";
+import NotificacionesModal from "@/app/_components/NotificacionesModal";
 
 const pressStart2P = Press_Start_2P({
   weight: "400",
@@ -287,6 +288,8 @@ gtag('consent','update',{analytics_storage:g(m[2]),ad_storage:g(m[3]),ad_user_da
                     {/* <AccessibilityPanel /> */}
                     <MinecraftThemeFloatingButton />
                     <CookieConsent />
+                    {/* Pregunta por notificaciones de novedades a los 10 s */}
+                    <NotificacionesModal />
                   </CartProvider>
                 </ToastProvider>
               </MinecraftThemeProvider>

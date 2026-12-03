@@ -1,7 +1,9 @@
-import { NextResponse } from "next/server";
+import { NextResponse, after } from "next/server";
 import { getSupabaseClient } from "@/lib/db";
 import { d1Select } from "@/lib/db-d1";
 import { auth } from "@clerk/nextjs/server";
+import { isAdminServer } from "@/lib/auth/server-roles";
+import { avisarPublicacion } from "@/lib/avisosPublicacion";
 
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
@@ -125,6 +127,18 @@ export async function POST(request) {
         { status: 500 }
       );
     }
+
+    // Telegram al admin siempre; push al público solo si lo publica un admin
+    // (cualquier usuario con sesión puede crear anuncios de comunidad).
+    after(() =>
+      avisarPublicacion({
+        tipo: "anuncio",
+        titulo: data.title || title,
+        detalle: finalAuthorName ? `Por ${finalAuthorName}` : "",
+        url: "/",
+        publico: isAdminServer(user),
+      })
+    );
 
     return NextResponse.json({
       success: true,

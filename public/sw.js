@@ -1,29 +1,38 @@
-// public/sw.js
-self.addEventListener('push', function(event) {
-  const options = {
-    body: event.data ? event.data.text() : 'Nueva notificación',
-    icon: '/icon-192x192.png',
-    badge: '/badge-72x72.png',
-    vibrate: [100, 50, 100],
-    data: {
-      dateOfArrival: Date.now(),
-      primaryKey: 1
-    },
-    actions: [
-      {
-        action: 'explore',
-        title: 'Ver productos',
-        icon: '/checkmark.png'
-      },
-      {
-        action: 'close',
-        title: 'Cerrar',
-        icon: '/xmark.png'
-      }
-    ]
-  };
+// Service worker de neurai.dev: avisos push de nuevos productos y novedades.
+// El push llega sin carga; se consulta el último aviso guardado en el servidor.
+self.addEventListener("install", () => self.skipWaiting());
+self.addEventListener("activate", (e) => e.waitUntil(self.clients.claim()));
 
+self.addEventListener("push", (event) => {
   event.waitUntil(
-    self.registration.showNotification('Tu Tienda', options)
+    (async () => {
+      let aviso = { titulo: "neurai.dev", cuerpo: "Hay novedades en neurai.dev", url: "/" };
+      try {
+        const r = await fetch("/api/notifications/web/ultima", { cache: "no-store" });
+        if (r.ok) aviso = await r.json();
+      } catch {}
+      await self.registration.showNotification(aviso.titulo || "neurai.dev", {
+        body: aviso.cuerpo || "",
+        icon: "/web-app-manifest-192x192.png",
+        badge: "/favicon-96x96.png",
+        data: { url: aviso.url || "/" },
+      });
+    })()
+  );
+});
+
+self.addEventListener("notificationclick", (event) => {
+  event.notification.close();
+  const url = (event.notification.data && event.notification.data.url) || "/";
+  event.waitUntil(
+    self.clients.matchAll({ type: "window", includeUncontrolled: true }).then((lista) => {
+      for (const c of lista) {
+        if (c.url.includes(self.location.origin) && "focus" in c) {
+          c.navigate(url);
+          return c.focus();
+        }
+      }
+      return self.clients.openWindow(url);
+    })
   );
 });

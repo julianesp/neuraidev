@@ -48,7 +48,8 @@ function LogoPlay() {
  * Aviso discreto de la app Android: una pestaña en el borde izquierdo donde
  * solo asoma medio logo. Al tocarla se despliega el botón de Google Play y una
  * X que oculta el aviso por el resto del día. Deja de mostrarse del todo
- * cuando se detecta la app instalada. Igual en todas las resoluciones.
+ * cuando se detecta la app instalada. Solo en pantallas menores de 1024 px:
+ * en computador no tiene sentido instalar la app móvil.
  */
 export default function AppAndroidPestana() {
   const [visible, setVisible] = useState(false);
@@ -97,7 +98,7 @@ export default function AppAndroidPestana() {
   if (!visible) return null;
 
   return (
-    <div ref={ref} className="fixed left-0 top-[25svh] -translate-y-1/2 z-[9990]">
+    <div ref={ref} className="fixed left-0 top-[25svh] -translate-y-1/2 z-[9990] lg:hidden">
       {/* Plegada: medio logo asomando desde el borde */}
       <button
         type="button"
