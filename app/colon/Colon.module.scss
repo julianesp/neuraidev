@@ -121,6 +121,11 @@
   font-size: 0.85rem;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
+
+  svg {
+    flex-shrink: 0;
+    fill: none; // el CSS global rellena los svg y el ojo se veía como una mancha
+  }
 }
 
 /* ── Grid de eventos ─────────────────────────────────────────────────────── */
