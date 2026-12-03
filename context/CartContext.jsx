@@ -1,6 +1,7 @@
 "use client";
 
-import { createContext, useContext, useState, useEffect, useMemo } from "react";
+import { createContext, useContext, useState, useEffect, useMemo, useRef } from "react";
+import { tieneConsentimiento, obtenerVisitanteId, EVENTO_CONSENT } from "@/lib/consentimientoCookies";
 import { useToast } from "@/contexts/ToastContext";
 import { calcularDescuentosPromociones } from "@/lib/promociones";
 import { useUser } from "@clerk/nextjs";
@@ -44,6 +45,40 @@ export function CartProvider({ children }) {
   useEffect(() => {
     localStorage.setItem("neuraidev_cart", JSON.stringify(cart));
   }, [cart]);
+
+  // Copia del carrito en el servidor para el panel (/dashboard/cookies), solo
+  // si el visitante aceptó cookies de estadísticas. Espera 2 s entre cambios.
+  const ultimoEnviado = useRef(null);
+  const [consentVersion, setConsentVersion] = useState(0);
+  useEffect(() => {
+    const alCambiar = () => setConsentVersion((v) => v + 1);
+    window.addEventListener(EVENTO_CONSENT, alCambiar);
+    return () => window.removeEventListener(EVENTO_CONSENT, alCambiar);
+  }, []);
+  useEffect(() => {
+    if (!tieneConsentimiento("estadisticas")) return;
+    const items = cart.map((it) => ({
+      id: it.id,
+      nombre: it.nombre,
+      cantidad: it.cantidad,
+      precio: it.precio,
+      variacion: typeof it.variacion === "string" ? it.variacion : null,
+    }));
+    const firma = JSON.stringify(items);
+    if (firma === ultimoEnviado.current) return;
+    // Un carrito vacío al entrar no se envía (no hay nada que mostrar)
+    if (items.length === 0 && ultimoEnviado.current === null) return;
+    const t = setTimeout(() => {
+      ultimoEnviado.current = firma;
+      fetch("/api/cookies/carrito", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ vid: obtenerVisitanteId(), items }),
+        keepalive: true,
+      }).catch(() => {});
+    }, 2000);
+    return () => clearTimeout(t);
+  }, [cart, consentVersion]);
 
   // Verificar stock disponible
   const checkStock = async (productId) => {

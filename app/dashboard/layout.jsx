@@ -32,6 +32,7 @@ import {
   BookUser,
   Heart,
   MessageCircle,
+  Cookie,
 } from "lucide-react";
 import { useState, useEffect, createContext, useContext } from "react";
 import AdminGuard from "@/components/auth/AdminGuard";
@@ -210,6 +211,13 @@ export default function DashboardLayout({ children }) {
       href: "/dashboard/audios",
       icon: Mic,
       current: pathname?.startsWith("/dashboard/audios"),
+    },
+    {
+      name: "Cookies",
+      href: "/dashboard/cookies",
+      icon: Cookie,
+      current: pathname?.startsWith("/dashboard/cookies"),
+      badge: "Nuevo",
     },
     {
       name: "Configuración",

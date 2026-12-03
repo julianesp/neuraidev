@@ -409,7 +409,8 @@
   gap: 15px;
   margin-bottom: 15px;
 
-  a {
+  a,
+  .cookiesBtn {
     color: rgba(255, 255, 255, 0.6);
     text-decoration: none;
     font-size: 0.9rem;
@@ -418,6 +419,14 @@
     &:hover {
       color: #0070f3;
     }
+  }
+
+  .cookiesBtn {
+    background: none;
+    border: 0;
+    padding: 0;
+    font-family: inherit;
+    cursor: pointer;
   }
 }
 

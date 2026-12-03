@@ -2,6 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
+import { abrirConfiguracionCookies } from "@/lib/consentimientoCookies";
 import LogoNeurai from "@/components/LogoNeurai/LogoNeurai";
 import styles from "./Footer.module.scss";
 import RedesFlotantes from "@/app/_components/RedesFlotantes";
@@ -257,6 +258,14 @@ const Footer = () => {
             <Link href="/terminos-condiciones">Términos</Link>
             <span className={styles.separator}>•</span>
             <Link href="/politica-cookies">Cookies</Link>
+            <span className={styles.separator}>•</span>
+            <button
+              type="button"
+              onClick={abrirConfiguracionCookies}
+              className={styles.cookiesBtn}
+            >
+              Configurar cookies
+            </button>
             <span className={styles.separator}>•</span>
             <Link href="/politica-devoluciones">Devoluciones</Link>
             <span className={styles.separator}>•</span>

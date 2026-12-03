@@ -38,6 +38,28 @@ export default function PoliticaCookies() {
             </p>
           </section>
 
+          <section className="mb-8 rounded-xl border border-blue-200 bg-blue-50 p-5 dark:border-blue-900 dark:bg-blue-900/20">
+            <h2 className="text-2xl font-semibold text-gray-900 dark:text-white mb-4">
+              ¿Para qué sirven las cookies en Neurai.dev?
+            </h2>
+            <p className="text-gray-700 dark:text-gray-300 mb-4">
+              Las cookies sirven para que el navegador recuerde información de nuestros visitantes y
+              haga que la página funcione mejor, se adapte a ellos y nos dé datos útiles sobre cómo la usan.
+            </p>
+            <ul className="list-disc pl-6 text-gray-700 dark:text-gray-300 space-y-2">
+              <li><strong>Mantener sesiones abiertas:</strong> no tienes que iniciar sesión cada vez que cambias de página o vuelves a entrar.</li>
+              <li><strong>Recordar carritos de compras:</strong> guardan los productos que agregaste mientras sigues navegando.</li>
+              <li><strong>Guardar preferencias:</strong> recuerdan detalles como el idioma, la moneda, el país o el tema visual (claro u oscuro).</li>
+              <li><strong>Medir estadísticas del sitio:</strong> nos ayudan a ver cuánta gente entra, qué secciones visita más y dónde se queda atascada, para mejorar el contenido.</li>
+              <li><strong>Mostrar anuncios o remarketing:</strong> permiten mostrar publicidad más relevante según lo que viste en nuestra web o en otras páginas.</li>
+            </ul>
+            <p className="text-gray-700 dark:text-gray-300 mt-4">
+              Las sesiones y el carrito usan cookies necesarias, siempre activas. Preferencias, estadísticas
+              y publicidad solo se activan si las aceptas; puedes cambiar tu elección cuando quieras con el
+              enlace «Configurar cookies» al final de cada página.
+            </p>
+          </section>
+
           <section className="mb-8">
             <h2 className="text-2xl font-semibold text-gray-900 dark:text-white mb-4">
               2. ¿Cómo Utilizamos las Cookies?
@@ -120,8 +142,8 @@ export default function PoliticaCookies() {
             <div className="bg-gray-100 dark:bg-gray-800 p-4 rounded-lg mb-4">
               <p className="text-sm text-gray-600 dark:text-gray-400 mb-2"><strong>Ejemplos:</strong></p>
               <ul className="list-disc pl-6 text-sm text-gray-600 dark:text-gray-400 space-y-1">
-                <li><strong>Google AdSense:</strong> Muestra anuncios personalizados</li>
-                <li><strong>Facebook Pixel:</strong> Rastrea conversiones y remarketing</li>
+                <li><strong>TikTok Pixel:</strong> Mide conversiones y permite remarketing en TikTok</li>
+                <li><strong>Google (Consent Mode):</strong> Anuncios y remarketing de Google, solo si los aceptas</li>
                 <li>Cookies de redes sociales (cuando comparte contenido)</li>
               </ul>
             </div>

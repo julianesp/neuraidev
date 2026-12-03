@@ -37,6 +37,7 @@ import VisitasTracker from "@/components/VisitasTracker";
 import LoginTracker from "@/components/LoginTracker/LoginTracker";
 import { SpeedInsights } from "@vercel/speed-insights/next"
 import Nevada from "@/app/_components/temporadas/Nevada";
+import CookieConsent from "@/app/_components/CookieConsent";
 
 const pressStart2P = Press_Start_2P({
   weight: "400",
@@ -187,6 +188,18 @@ export default function RootLayout({ children }) {
           <link rel="manifest" href="/manifest.json" />
           <meta name="apple-mobile-web-app-title" content="neurai.dev" />
 
+          {/* Consentimiento de cookies (Google Consent Mode v2): todo denegado
+              hasta que el visitante decide en el banner (app/_components/CookieConsent).
+              Si ya decidió antes, la cookie neurai_cc ("p1e1a0") se aplica aquí. */}
+          <script
+            dangerouslySetInnerHTML={{
+              __html: `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',personalization_storage:'denied',functionality_storage:'granted',security_storage:'granted',wait_for_update:500});
+(function(){var m=document.cookie.match(/(?:^|; )neurai_cc=p([01])e([01])a([01])/);if(!m)return;var g=function(v){return v==='1'?'granted':'denied'};
+gtag('consent','update',{analytics_storage:g(m[2]),ad_storage:g(m[3]),ad_user_data:g(m[3]),ad_personalization:g(m[3]),personalization_storage:g(m[1])});})();`,
+            }}
+          />
+
           {/* Google Analytics con variable de entorno */}
           <Script
             src={`https://www.googletagmanager.com/gtag/js?id=${process.env.NEXT_PUBLIC_GA_ID}`}
@@ -208,6 +221,7 @@ export default function RootLayout({ children }) {
                 w.TiktokAnalyticsObject=t;var ttq=w[t]=w[t]||[];ttq.methods=["page","track","identify","instances","debug","on","off","once","ready","alias","group","enableCookie","disableCookie","holdConsent","revokeConsent","grantConsent"],ttq.setAndDefer=function(t,e){t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}};for(var i=0;i<ttq.methods.length;i++)ttq.setAndDefer(ttq,ttq.methods[i]);ttq.instance=function(t){for(
               var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n]);return e},ttq.load=function(e,n){var r="https://analytics.tiktok.com/i18n/pixel/events.js",o=n&&n.partner;ttq._i=ttq._i||{},ttq._i[e]=[],ttq._i[e]._u=r,ttq._t=ttq._t||{},ttq._t[e]=+new Date,ttq._o=ttq._o||{},ttq._o[e]=n||{};n=document.createElement("script")
               ;n.type="text/javascript",n.async=!0,n.src=r+"?sdkid="+e+"&lib="+t;e=document.getElementsByTagName("script")[0];e.parentNode.insertBefore(n,e)};
+                if (/(?:^|; )neurai_cc=p[01]e[01]a1/.test(document.cookie)) ttq.grantConsent(); else ttq.holdConsent();
                 ttq.load('D8H2CVRC77UDG683LV40');
                 ttq.page();
               }(window, document, 'ttq');
@@ -272,6 +286,7 @@ export default function RootLayout({ children }) {
                     <AnnouncementsProvider />
                     {/* <AccessibilityPanel /> */}
                     <MinecraftThemeFloatingButton />
+                    <CookieConsent />
                   </CartProvider>
                 </ToastProvider>
               </MinecraftThemeProvider>
