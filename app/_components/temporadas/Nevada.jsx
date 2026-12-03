@@ -11,6 +11,11 @@ import { COPOS_MAX } from "@/lib/temporadas";
 // para tenerlo en todas las páginas.
 
 const ALTO_NAVBAR = 60;
+// Elementos que van DELANTE de la nieve: se borra el copo donde se solapan.
+// Tarjetas y cajas (clases de Tailwind rounded/shadow), medios y controles:
+const SELECTOR_CAJAS =
+  "img,video,iframe,picture,input,textarea,select,button,table,svg,[role='button'],[class*='rounded'],[class*='shadow']";
+const MAX_RECTS = 900;
 const RUTAS_SIN_NIEVE = ["/dashboard", "/admin", "/sign-in", "/sign-up"];
 
 // Dibuja un copo una sola vez en un canvas pequeño para reutilizarlo
@@ -115,6 +120,9 @@ export default function Nevada() {
     let puntero = { x: -9999, y: -9999 };
     let footer = null;
     let footerTop = Infinity;
+    // Rectángulos (coords. de viewport al medir) de lo que va delante de la nieve
+    let rects = [];
+    let scrollAlMedir = 0;
 
     const cantidadObjetivo = () => {
       const movil = window.innerWidth < 768;
@@ -162,6 +170,44 @@ export default function Nevada() {
       footerTop = footer
         ? footer.getBoundingClientRect().top - ALTO_NAVBAR
         : Infinity;
+    };
+
+    // Mide texto (línea por línea), imágenes, controles y tarjetas visibles.
+    // Se repite cada 350 ms; entre mediciones se compensa el scroll.
+    const medirElementos = () => {
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+      const nuevos = [];
+      const agregar = (r) => {
+        if (r.width < 2 || r.height < 2) return;
+        if (r.bottom < ALTO_NAVBAR || r.top > vh || r.right < 0 || r.left > vw) return;
+        nuevos.push([r.left - 2, r.top - 2, r.width + 4, r.height + 4]);
+      };
+
+      // Cajas: se ignoran las enormes (fondos/contenedores de página)
+      document.querySelectorAll(SELECTOR_CAJAS).forEach((el) => {
+        if (nuevos.length >= MAX_RECTS || el === canvas) return;
+        const r = el.getBoundingClientRect();
+        if (r.width * r.height > vw * vh * 0.45) return;
+        agregar(r);
+      });
+
+      // Texto: una caja por línea (no todo el ancho del párrafo)
+      const rango = document.createRange();
+      const caminante = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+      let nodos = 0;
+      while (caminante.nextNode() && nuevos.length < MAX_RECTS && nodos < 3500) {
+        nodos += 1;
+        const nodo = caminante.currentNode;
+        if (!nodo.nodeValue || !nodo.nodeValue.trim()) continue;
+        const padre = nodo.parentElement;
+        if (!padre || padre.closest("script,style,noscript,[aria-hidden='true']")) continue;
+        rango.selectNodeContents(nodo);
+        const lineas = rango.getClientRects();
+        for (let i = 0; i < lineas.length; i++) agregar(lineas[i]);
+      }
+      rects = nuevos;
+      scrollAlMedir = window.scrollY;
     };
 
     const alScroll = () => {
@@ -257,6 +303,23 @@ export default function Nevada() {
         }
       }
       ctx.globalAlpha = 1;
+
+      // Recorte: la nieve queda detrás de texto, imágenes, tarjetas y botones
+      if (rects.length) {
+        const desplaz = scrollAlMedir - window.scrollY;
+        ctx.globalCompositeOperation = "destination-out";
+        ctx.fillStyle = "#000";
+        for (let i = 0; i < rects.length; i++) {
+          const r = rects[i];
+          ctx.fillRect(
+            r[0] * dpr,
+            (r[1] + desplaz - ALTO_NAVBAR) * dpr,
+            r[2] * dpr,
+            r[3] * dpr
+          );
+        }
+        ctx.globalCompositeOperation = "source-over";
+      }
       raf = requestAnimationFrame(cuadro);
     };
 
@@ -267,8 +330,13 @@ export default function Nevada() {
 
     medir();
     medirFooter();
+    medirElementos();
+    const temporizadorElementos = setInterval(() => {
+      if (!document.hidden) medirElementos();
+    }, 350);
     raf = requestAnimationFrame(cuadro);
     window.addEventListener("resize", medir);
+    window.addEventListener("resize", medirElementos);
     window.addEventListener("scroll", alScroll, { passive: true });
     window.addEventListener("pointermove", alMoverPuntero, { passive: true });
     document.addEventListener("pointerleave", alSalirPuntero);
@@ -276,8 +344,10 @@ export default function Nevada() {
 
     return () => {
       cancelAnimationFrame(raf);
+      clearInterval(temporizadorElementos);
       observadorTema.disconnect();
       window.removeEventListener("resize", medir);
+      window.removeEventListener("resize", medirElementos);
       window.removeEventListener("scroll", alScroll);
       window.removeEventListener("pointermove", alMoverPuntero);
       document.removeEventListener("pointerleave", alSalirPuntero);
@@ -295,10 +365,11 @@ export default function Nevada() {
         position: "fixed",
         top: ALTO_NAVBAR,
         left: 0,
-        // Detrás de todo el contenido: z-index negativo = por encima del fondo
-        // de la página pero debajo de cualquier elemento (texto, tarjetas,
-        // botones, menús, modales). Sin crear contextos de apilamiento nuevos.
-        zIndex: -1,
+        // Por encima de los fondos de sección (con z-index negativo los tapaban
+        // y no se veía nieve). La nieve "queda detrás" de texto, imágenes,
+        // tarjetas y botones porque se recorta donde ellos están (ver
+        // medirElementos). Debajo del navbar (2002), menús, carrito y modales.
+        zIndex: 900,
         pointerEvents: "none",
       }}
     />
