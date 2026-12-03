@@ -83,7 +83,7 @@
 .linkCategory {
   font-size: 11px;
   font-weight: 600;
-  color: #0070f3;
+  color: #1d4ed8;
   text-transform: uppercase;
   letter-spacing: 0.5px;
 }
@@ -96,7 +96,7 @@
 
 .linkDomain {
   font-size: 10px;
-  color: #9ca3af;
+  color: #6b7280;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -123,7 +123,7 @@
   background: white;
   border: 1px solid #e5e7eb;
   border-radius: 8px;
-  color: #0070f3;
+  color: #1d4ed8;
   font-size: 13px;
   font-weight: 600;
   text-decoration: none;
@@ -132,7 +132,7 @@
 
   &:hover {
     background: #eff6ff;
-    border-color: #0070f3;
+    border-color: #1d4ed8;
 
     .arrowIcon {
       transform: translateX(4px);
@@ -154,7 +154,7 @@
   background: #eff6ff;
   border-radius: 6px;
   font-size: 11px;
-  color: #0070f3;
+  color: #1d4ed8;
   font-weight: 500;
 }
 
@@ -191,11 +191,11 @@
   }
 
   .externalIcon {
-    color: #9ca3af;
+    color: #6b7280;
   }
 
   .description {
-    color: #9ca3af;
+    color: #6b7280;
   }
 
   .linkCard {
@@ -217,7 +217,7 @@
   }
 
   .linkSite {
-    color: #9ca3af;
+    color: #6b7280;
   }
 
   .linkDomain {
@@ -235,7 +235,7 @@
 
     &:hover {
       background: #1e3a8a;
-      border-color: #0070f3;
+      border-color: #1d4ed8;
     }
   }
 
