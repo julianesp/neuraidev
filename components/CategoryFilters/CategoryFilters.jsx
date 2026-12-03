@@ -38,7 +38,7 @@ const priceRanges = [
 
 const filters = [
   { id: "disponibilidad", label: "Solo disponibles", icon: "✓" },
-  { id: "envio-gratis", label: "Envío gratis", icon: "🚚" },
+  { id: "envio-gratis", label: "Envío gratis (desde $200.000)", icon: "🚚" },
   { id: "descuento", label: "Con descuento", icon: "🏷️" },
   { id: "destacado", label: "Destacados", icon: "⭐" }
 ];

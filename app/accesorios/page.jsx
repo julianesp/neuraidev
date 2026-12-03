@@ -81,6 +81,11 @@ const categorias = [
   },
 ];
 
+// Envío gratis a TODA Colombia desde esta compra (en el Alto Putumayo se aplica
+// con montos menores). El filtro «Envío gratis» solo lista productos que por sí
+// solos ya llegan a este monto; los de menos se suman al carrito.
+const ENVIO_GRATIS_NACIONAL = 200000;
+
 async function loadFilteredProducts({ filters, min, max }) {
   try {
     const supabase = getSupabaseClient();
@@ -88,6 +93,7 @@ async function loadFilteredProducts({ filters, min, max }) {
 
     const hasDescuento = filters.includes("descuento");
     const hasDestacado = filters.includes("destacado");
+    const hasEnvioGratis = filters.includes("envio-gratis");
 
     // Siempre filtrar productos disponibles
     query = query.eq("disponible", true);
@@ -123,9 +129,12 @@ async function loadFilteredProducts({ filters, min, max }) {
       }));
 
     // "descuento" = oferta, precio de lanzamiento, campaña o promoción vigente
-    return hasDescuento
-      ? productos.filter((p) => p.ofertaTipo || enPromocion.has(String(p.id)))
-      : productos;
+    // "envio-gratis" = precio vigente desde $200.000 (gratis a toda Colombia)
+    return productos.filter(
+      (p) =>
+        (!hasDescuento || p.ofertaTipo || enPromocion.has(String(p.id))) &&
+        (!hasEnvioGratis || p.precio >= ENVIO_GRATIS_NACIONAL),
+    );
   } catch (e) {
     console.error("[loadFilteredProducts]", e);
     return [];
@@ -155,7 +164,7 @@ export default async function AccesoriosPage({ searchParams }) {
 
     const filterLabels = {
       disponibilidad: "Solo disponibles",
-      "envio-gratis": "Envío gratis",
+      "envio-gratis": "Envío gratis a toda Colombia (desde $200.000)",
       descuento: "Con descuento",
       destacado: "Destacados",
     };
