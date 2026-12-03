@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import styles from "./TecnicoSistemas.module.scss";
+import { cloudflareImageUrl } from "@/lib/imageLoader";
 
 // Curva ease-out fuerte (mismo lenguaje que el resto de animaciones del skill).
 const EASE_OUT = [0.23, 1, 0.32, 1];
@@ -94,7 +95,7 @@ export default function Coverflow({ fotos, titulo, onAbrir }) {
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src={url}
+                src={cloudflareImageUrl(url, { width: 1000, quality: 78 })}
                 alt={esCentro ? `${titulo} — foto ${i + 1}` : ""}
                 loading="lazy"
                 draggable={false}
@@ -151,7 +152,7 @@ export default function Coverflow({ fotos, titulo, onAbrir }) {
             aria-current={i === indice}
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={url} alt="" loading="lazy" draggable={false} />
+            <img src={cloudflareImageUrl(url, { width: 160, quality: 70 })} alt="" loading="lazy" draggable={false} />
           </button>
         ))}
       </div>
