@@ -129,6 +129,9 @@ export default function ShoppingCart() {
     descuentosPromociones.reduce((s, d) => s + d.monto, 0) -
     (descuentoCliente?.monto || 0);
   const bajoMinimo = totalPropios < 5000;
+  // El 15% de cliente solo vale pagando con ePayco (Davipay): Nequi usa el total sin él
+  const descCliente = descuentoCliente?.monto || 0;
+  const totalPropiosSinDescCliente = totalPropios + descCliente;
 
   return (
     <>
@@ -359,6 +362,13 @@ export default function ShoppingCart() {
                     </span>
                   </div>
 
+                  {descCliente > 0 && (
+                    <p className="rounded-lg border border-blue-200 bg-blue-50 p-3 text-xs text-blue-900 dark:border-blue-800 dark:bg-blue-950/40 dark:text-blue-100">
+                      Tu descuento de {descuentoCliente.porcentaje}% (−${descCliente.toLocaleString("es-CO")}) es de una
+                      sola compra y solo se aplica pagando con <strong>ePayco (Davipay)</strong>.
+                    </p>
+                  )}
+
                   {/* Aviso de mezcla */}
                   {hayMezcla && (
                     <div className="bg-blue-50 dark:bg-blue-950/40 border border-blue-200 dark:border-blue-800 rounded-lg p-3 text-xs text-blue-900 dark:text-blue-100">
@@ -373,7 +383,7 @@ export default function ShoppingCart() {
                       <p className="font-semibold">⚠️ Total menor al mínimo de ePayco ($5.000)</p>
                       <p>
                         Agrega otro producto, o paga{" "}
-                        <strong>${totalPropios.toLocaleString("es-CO")}</strong> por Nequi al{" "}
+                        <strong>${totalPropiosSinDescCliente.toLocaleString("es-CO")}</strong> por Nequi al{" "}
                         <strong>317 450 3604</strong> y envía el comprobante por WhatsApp.
                       </p>
                     </div>
@@ -445,7 +455,7 @@ export default function ShoppingCart() {
         isOpen={showPaymentModal}
         onClose={() => setShowPaymentModal(false)}
         cart={cart}
-        totalPrice={getTotalPrice()}
+        totalPrice={getTotalPrice() + descCliente}
         descuento={5}
         numeroNequi="3174503604"
         nombreNegocio="Neurai.dev"

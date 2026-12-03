@@ -6,6 +6,7 @@ import { descuentoUsable, PORCENTAJE_DESCUENTO_CLIENTE } from "@/lib/descuento-c
 import { enviarWebPushAUsuario } from "@/lib/webPush";
 import { enviarPushExpo, tokensDeUsuario } from "@/lib/pushService";
 import { sendEmail } from "@/lib/emailService";
+import { normalizarTelefono } from "@/lib/whatsapp";
 
 export const dynamic = "force-dynamic";
 
@@ -59,12 +60,36 @@ async function cargarUsuarios() {
   }
   const [web, app] = await Promise.all([contarPor("web_push_suscripciones"), contarPor("push_tokens")]);
 
+  // Teléfonos conocidos (para WhatsApp): pedidos y clientes, por cuenta o correo
+  const telPorUsuario = new Map();
+  const telPorEmail = new Map();
+  try {
+    const ords = await d1Select(
+      "SELECT clerk_user_id, LOWER(customer_email) AS e, customer_phone AS t FROM orders WHERE customer_phone IS NOT NULL AND customer_phone != '' ORDER BY created_at DESC LIMIT 2000"
+    );
+    for (const o of ords) {
+      if (o.clerk_user_id && !telPorUsuario.has(o.clerk_user_id)) telPorUsuario.set(o.clerk_user_id, o.t);
+      if (o.e && !telPorEmail.has(o.e)) telPorEmail.set(o.e, o.t);
+    }
+    const cls = await d1Select("SELECT LOWER(email) AS e, telefono AS t FROM clientes WHERE telefono IS NOT NULL AND telefono != '' LIMIT 2000");
+    for (const c of cls) if (c.e && !telPorEmail.has(c.e)) telPorEmail.set(c.e, c.t);
+  } catch {}
+
   return ids.map((id) => {
     const t = porUsuario.get(id);
     const u = clerk.get(id);
     const meta = u?.publicMetadata;
     const d = meta?.descuento_cliente;
+    const email = u?.emailAddresses?.[0]?.emailAddress || t.cliente_email || null;
+    const telefono = normalizarTelefono(
+      u?.privateMetadata?.telefono_whatsapp ||
+        u?.phoneNumbers?.[0]?.phoneNumber ||
+        telPorUsuario.get(id) ||
+        (email && telPorEmail.get(email.toLowerCase())) ||
+        ""
+    );
     return {
+      telefono,
       user_id: id,
       nombre: [u?.firstName, u?.lastName].filter(Boolean).join(" ") || t.cliente_nombre || null,
       email: u?.emailAddresses?.[0]?.emailAddress || t.cliente_email || null,
@@ -92,10 +117,26 @@ export async function GET() {
   if (!(await exigirAdmin())) return NextResponse.json({ error: "No autorizado" }, { status: 403 });
   try {
     const usuarios = await cargarUsuarios();
+    // Ventas hechas con el descuento (siempre por ePayco/Davipay)
+    const compras = await d1Select(
+      `SELECT numero_orden, customer_name, customer_email, total, estado_pago, fecha_pago, created_at,
+              CAST(json_extract(metadata, '$.descuento_cliente.monto') AS REAL) AS descuento_monto,
+              json_extract(metadata, '$.descuento_cliente.user_id') AS user_id
+       FROM orders
+       WHERE json_extract(metadata, '$.descuento_cliente.monto') > 0
+       ORDER BY created_at DESC LIMIT 100`
+    ).catch(() => []);
+    const pagadas = compras.filter((c) => c.estado_pago === "completado");
     const cuenta = (est) => usuarios.filter((u) => u.descuento === est).length;
     return NextResponse.json({
       porcentaje: PORCENTAJE_DESCUENTO_CLIENTE,
       usuarios,
+      compras,
+      ventas: {
+        pagadas: pagadas.length,
+        vendido: pagadas.reduce((a, c) => a + (c.total || 0), 0),
+        descontado: pagadas.reduce((a, c) => a + (c.descuento_monto || 0), 0),
+      },
       resumen: {
         total: usuarios.length,
         disponible: cuenta("disponible") + cuenta("reservado"),
@@ -184,6 +225,20 @@ export async function POST(request) {
   try {
     body = await request.json();
   } catch {}
+  // Guardar el WhatsApp de un usuario (Google/Facebook no lo entregan)
+  if (body.accion === "telefono") {
+    const tel = normalizarTelefono(body.telefono);
+    if (!body.userId || !tel) return NextResponse.json({ error: "Número inválido" }, { status: 400 });
+    try {
+      const client = await clerkClient();
+      await client.users.updateUserMetadata(String(body.userId), { privateMetadata: { telefono_whatsapp: tel } });
+      return NextResponse.json({ ok: true, telefono: tel });
+    } catch (e) {
+      console.error("[descuentos] teléfono", e);
+      return NextResponse.json({ error: "No se pudo guardar" }, { status: 500 });
+    }
+  }
+
   const texto =
     String(body.mensaje || "").trim().slice(0, 200) ||
     `Gracias por calificarnos: tienes ${PORCENTAJE_DESCUENTO_CLIENTE}% de descuento en tu próxima compra. ¡Aprovéchalo!`;
