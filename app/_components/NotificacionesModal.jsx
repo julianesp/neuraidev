@@ -70,7 +70,12 @@ export default function NotificacionesModal() {
     let temporizador;
     const programar = (ms) => {
       clearTimeout(temporizador);
-      temporizador = setTimeout(() => puedeMostrar() && setVisible(true), ms);
+      temporizador = setTimeout(() => {
+        if (!puedeMostrar()) return;
+        // No apilar dos modales: si el aviso de descuento está abierto, esperar
+        if (window.__avisoDescuentoAbierto) return programar(4000);
+        setVisible(true);
+      }, ms);
     };
     // Si el banner de cookies sigue pendiente, esperamos a que decida
     // para no apilar dos avisos.

@@ -40,6 +40,7 @@ import Nevada from "@/app/_components/temporadas/Nevada";
 import { clerkAppearance, clerkSocialCss } from "@/lib/clerkAppearance";
 import CookieConsent from "@/app/_components/CookieConsent";
 import NotificacionesModal from "@/app/_components/NotificacionesModal";
+import AvisoDescuento from "@/app/_components/AvisoDescuento";
 
 const pressStart2P = Press_Start_2P({
   weight: "400",
@@ -294,6 +295,8 @@ gtag('consent','update',{analytics_storage:g(m[2]),ad_storage:g(m[3]),ad_user_da
                     <CookieConsent />
                     {/* Pregunta por notificaciones de novedades a los 10 s */}
                     <NotificacionesModal />
+                    {/* Aviso de días con descuento (7 y 24 de diciembre) */}
+                    <AvisoDescuento />
                   </CartProvider>
                 </ToastProvider>
               </MinecraftThemeProvider>
