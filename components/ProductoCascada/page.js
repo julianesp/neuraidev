@@ -19,6 +19,8 @@ export default function ProductoCascada({
   const [slideIndexes, setSlideIndexes] = useState({});
   const [imageErrors, setImageErrors] = useState({});
   const [productosConEstado, setProductosConEstado] = useState([]);
+  // Celular: id del producto cuya foto gira mientras se mantiene pulsado el botón «360°»
+  const [giroActivo, setGiroActivo] = useState(null);
 
   const { applySoldStatus } = useSoldProducts();
   const { addToCart } = useCart();
@@ -145,7 +147,7 @@ export default function ProductoCascada({
                   generateProductSlug(producto),
                   producto,
                 )}
-                className={`group relative rounded-2xl shadow-md overflow-hidden bg-gray-800 transition-all duration-300 hover:shadow-2xl hover:-translate-y-1 block ${styles.girarAlPasar} ${
+                className={`group relative rounded-2xl shadow-md overflow-hidden bg-gray-800 transition-all duration-300 hover:shadow-2xl hover:-translate-y-1 block ${styles.girarAlPasar} ${giroActivo === producto.id ? styles.girando : ""} ${
                   isOutOfStock ? "opacity-70" : ""
                 } ${isHorizontal ? "col-span-2" : "col-span-1"}`}
                 style={{ height: "300px" }}
@@ -232,6 +234,30 @@ export default function ProductoCascada({
                   }
                 >
                   <ShoppingCart size={18} />
+                </button>
+
+                {/* Celular: mantener pulsado para ver el giro de 360° (en computador gira con el mouse) */}
+                <button
+                  type="button"
+                  className={styles.botonGiro}
+                  onPointerDown={(e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    e.currentTarget.setPointerCapture?.(e.pointerId);
+                    setGiroActivo(producto.id);
+                  }}
+                  onPointerUp={() => setGiroActivo(null)}
+                  onPointerCancel={() => setGiroActivo(null)}
+                  onLostPointerCapture={() => setGiroActivo(null)}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                  }}
+                  onContextMenu={(e) => e.preventDefault()}
+                  aria-label="Mantén pulsado para girar el producto 360 grados"
+                  title="Mantén pulsado para girar"
+                >
+                  360°
                 </button>
 
                 {/* Badge de stock bajo */}
