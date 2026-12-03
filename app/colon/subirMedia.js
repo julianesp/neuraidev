@@ -67,7 +67,7 @@ function subirConProgreso(url, archivo, contentType, onProgreso) {
  * Devuelve cuántos se subieron bien.
  */
 export async function subirArchivosLugar(lugarId, archivos, onCola, opciones = {}) {
-  const { api = API_LUGARES, onMedia } = opciones;
+  const { api = API_LUGARES, onMedia, extra = {} } = opciones;
   let cola = archivos.map((a) => ({ nombre: a.name, estado: "esperando", progreso: 0 }));
   const actualizar = (i, cambios) => {
     cola = cola.map((item, j) => (j === i ? { ...item, ...cambios } : item));
@@ -98,6 +98,7 @@ export async function subirArchivosLugar(lugarId, archivos, onCola, opciones = {
           lugar_id: lugarId,
           key,
           fecha_archivo: fechaArchivo(archivo),
+          ...extra,
         },
         api
       );

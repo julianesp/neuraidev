@@ -395,8 +395,10 @@ function PortadaMedia({ id, esPortada, onCambio }) {
 
 function AportarMedia({ lugar, firmado, nombrePueblo }) {
   const inputRef = useRef(null);
+  const portadaRef = useRef(null);
   const [cola, setCola] = useState([]);
   const [enviados, setEnviados] = useState(0);
+  const [portadaEnviada, setPortadaEnviada] = useState(false);
   const ocupado = cola.some((c) => c.estado === "subiendo" || c.estado === "procesando");
 
   const elegir = async (e) => {
@@ -405,6 +407,18 @@ function AportarMedia({ lugar, firmado, nombrePueblo }) {
     if (archivos.length === 0) return;
     const ok = await subirArchivosLugar(lugar.id, archivos, setCola, { api: API_APORTES });
     setEnviados((n) => n + ok);
+  };
+
+  // Propone una imagen nueva como portada del lugar (el admin decide)
+  const elegirPortada = async (e) => {
+    const archivo = e.target.files?.[0];
+    e.target.value = "";
+    if (!archivo) return;
+    const ok = await subirArchivosLugar(lugar.id, [archivo], setCola, {
+      api: API_APORTES,
+      extra: { portada: true },
+    });
+    if (ok > 0) setPortadaEnviada(true);
   };
 
   return (
@@ -424,8 +438,23 @@ function AportarMedia({ lugar, firmado, nombrePueblo }) {
             >
               <IconoSubir /> {ocupado ? "Enviando…" : "Compartir fotos o vídeos"}
             </button>
+            <button
+              type="button"
+              className={styles.adminBotonSecundario}
+              onClick={() => portadaRef.current?.click()}
+              disabled={ocupado}
+              title="Propón una foto como imagen principal de este lugar"
+            >
+              <IconoImagen /> Proponer imagen de portada
+            </button>
             <input ref={inputRef} type="file" accept="image/*,video/*" multiple hidden onChange={elegir} />
+            <input ref={portadaRef} type="file" accept="image/*" hidden onChange={elegirPortada} />
           </div>
+          {portadaEnviada && !ocupado && (
+            <p className={styles.aporteGracias} role="status">
+              ¡Gracias! Tu propuesta de portada quedó pendiente: cambiará cuando el administrador la apruebe.
+            </p>
+          )}
           {enviados > 0 && !ocupado && (
             <p className={styles.aporteGracias} role="status">
               ¡Gracias! Recibimos {enviados === 1 ? "tu aporte" : `tus ${enviados} aportes`}. Aparecerá{enviados === 1 ? "" : "n"} cuando lo revise el administrador.

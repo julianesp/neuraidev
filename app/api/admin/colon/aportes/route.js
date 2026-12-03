@@ -19,10 +19,10 @@ export async function GET() {
   if (!(await requireAdmin())) return err('No autorizado', 403);
   try {
     const aportes = await d1Select(
-      `SELECT m.id, m.lugar_id, m.tipo, m.url, m.thumb_url, m.fecha_toma, m.created_at, m.autor_nombre,
+      `SELECT m.id, m.lugar_id, m.tipo, m.url, m.thumb_url, m.fecha_toma, m.created_at, m.autor_nombre, m.estado,
               l.titulo AS lugar, l.pueblo
        FROM colon_lugar_media m JOIN colon_lugares l ON l.id = m.lugar_id
-       WHERE m.estado = 'pendiente' ORDER BY m.created_at ASC LIMIT 200`
+       WHERE m.estado IN ('pendiente', 'pendiente_portada') ORDER BY m.created_at ASC LIMIT 200`
     );
     return NextResponse.json({ aportes });
   } catch (e) {
@@ -41,18 +41,22 @@ export async function PATCH(request) {
   try {
     const { id, accion } = await request.json();
     const fila = await d1SelectOne(
-      `SELECT id, lugar_id, claves FROM colon_lugar_media WHERE id = ? AND estado = 'pendiente'`,
+      `SELECT id, lugar_id, claves, estado FROM colon_lugar_media WHERE id = ? AND estado IN ('pendiente', 'pendiente_portada')`,
       [String(id || '')]
     );
     if (!fila) return err('Aporte no encontrado', 404);
 
     if (accion === 'aprobar') {
+      // Propuesta de portada: pasa a ser la primera foto del lugar; el resto, al final
+      const esPortada = fila.estado === 'pendiente_portada';
       const r = await d1SelectOne(
-        `SELECT COALESCE(MAX(orden), 0) AS m FROM colon_lugar_media WHERE lugar_id = ? AND estado = 'aprobado'`,
+        esPortada
+          ? `SELECT COALESCE(MIN(orden), 0) - 1 AS o FROM colon_lugar_media WHERE lugar_id = ? AND estado = 'aprobado'`
+          : `SELECT COALESCE(MAX(orden), 0) + 1 AS o FROM colon_lugar_media WHERE lugar_id = ? AND estado = 'aprobado'`,
         [fila.lugar_id]
       );
       await d1Execute(`UPDATE colon_lugar_media SET estado = 'aprobado', orden = ? WHERE id = ?`, [
-        (r?.m || 0) + 1,
+        r?.o ?? 1,
         fila.id,
       ]);
       return NextResponse.json({ ok: true });

@@ -29,7 +29,7 @@ const err = (msg, status = 400) => NextResponse.json({ error: msg }, { status })
 async function pendientesDe(userId) {
   try {
     const r = await d1SelectOne(
-      `SELECT COUNT(*) AS n FROM colon_lugar_media WHERE autor_id = ? AND estado = 'pendiente'`,
+      `SELECT COUNT(*) AS n FROM colon_lugar_media WHERE autor_id = ? AND estado LIKE 'pendiente%'`,
       [userId]
     );
     return Number(r?.n) || 0;
@@ -39,6 +39,8 @@ async function pendientesDe(userId) {
 }
 
 // POST /api/colon/aportes — body.accion: 'presign' | 'foto' | 'video'
+// Con body.portada = true (solo foto) es una PROPUESTA DE PORTADA del lugar: estado
+// 'pendiente_portada'; al aprobarla el admin pasa a ser la primera foto.
 export async function POST(request) {
   try {
     const { userId } = await auth();
@@ -80,11 +82,19 @@ export async function POST(request) {
       nombre: user?.fullName || user?.firstName || user?.emailAddresses?.[0]?.emailAddress || 'Habitante',
     };
 
+    const esPortada = body.portada === true;
     let media;
     if (body.accion === 'video') {
+      if (esPortada) return err('La portada debe ser una foto');
       media = await registrarVideo({ lugarId, key, fechaArchivo: body.fecha_archivo, autor, estado: 'pendiente' });
     } else if (body.accion === 'foto') {
-      media = await procesarFoto({ lugarId, key, fechaArchivo: body.fecha_archivo, autor, estado: 'pendiente' });
+      media = await procesarFoto({
+        lugarId,
+        key,
+        fechaArchivo: body.fecha_archivo,
+        autor,
+        estado: esPortada ? 'pendiente_portada' : 'pendiente',
+      });
     } else {
       return err('Acción no válida');
     }
@@ -92,7 +102,7 @@ export async function POST(request) {
     // Aviso al admin (best effort)
     const lugar = await d1SelectOne(`SELECT titulo FROM colon_lugares WHERE id = ?`, [lugarId]).catch(() => null);
     telegram(
-      `📸 <b>NUEVO APORTE POR APROBAR</b>\n\n${autor.nombre} subió ${media.tipo === 'video' ? 'un vídeo' : 'una foto'} a «${lugar?.titulo || lugarId}».\n\nRevísalo en https://neurai.dev/dashboard/colon`
+      `📸 <b>${esPortada ? 'PROPUESTA DE PORTADA' : 'NUEVO APORTE'} POR APROBAR</b>\n\n${autor.nombre} ${esPortada ? 'propone una nueva portada para' : `subió ${media.tipo === 'video' ? 'un vídeo' : 'una foto'} a`} «${lugar?.titulo || lugarId}».\n\nRevísalo en https://neurai.dev/dashboard/colon`
     ).catch(() => {});
 
     return NextResponse.json({ media });

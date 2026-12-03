@@ -79,6 +79,11 @@ export default function AportesPendientes() {
                 )}
               </div>
               <div className="p-3 text-sm">
+                {a.estado === "pendiente_portada" && (
+                  <span className="mb-1 inline-block rounded-full bg-blue-600 px-2.5 py-0.5 text-xs font-semibold text-white">
+                    Propone nueva portada
+                  </span>
+                )}
                 <p className="font-semibold text-gray-900 dark:text-white">
                   {a.lugar} · {pueblosPorSlug[a.pueblo]?.nombre || a.pueblo}
                 </p>
@@ -94,7 +99,7 @@ export default function AportesPendientes() {
                     className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg bg-blue-600 px-3 py-2 font-semibold text-white hover:bg-blue-700 disabled:opacity-50"
                   >
                     {ocupado === a.id ? <Loader2 className="h-4 w-4 animate-spin" /> : <Check className="h-4 w-4" />}
-                    Aprobar
+                    {a.estado === "pendiente_portada" ? "Usar de portada" : "Aprobar"}
                   </button>
                   <button
                     type="button"
