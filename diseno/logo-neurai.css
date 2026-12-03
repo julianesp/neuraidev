@@ -139,12 +139,12 @@
 }
 
 .hair {
-  left: 0.14em;
+  left: 0.2em;
   top: 0.015em;
-  width: 0.69em;
+  width: 0.6em;
   height: 0.31em;
   background: repeating-linear-gradient(112deg, transparent 0 2.2%, rgba(104, 104, 104, 0.42) 2.5% 3%, transparent 3.3% 5.1%), repeating-linear-gradient(121deg, transparent 0 3.7%, rgba(70, 70, 70, 0.55) 4% 4.4%, transparent 4.7% 7.3%), radial-gradient(ellipse 50% 26% at 50% 18%, rgba(120, 120, 120, 0.35), transparent), #141414;
-  clip-path: polygon(0% 82%, 4% 58%, 70% 0%, 100% 46%, 96% 62%, 90% 78%, 85% 62%, 78% 76%, 71% 58%, 64% 74%, 57% 58%, 50% 74%, 43% 60%, 36% 78%, 29% 64%, 22% 86%, 15% 74%, 9% 96%, 3% 90%);
+  clip-path: polygon(0% 70%, 0% 34%, 76% 0%, 80% 10%, 76% 16%, 88% 26%, 83% 32%, 95% 46%, 90% 52%, 100% 66%, 96% 74%, 100% 82%, 68% 82%, 65% 80%, 60% 99%, 56% 80%, 50% 72%, 10% 68%);
   z-index: 8;
 }
 

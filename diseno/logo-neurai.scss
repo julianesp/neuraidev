@@ -229,9 +229,9 @@ $wink-out: 220ms cubic-bezier(0.4, 0, 0.2, 1);
 // derecha (dibujo del dueño). Cubre toda la parte alta y deja patillas cortas.
 
 .hair {
-  left: 0.14em;
+  left: 0.2em;
   top: 0.015em;
-  width: 0.69em;
+  width: 0.6em;
   height: 0.31em;
   background:
     // hebras: dos capas con ángulo y separación distintos para que no parezcan rayas
@@ -250,12 +250,13 @@ $wink-out: 220ms cubic-bezier(0.4, 0, 0.2, 1);
     // brillo en la parte alta
     radial-gradient(ellipse 50% 26% at 50% 18%, rgba(120, 120, 120, 0.35), transparent),
     $hair;
-  // triángulo: sube desde la izquierda hasta una punta alta a la derecha;
-  // el borde de abajo va dentado (flequillo)
+  // Según el dibujo del dueño: borde de arriba recto que sube a una punta a la
+  // derecha, lado derecho ondulado en zigzag (pelo ondulado) y línea de abajo
+  // recta, con un solo mechón en «V» al frente.
   clip-path: polygon(
-    0% 82%, 4% 58%, 70% 0%, 100% 46%,
-    96% 62%, 90% 78%, 85% 62%, 78% 76%, 71% 58%, 64% 74%, 57% 58%, 50% 74%,
-    43% 60%, 36% 78%, 29% 64%, 22% 86%, 15% 74%, 9% 96%, 3% 90%
+    0% 70%, 0% 34%, 76% 0%,
+    80% 10%, 76% 16%, 88% 26%, 83% 32%, 95% 46%, 90% 52%, 100% 66%, 96% 74%, 100% 82%,
+    68% 82%, 65% 80%, 60% 99%, 56% 80%, 50% 72%, 10% 68%
   );
   z-index: 8;
 }
