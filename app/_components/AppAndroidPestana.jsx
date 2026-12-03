@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import Image from "next/image";
+import Image from "@/components/ImagenCF";
 import { X } from "lucide-react";
 
 export const PLAY_STORE_URL = "https://play.google.com/store/apps/details?id=com.neurai";

@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import { createPortal } from "react-dom";
-import Image from "next/image";
+import Image from "@/components/ImagenCF";
 import Link from "next/link";
 import styles from "./PresentationCarousel.module.scss";
 

@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image from "@/components/ImagenCF";
 
 /**
  * Logo de un sitio del portafolio, siempre en un círculo: lo que sobra se

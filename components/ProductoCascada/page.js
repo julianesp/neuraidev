@@ -2,7 +2,7 @@
 
 "use client";
 import { useState, useEffect } from "react";
-import Image from "next/image";
+import Image from "@/components/ImagenCF";
 import Link from "next/link";
 import { ShoppingCart, ChevronLeft, ChevronRight } from "lucide-react";
 import { useSoldProducts } from "../../hooks/useSoldProducts";

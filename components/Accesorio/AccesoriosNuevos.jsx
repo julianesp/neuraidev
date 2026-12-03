@@ -8,7 +8,7 @@ async function obtenerAccesoriosDestacados() {
     return res.json();
   } catch { return []; }
 }
-import Image from "next/image";
+import Image from "@/components/ImagenCF";
 import style from "@/styles/components/AccesoriosDestacados.module.scss";
 import Link from "next/link";
 import { htmlToPlainText } from "@/utils/htmlToText";

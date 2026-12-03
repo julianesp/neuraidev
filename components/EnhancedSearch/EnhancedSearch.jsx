@@ -3,7 +3,7 @@
 import { useState, useEffect, useRef, useCallback } from "react";
 import { useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
-import Image from "next/image";
+import Image from "@/components/ImagenCF";
 import styles from "./EnhancedSearch.module.scss";
 
 export default function EnhancedSearch() {

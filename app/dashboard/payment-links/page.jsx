@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { Search, Link as LinkIcon, Save, X, CheckCircle, AlertCircle } from "lucide-react";
-import Image from "next/image";
+import Image from "@/components/ImagenCF";
 
 export default function PaymentLinksPage() {
   const [productos, setProductos] = useState([]);

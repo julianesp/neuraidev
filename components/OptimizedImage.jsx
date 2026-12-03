@@ -1,6 +1,6 @@
 'use client';
 
-import Image from "next/image";
+import Image from "@/components/ImagenCF";
 import { useState } from "react";
 import { PLACEHOLDER_IMAGE, getProductImage } from "@/lib/constants";
 

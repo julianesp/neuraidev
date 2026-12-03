@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import Image from "next/image";
+import Image from "@/components/ImagenCF";
 import { MessagesSquare, X, ArrowUpRight } from "lucide-react";
 
 const REDES = [

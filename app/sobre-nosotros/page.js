@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import Image from "next/image";
+import Image from "@/components/ImagenCF";
 import Link from "next/link";
 import { FaWhatsapp } from "react-icons/fa";
 

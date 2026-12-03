@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useState, useRef } from "react";
-import Image from "next/image";
+import Image from "@/components/ImagenCF";
 import arrowLeft from "../../public/images/aback.svg";
 // import colecis from "../../public/images/colecistectomia.jpg";
 // import lapa from "../../public/images/cirugia_laparoscopia.jpg";

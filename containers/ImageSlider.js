@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect, useCallback } from "react";
-import Image from "next/image";
+import Image from "@/components/ImagenCF";
 import styles from "@/styles/components/ImageSlider.module.scss";
 
 const Procedimientos = ({ imagePaths, enableTransition = true }) => {

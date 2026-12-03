@@ -1,6 +1,6 @@
 "use client";
 import { useState, useEffect } from "react";
-import Image from "next/image";
+import Image from "@/components/ImagenCF";
 import { LayoutGrid, Columns } from "lucide-react";
 import DownloadableImage from "@/components/DownloadableImage";
 import ProductoCascada from "@/components/ProductoCascada/page";

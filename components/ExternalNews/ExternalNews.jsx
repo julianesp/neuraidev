@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { ExternalLink, Calendar, Globe, Facebook } from "lucide-react";
-import Image from "next/image";
+import Image from "@/components/ImagenCF";
 
 export default function ExternalNews() {
   const [noticias, setNoticias] = useState([]);

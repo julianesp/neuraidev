@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useMemo, useCallback } from "react";
-import Image from "next/image";
+import Image from "@/components/ImagenCF";
 
 import styles from "../styles/components/Carousel.module.scss";
 export function CarouselDemo({

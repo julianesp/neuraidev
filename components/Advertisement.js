@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import Image from "next/image";
+import Image from "@/components/ImagenCF";
 import Link from "next/link";
 import styles from "../styles/components/Advertisement.module.scss";
 

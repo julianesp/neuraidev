@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useRef, useEffect } from "react";
-import Image from "next/image";
+import Image from "@/components/ImagenCF";
 import { usePathname } from "next/navigation";
 import styles from "./AIChat.module.scss";
 

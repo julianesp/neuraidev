@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { Newspaper, Plus, Trash2, ExternalLink, Globe, Facebook, Link as LinkIcon } from "lucide-react";
-import Image from "next/image";
+import Image from "@/components/ImagenCF";
 
 export default function NoticiasPage() {
   const [noticias, setNoticias] = useState([]);

@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from "react";
 import { motion } from "framer-motion";
-import Image from "next/image";
+import Image from "@/components/ImagenCF";
 import styles from "./SideModal.module.scss";
 
 const SideModal = () => {

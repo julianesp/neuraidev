@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useState, useRef } from "react";
-import Image from "next/image";
+import Image from "@/components/ImagenCF";
 import PropTypes from "prop-types";
 import styles from "../styles/components/VisorImages.module.css";
 

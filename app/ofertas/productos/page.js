@@ -1,5 +1,5 @@
 import Link from "next/link";
-import Image from "next/image";
+import Image from "@/components/ImagenCF";
 import { obtenerProductosConOferta } from "@/lib/ofertas-server";
 import { TIPOS_OFERTA } from "@/lib/precios";
 import { generateProductSlug, buildProductUrl } from "@/utils/slugify";

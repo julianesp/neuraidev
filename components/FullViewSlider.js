@@ -5,7 +5,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import useSlider from "@/hooks/useSlider";
-import Image from "next/image";
+import Image from "@/components/ImagenCF";
 import styles from "@/styles/components/FullViewSlider.module.scss";
 
 export default function FullViewportSlider({ slides }) {

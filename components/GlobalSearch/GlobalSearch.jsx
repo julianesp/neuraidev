@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
-import Image from "next/image";
+import Image from "@/components/ImagenCF";
 import { Search, X } from "lucide-react";
 import styles from "./GlobalSearch.module.scss";
 import Link from "next/link";

@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
-import Image from "next/image";
+import Image from "@/components/ImagenCF";
 async function getFeaturedProducts(limit = 20) {
   try {
     const res = await fetch(`/api/productos/destacados`, { cache: 'no-store' });

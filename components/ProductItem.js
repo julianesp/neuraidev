@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import Image from "next/image";
+import Image from "@/components/ImagenCF";
 import Link from "next/link";
 import PriceWithDiscount from "./PriceWithDiscount";
 import styles from "../styles/components/ProductItem.module.scss";

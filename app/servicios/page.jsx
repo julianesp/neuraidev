@@ -1,6 +1,6 @@
 import React from "react";
 import styles from "./Servicios.module.scss";
-import Image from "next/image";
+import Image from "@/components/ImagenCF";
 import Link from "next/link";
 import { CheckCircle, Store, Package, ShoppingCart, TrendingUp, ArrowRight } from "lucide-react";
 
