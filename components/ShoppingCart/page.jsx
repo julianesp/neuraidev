@@ -22,6 +22,7 @@ export default function ShoppingCart() {
     clearCart,
     descuentosPromociones,
     descuentoCliente,
+    descuentoClienteGuardado,
     getDescuentoLinea,
   } = useCart();
   const toast = useToast();
@@ -365,7 +366,15 @@ export default function ShoppingCart() {
                   {descCliente > 0 && (
                     <p className="rounded-lg border border-blue-200 bg-blue-50 p-3 text-xs text-blue-900 dark:border-blue-800 dark:bg-blue-950/40 dark:text-blue-100">
                       Tu descuento de {descuentoCliente.porcentaje}% (−${descCliente.toLocaleString("es-CO")}) es de una
-                      sola compra y solo se aplica pagando con <strong>ePayco (Davipay)</strong>.
+                      sola compra y solo se aplica pagando con <strong>ePayco (Davipay)</strong>. No se suma a
+                      productos que ya tienen descuento.
+                    </p>
+                  )}
+
+                  {descuentoClienteGuardado && (
+                    <p className="rounded-lg border border-blue-200 bg-blue-50 p-3 text-xs text-blue-900 dark:border-blue-800 dark:bg-blue-950/40 dark:text-blue-100">
+                      Estos productos ya tienen descuento, así que tu 15% de cliente no se suma.
+                      <strong> Lo conservas</strong> para otra compra de productos a precio normal.
                     </p>
                   )}
 

@@ -5,7 +5,7 @@ import { tieneConsentimiento, obtenerVisitanteId, EVENTO_CONSENT } from "@/lib/c
 import { useToast } from "@/contexts/ToastContext";
 import { calcularDescuentosPromociones } from "@/lib/promociones";
 import { useUser } from "@clerk/nextjs";
-import { montoDescuentoCliente, descuentoUsable } from "@/lib/descuento-cliente";
+import { montoDescuentoCliente, descuentoUsable, baseDescuentoCliente } from "@/lib/descuento-cliente";
 import { leerMetadata } from "@/lib/stockColor";
 import { buildProductUrl, generateProductSlug } from "@/utils/slugify";
 
@@ -151,6 +151,9 @@ export function CartProvider({ children }) {
         id: producto.id,
         nombre: producto.nombre,
         precio: producto.precio,
+        // precio normal tachado si ya viene con oferta/campaña (el 15% de
+        // cliente no se suma sobre productos rebajados)
+        precioAnterior: producto.precioAnterior || null,
         imagen: primeraImagen,
         imagenes: imagenesArr,
         cantidad,
@@ -242,13 +245,23 @@ export function CartProvider({ children }) {
     return totalProducto ? Math.round((monto * item.cantidad) / totalProducto) : 0;
   };
 
-  // 15% de cliente de servicio técnico sobre los productos propios (después de
-  // promociones), igual que en el checkout del servidor
-  const baseDescuentoCliente =
-    cart
-      .filter((item) => !item.seller_clerk_user_id)
-      .reduce((total, item) => total + item.precio * item.cantidad, 0) - promosCarrito.total;
-  const descuentoCliente = montoDescuentoCliente(baseDescuentoCliente, user?.publicMetadata);
+  // 15% de cliente sobre los productos propios, igual que en el checkout del
+  // servidor. Los descuentos no se suman: no aplica a productos con oferta,
+  // campaña o promoción por cantidad.
+  const lineasPropias = cart.filter((item) => !item.seller_clerk_user_id);
+  const baseCliente = baseDescuentoCliente(
+    lineasPropias.map((item) => ({
+      subtotal: item.precio * item.cantidad,
+      rebajado:
+        Number(item.precioAnterior) > Number(item.precio) ||
+        Boolean(promosCarrito.porLinea[String(item.id)]),
+    })),
+  );
+  const descuentoCliente = montoDescuentoCliente(baseCliente, user?.publicMetadata);
+  // Tiene el 15% disponible pero todo lo del carrito ya está rebajado: lo
+  // conserva para otra compra (se avisa en el carrito)
+  const descuentoClienteGuardado =
+    descuentoCliente === 0 && lineasPropias.length > 0 && Boolean(descuentoUsable(user?.publicMetadata));
 
   // Total a pagar (con promociones y descuento de cliente)
   const getTotalPrice = () => getSubtotal() - promosCarrito.total - descuentoCliente;
@@ -272,6 +285,7 @@ export function CartProvider({ children }) {
     descuentoCliente: descuentoCliente > 0
       ? { monto: descuentoCliente, porcentaje: descuentoUsable(user?.publicMetadata)?.porcentaje }
       : null,
+    descuentoClienteGuardado,
     promociones,
     checkStock,
     isOpen,

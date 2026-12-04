@@ -5,7 +5,7 @@ import { obtenerCampanasVigentes } from "@/lib/ofertas-server";
 import { calcularPrecioVigente } from "@/lib/precios";
 import { obtenerPromocionesVigentes } from "@/lib/promociones-server";
 import { calcularDescuentosPromociones } from "@/lib/promociones";
-import { montoDescuentoCliente, descuentoUsable } from "@/lib/descuento-cliente";
+import { montoDescuentoCliente, descuentoUsable, baseDescuentoCliente } from "@/lib/descuento-cliente";
 import {
   usuarioDePeticion,
   reservarDescuentoCliente,
@@ -92,7 +92,8 @@ async function recalcularTotalServidor(items) {
 
   for (const item of normalizados) {
     const producto = porId.get(String(item.id));
-    const precio = producto ? calcularPrecioVigente(producto, campanas).precio : NaN;
+    const vigente = producto ? calcularPrecioVigente(producto, campanas) : null;
+    const precio = vigente ? vigente.precio : NaN;
 
     if (!producto || !Number.isFinite(precio) || precio <= 0) {
       return {
@@ -107,6 +108,7 @@ async function recalcularTotalServidor(items) {
       name: producto.nombre || item.name,
       quantity: item.cantidad,
       price: precio,
+      rebajado: Boolean(vigente.tipo), // oferta / lanzamiento / campaña
       // color elegido: al aprobarse el pago se descuenta del stock de ese color
       ...(item.color && { color: item.color }),
     });
@@ -115,15 +117,26 @@ async function recalcularTotalServidor(items) {
   // Promociones por cantidad / combos (p. ej. "10% llevando 5 o más"): se
   // calculan con las cantidades del carrito, igual que en el carrito del cliente.
   const promos = await obtenerPromocionesVigentes();
-  const { total: descuento, descuentos } = calcularDescuentosPromociones(
+  const { total: descuento, descuentos, porLinea } = calcularDescuentosPromociones(
     itemsVerificados.map((i) => ({ id: i.id, cantidad: i.quantity, precio: i.price })),
     promos,
   );
   total -= descuento;
 
+  // Base del 15% de cliente: solo líneas a precio normal (no se suma a
+  // ofertas, campañas ni promociones)
+  const baseCliente = baseDescuentoCliente(
+    itemsVerificados.map((i) => ({
+      subtotal: i.price * i.quantity,
+      rebajado: i.rebajado || Boolean(porLinea?.[String(i.id)]),
+    })),
+  );
+  for (const i of itemsVerificados) delete i.rebajado;
+
   return {
     ok: true,
     total: Math.round(total),
+    baseCliente,
     items: itemsVerificados,
     descuento,
     promociones: descuentos,
@@ -227,7 +240,7 @@ export async function POST(request) {
       // activo: se identifica con el token/cookie de Clerk, no con el body.
       usuarioCheckout = await usuarioDePeticion(request);
       const montoCliente = usuarioCheckout
-        ? montoDescuentoCliente(finalAmount, usuarioCheckout.publicMetadata)
+        ? montoDescuentoCliente(recalculo.baseCliente, usuarioCheckout.publicMetadata)
         : 0;
       if (montoCliente > 0) {
         finalAmount -= montoCliente;
