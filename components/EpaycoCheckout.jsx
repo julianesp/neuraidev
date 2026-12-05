@@ -562,8 +562,8 @@ export default function EpaycoCheckout({ onClose }) {
                   más para <strong>envío GRATIS</strong> al Alto Putumayo.
                 </p>
                 <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">
-                  Desde ${ENVIO_GRATIS_MINIMO.toLocaleString("es-CO")} (Valle de
-                  Sibundoy, Colón, Sibundoy, Santiago, San Francisco).
+                  Desde ${ENVIO_GRATIS_MINIMO.toLocaleString("es-CO")} con descuentos
+                  aplicados (Valle de Sibundoy, Colón, Sibundoy, Santiago, San Francisco).
                 </p>
               </>
             )}

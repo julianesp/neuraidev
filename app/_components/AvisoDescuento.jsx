@@ -122,6 +122,9 @@ export default function AvisoDescuento() {
               ? `¡Hoy tienes ${descuento.porcentaje}% de descuento en neurai.dev! Aprovecha.`
               : `Ese día tendrás ${descuento.porcentaje}% de descuento en neurai.dev. ¡No te lo pierdas!`}
           </p>
+          <p className="mt-2 text-xs text-gray-500 dark:text-gray-400">
+            Envío gratis al Alto Putumayo en compras desde $50.000, con el descuento ya aplicado.
+          </p>
           <div className="mt-5 flex flex-col gap-2 sm:flex-row sm:justify-center">
             <Link
               href="/productos"

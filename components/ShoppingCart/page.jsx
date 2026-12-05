@@ -344,7 +344,7 @@ export default function ShoppingCart() {
                           ${faltaParaEnvioGratis.toLocaleString("es-CO")}
                         </span>{" "}
                         más para <strong>envío GRATIS</strong> (mínimo $
-                        {ENVIO_GRATIS_MINIMO.toLocaleString("es-CO")})
+                        {ENVIO_GRATIS_MINIMO.toLocaleString("es-CO")} con descuentos aplicados)
                       </p>
                     )}
                     <p className="text-[11px] text-blue-600/70 dark:text-blue-300/70 mt-0.5">
