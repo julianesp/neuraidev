@@ -1,3 +1,4 @@
+import { MINIMO_PAGO_DAVIPAY } from "@/lib/minimo-pago";
 import { NextResponse } from "next/server";
 import crypto from "crypto";
 import { getSupabaseClient, d1Select } from "@/lib/db";
@@ -242,8 +243,16 @@ export async function POST(request) {
       const montoCliente = usuarioCheckout
         ? montoDescuentoCliente(recalculo.baseCliente, usuarioCheckout.publicMetadata)
         : 0;
+      if (montoCliente > 0) finalAmount -= montoCliente;
+      if (finalAmount < MINIMO_PAGO_DAVIPAY) {
+        return NextResponse.json(
+          {
+            error: `El mínimo para pagar con Davipay es $${MINIMO_PAGO_DAVIPAY.toLocaleString("es-CO")}. Agrega más productos o paga por Nequi.`,
+          },
+          { status: 400, headers: corsHeaders },
+        );
+      }
       if (montoCliente > 0) {
-        finalAmount -= montoCliente;
         descuentoCliente = {
           user_id: usuarioCheckout.id,
           porcentaje: descuentoUsable(usuarioCheckout.publicMetadata).porcentaje,

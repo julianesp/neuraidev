@@ -9,6 +9,7 @@ import { getProductImage, PLACEHOLDER_IMAGE } from "@/lib/constants";
 import EpaycoCheckout from "../EpaycoCheckout";
 import CartPaymentMethodModal from "../CartPaymentMethodModal";
 import styles from "./ShoppingCart.module.scss";
+import { MINIMO_PAGO_DAVIPAY } from "@/lib/minimo-pago";
 import ResumenPromociones from "@/app/_components/carrito/ResumenPromociones";
 
 export default function ShoppingCart() {
@@ -129,7 +130,8 @@ export default function ShoppingCart() {
     itemsPropios.reduce((s, i) => s + i.precio * i.cantidad, 0) -
     descuentosPromociones.reduce((s, d) => s + d.monto, 0) -
     (descuentoCliente?.monto || 0);
-  const bajoMinimo = totalPropios < 5000;
+  const bajoMinimo = totalPropios < MINIMO_PAGO_DAVIPAY;
+  const faltaParaDavipay = MINIMO_PAGO_DAVIPAY - totalPropios;
   // El 15% de cliente solo vale pagando con ePayco (Davipay): Nequi usa el total sin él
   const descCliente = descuentoCliente?.monto || 0;
   const totalPropiosSinDescCliente = totalPropios + descCliente;
@@ -386,12 +388,15 @@ export default function ShoppingCart() {
                     </div>
                   )}
 
-                  {/* Aviso bajo mínimo ePayco */}
+                  {/* Aviso bajo mínimo de Davipay (ePayco) */}
                   {itemsPropios.length > 0 && bajoMinimo && (
                     <div className="bg-blue-50 dark:bg-blue-950/40 border border-blue-200 dark:border-blue-800 rounded-lg p-3 text-xs text-blue-900 dark:text-blue-100 space-y-1">
-                      <p className="font-semibold">⚠️ Total menor al mínimo de ePayco ($5.000)</p>
+                      <p className="font-semibold">
+                        Para pagar con Davipay el mínimo es ${MINIMO_PAGO_DAVIPAY.toLocaleString("es-CO")}
+                      </p>
                       <p>
-                        Agrega otro producto, o paga{" "}
+                        Te faltan <strong>${faltaParaDavipay.toLocaleString("es-CO")}</strong>: agrega más
+                        productos, o paga{" "}
                         <strong>${totalPropiosSinDescCliente.toLocaleString("es-CO")}</strong> por Nequi al{" "}
                         <strong>317 450 3604</strong> y envía el comprobante por WhatsApp.
                       </p>
