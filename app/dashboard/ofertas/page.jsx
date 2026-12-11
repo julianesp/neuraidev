@@ -1,16 +1,12 @@
-import AdminOfertas from "@/components/AdminOfertas";
+import DescuentosTabs from "./_components/DescuentosTabs";
 
 export const metadata = {
-  title: "Gestión de Ofertas | Dashboard",
-  description: "Panel de administración de ofertas y descuentos",
+  title: "Descuentos y combos | Dashboard",
+  description: "Descuentos en productos, combos y descuento para clientes",
 };
 
-export default function DashboardOfertasPage() {
-  // La autenticación ya está manejada por el layout del dashboard (AdminGuard)
-
-  return (
-    <div className="max-w-7xl mx-auto">
-      <AdminOfertas />
-    </div>
-  );
+// La autenticación ya está manejada por el layout del dashboard (AdminGuard)
+export default async function DashboardDescuentosPage({ searchParams }) {
+  const { tab } = (await searchParams) || {};
+  return <DescuentosTabs inicial={tab} />;
 }

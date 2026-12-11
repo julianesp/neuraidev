@@ -4,12 +4,12 @@ import { useState, useEffect } from "react";
 import styles from "./FormularioPromocion.module.scss";
 import SelectorProductos from "./SelectorProductos";
 
+// Solo los tipos que el carrito y el checkout saben calcular (siempre %):
+// combo = un juego de varios productos; cantidad = un producto, desde N unidades.
+// Para un "2x1" usa "Por cantidad" con 50 % y mínimo 2 unidades.
 const TIPOS_PROMOCION = [
-  { value: "combo", label: "Combo (Múltiples productos)", icon: "📦" },
-  { value: "descuento_porcentaje", label: "Descuento por Porcentaje", icon: "%" },
-  { value: "descuento_fijo", label: "Descuento Fijo", icon: "$" },
-  { value: "2x1", label: "2x1 (Lleva 2, paga 1)", icon: "🎯" },
-  { value: "3x2", label: "3x2 (Lleva 3, paga 2)", icon: "🎁" },
+  { value: "combo", label: "Combo: varios productos juntos", icon: "📦" },
+  { value: "descuento_porcentaje", label: "Por cantidad: un producto desde N unidades", icon: "%" },
 ];
 
 const ICONOS = ["🎁", "🎉", "⭐", "💝", "🔥", "⚡", "🎯", "💰", "🏷️", "✨"];
@@ -150,7 +150,7 @@ export default function FormularioPromocion({ promocion, onGuardar, onCancelar }
         {/* Tipo */}
         <div className={styles.formGroup}>
           <label htmlFor="tipo">
-            Tipo de Promoción <span className={styles.required}>*</span>
+            Tipo <span className={styles.required}>*</span>
           </label>
           <select
             id="tipo"
@@ -160,7 +160,10 @@ export default function FormularioPromocion({ promocion, onGuardar, onCancelar }
             required
             className={styles.select}
           >
-            {TIPOS_PROMOCION.map((tipo) => (
+            {(TIPOS_PROMOCION.some((t) => t.value === formData.tipo)
+              ? TIPOS_PROMOCION
+              : [...TIPOS_PROMOCION, { value: formData.tipo, label: `${formData.tipo} (antiguo)`, icon: "" }]
+            ).map((tipo) => (
               <option key={tipo.value} value={tipo.value}>
                 {tipo.icon} {tipo.label}
               </option>
@@ -205,7 +208,7 @@ export default function FormularioPromocion({ promocion, onGuardar, onCancelar }
         </div>
 
         {/* Descuento - Siempre obligatorio y solo por porcentaje */}
-        {!["2x1", "3x2"].includes(formData.tipo) && (
+        {(
           <div className={styles.formGroup}>
             <label htmlFor="descuento_valor">
               Descuento (%)

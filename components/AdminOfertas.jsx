@@ -102,7 +102,7 @@ export default function AdminOfertas() {
         fecha_inicio: aInputLocal(oferta.fecha_inicio),
         fecha_fin: aInputLocal(oferta.fecha_fin),
         activa: oferta.activa,
-        tipo_oferta: oferta.tipo_oferta || "individual",
+        tipo_oferta: "individual",
       });
       setSelectedProducts(
         productos.filter((p) => oferta.productos_ids?.includes(p.id)),
@@ -303,15 +303,20 @@ export default function AdminOfertas() {
   }
 
   return (
-    <div className="p-6 max-w-7xl mx-auto ">
+    <div className="">
       <div className="flex justify-between items-center mb-6">
-        <h1 className="text-3xl font-bold text-gray-800">Gestión de Ofertas</h1>
+        <div>
+          <h2 className="text-2xl font-bold text-gray-800 dark:text-white">Descuento en productos</h2>
+          <p className="text-sm text-gray-600 dark:text-gray-400">
+            Rebaja el precio de productos durante unas fechas. Se ve tachado en el catálogo y se cobra en el checkout.
+          </p>
+        </div>
         <button
           onClick={() => abrirModal()}
           className="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg flex items-center gap-2"
         >
           <Plus size={20} />
-          Nueva Oferta
+          Nuevo descuento
         </button>
       </div>
 
@@ -324,9 +329,9 @@ export default function AdminOfertas() {
               {estadisticas.total}
             </p>
           </div>
-          <div className="bg-green-50 p-4 rounded-lg shadow">
-            <p className="text-green-600 text-sm">Vigentes</p>
-            <p className="text-2xl font-bold text-green-700">
+          <div className="bg-blue-50 p-4 rounded-lg shadow">
+            <p className="text-blue-600 text-sm">Vigentes</p>
+            <p className="text-2xl font-bold text-blue-700">
               {estadisticas.vigentes}
             </p>
           </div>
@@ -336,15 +341,15 @@ export default function AdminOfertas() {
               {estadisticas.activas}
             </p>
           </div>
-          <div className="bg-yellow-50 p-4 rounded-lg shadow">
-            <p className="text-yellow-600 text-sm">Futuras</p>
-            <p className="text-2xl font-bold text-yellow-700">
+          <div className="bg-gray-50 p-4 rounded-lg shadow">
+            <p className="text-gray-600 text-sm">Futuras</p>
+            <p className="text-2xl font-bold text-gray-700">
               {estadisticas.futuras}
             </p>
           </div>
-          <div className="bg-red-50 p-4 rounded-lg shadow">
-            <p className="text-red-600 text-sm">Expiradas</p>
-            <p className="text-2xl font-bold text-red-700">
+          <div className="bg-gray-50 p-4 rounded-lg shadow">
+            <p className="text-gray-600 text-sm">Expiradas</p>
+            <p className="text-2xl font-bold text-gray-700">
               {estadisticas.expiradas}
             </p>
           </div>
@@ -387,12 +392,12 @@ export default function AdminOfertas() {
               >
                 <td className="px-6 py-4">
                   {esVigente(oferta) ? (
-                    <span className="px-2 py-1 text-xs rounded-full bg-green-100 text-green-800">
+                    <span className="px-2 py-1 text-xs rounded-full bg-blue-100 text-blue-800">
                       Vigente
                     </span>
                   ) : oferta.activa &&
                     new Date(oferta.fecha_inicio) > new Date() ? (
-                    <span className="px-2 py-1 text-xs rounded-full bg-yellow-100 text-yellow-800">
+                    <span className="px-2 py-1 text-xs rounded-full bg-gray-100 text-gray-800">
                       Próxima
                     </span>
                   ) : (
@@ -414,19 +419,12 @@ export default function AdminOfertas() {
                   </div>
                 </td>
                 <td className="px-6 py-4">
-                  {oferta.tipo_oferta === "combo" ? (
-                    <span className="px-2 py-1 text-xs rounded-full bg-purple-100 text-purple-800 flex items-center gap-1 w-fit">
-                      <Layers size={12} />
-                      Combo
-                    </span>
-                  ) : (
-                    <span className="px-2 py-1 text-xs rounded-full bg-blue-100 text-blue-800">
-                      Individual
-                    </span>
-                  )}
+                  <span className="px-2 py-1 text-xs rounded-full bg-blue-100 text-blue-800">
+                    Por producto
+                  </span>
                 </td>
                 <td className="px-6 py-4">
-                  <span className="text-lg font-bold text-green-600">
+                  <span className="text-lg font-bold text-blue-600">
                     {oferta.porcentaje_descuento}%
                   </span>
                 </td>
@@ -445,7 +443,7 @@ export default function AdminOfertas() {
                   <div className="flex gap-2">
                     <button
                       onClick={() => toggleOferta(oferta.id, oferta.activa)}
-                      className={`p-2 rounded ${oferta.activa ? "bg-yellow-100 text-yellow-600 hover:bg-yellow-200" : "bg-green-100 text-green-600 hover:bg-green-200"}`}
+                      className={`p-2 rounded ${oferta.activa ? "bg-gray-100 text-gray-600 hover:bg-gray-200" : "bg-blue-100 text-blue-600 hover:bg-blue-200"}`}
                       title={oferta.activa ? "Desactivar" : "Activar"}
                     >
                       {oferta.activa ? <X size={16} /> : <Check size={16} />}
@@ -459,7 +457,7 @@ export default function AdminOfertas() {
                     </button>
                     <button
                       onClick={() => eliminarOferta(oferta.id)}
-                      className="p-2 bg-red-100 text-red-600 rounded hover:bg-red-200"
+                      className="p-2 bg-gray-100 text-gray-600 rounded hover:bg-gray-200"
                       title="Eliminar"
                     >
                       <Trash2 size={16} />
@@ -496,60 +494,13 @@ export default function AdminOfertas() {
               </div>
 
               <form onSubmit={handleSubmit} className="space-y-4">
-                {/* Tipo de oferta */}
-                <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
-                  <label className="block text-sm font-medium text-gray-700 mb-2">
-                    Tipo de Oferta
-                  </label>
-                  <div className="flex gap-4">
-                    <label className="flex items-center gap-2 cursor-pointer">
-                      <input
-                        type="radio"
-                        name="tipo_oferta"
-                        value="individual"
-                        checked={formData.tipo_oferta === "individual"}
-                        onChange={(e) =>
-                          setFormData({
-                            ...formData,
-                            tipo_oferta: e.target.value,
-                          })
-                        }
-                        className="w-4 h-4 text-blue-600"
-                      />
-                      <div>
-                        <span className="font-medium">Individual</span>
-                        <p className="text-xs text-gray-600">
-                          Descuento aplicado a productos individuales
-                        </p>
-                      </div>
-                    </label>
-                    <label className="flex items-center gap-2 cursor-pointer">
-                      <input
-                        type="radio"
-                        name="tipo_oferta"
-                        value="combo"
-                        checked={formData.tipo_oferta === "combo"}
-                        onChange={(e) =>
-                          setFormData({
-                            ...formData,
-                            tipo_oferta: e.target.value,
-                          })
-                        }
-                        className="w-4 h-4 text-purple-600"
-                      />
-                      <div>
-                        <span className="font-medium flex items-center gap-1">
-                          <Layers size={16} />
-                          Combo/Agrupado
-                        </span>
-                        <p className="text-xs text-gray-600">
-                          Descuento al comprar productos juntos (ej: Mouse +
-                          Teclado)
-                        </p>
-                      </div>
-                    </label>
-                  </div>
-                </div>
+                {/* Los combos (descuento al llevar varios productos juntos) se
+                    crean en la pestaña "Combos": aquí el % rebaja cada producto. */}
+                <p className="rounded-lg border border-blue-200 bg-blue-50 p-3 text-sm text-blue-900">
+                  El porcentaje rebaja el precio de <strong>cada producto</strong> elegido (se muestra
+                  tachado en el catálogo). Para un descuento que aplique solo al llevar varios
+                  productos juntos, usa la pestaña <strong>Combos</strong>.
+                </p>
 
                 {/* Nombre */}
                 <div>
@@ -684,7 +635,7 @@ export default function AdminOfertas() {
                       <span className="flex items-center gap-2">
                         <Layers size={18} />
                         Productos del Combo *
-                        <span className="text-xs text-purple-600 font-normal">
+                        <span className="text-xs text-blue-600 font-normal">
                           (Selecciona los productos que deben comprarse juntos)
                         </span>
                       </span>
@@ -713,7 +664,7 @@ export default function AdminOfertas() {
                       <button
                         type="button"
                         onClick={agregarTodaCategoria}
-                        className="px-3 py-2 bg-purple-600 text-white rounded-lg hover:bg-purple-700 text-sm"
+                        className="px-3 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 text-sm"
                       >
                         + Agregar toda categoría
                       </button>
@@ -747,7 +698,7 @@ export default function AdminOfertas() {
                               selectedProducts.find(
                                 (sp) => sp.id === producto.id,
                               )
-                                ? "bg-green-50"
+                                ? "bg-blue-50"
                                 : ""
                             }`}
                           >
@@ -782,7 +733,7 @@ export default function AdminOfertas() {
                                   <div className="flex gap-3 text-xs text-black mt-1">
                                     <span>SKU: {producto.sku || 'N/A'}</span>
                                     <span>Categoría: {producto.categoria || 'N/A'}</span>
-                                    <span className="font-semibold text-green-600">
+                                    <span className="font-semibold text-blue-600">
                                       ${(producto.price || producto.precio || 0).toLocaleString("es-CO")}
                                     </span>
                                   </div>
@@ -791,7 +742,7 @@ export default function AdminOfertas() {
                               {selectedProducts.find(
                                 (sp) => sp.id === producto.id,
                               ) && (
-                                <Check size={18} className="text-green-600 flex-shrink-0" />
+                                <Check size={18} className="text-blue-600 flex-shrink-0" />
                               )}
                             </div>
                           </div>
@@ -822,7 +773,7 @@ export default function AdminOfertas() {
                           </p>
                           {formData.tipo_oferta === "combo" &&
                             selectedProducts.length > 0 && (
-                              <p className="text-xs text-purple-600">
+                              <p className="text-xs text-blue-600">
                                 💡 Estos productos deben comprarse juntos para
                                 obtener el descuento
                               </p>
@@ -868,7 +819,7 @@ export default function AdminOfertas() {
                               <button
                                 type="button"
                                 onClick={() => quitarProducto(producto.id)}
-                                className="ml-2 p-1 hover:bg-red-100 rounded-full text-red-600"
+                                className="ml-2 p-1 hover:bg-gray-100 rounded-full text-gray-600"
                               >
                                 <X size={16} />
                               </button>
@@ -879,8 +830,8 @@ export default function AdminOfertas() {
                         {/* Resumen del descuento */}
                         {formData.porcentaje_descuento &&
                           selectedProducts.length > 0 && (
-                            <div className="mt-3 p-3 bg-green-50 border border-green-200 rounded-lg">
-                              <p className="text-sm font-medium text-green-800 mb-1">
+                            <div className="mt-3 p-3 bg-blue-50 border border-blue-200 rounded-lg">
+                              <p className="text-sm font-medium text-blue-800 mb-1">
                                 {formData.tipo_oferta === "combo"
                                   ? "Resumen del Combo:"
                                   : "Resumen de Descuentos:"}
@@ -897,7 +848,7 @@ export default function AdminOfertas() {
                                         )
                                         .toLocaleString("es-CO")}
                                     </p>
-                                    <p className="text-green-700 font-semibold">
+                                    <p className="text-blue-700 font-semibold">
                                       Con {formData.porcentaje_descuento}% OFF:
                                       $
                                       {(
@@ -909,7 +860,7 @@ export default function AdminOfertas() {
                                           formData.porcentaje_descuento / 100)
                                       ).toLocaleString("es-CO")}
                                     </p>
-                                    <p className="text-green-600">
+                                    <p className="text-blue-600">
                                       Ahorro total: $
                                       {(
                                         selectedProducts.reduce(

@@ -13,7 +13,6 @@ import {
   X,
   Users,
   Megaphone,
-  Tag,
   Percent,
   DollarSign,
   TrendingUp,
@@ -33,7 +32,6 @@ import {
   Heart,
   MessageCircle,
   Cookie,
-  Gift,
 } from "lucide-react";
 import { useState, useEffect, createContext, useContext } from "react";
 import AdminGuard from "@/components/auth/AdminGuard";
@@ -94,17 +92,10 @@ export default function DashboardLayout({ children }) {
       current: pathname?.startsWith("/dashboard/productos"),
     },
     {
-      name: "Ofertas",
+      name: "Descuentos y combos",
       href: "/dashboard/ofertas",
       icon: Percent,
       current: pathname?.startsWith("/dashboard/ofertas"),
-    },
-    {
-      name: "Promociones",
-      href: "/dashboard/promociones",
-      icon: Tag,
-      current: pathname?.startsWith("/dashboard/promociones"),
-      badge: "Nuevo",
     },
     {
       name: "Pedidos",
@@ -149,13 +140,6 @@ export default function DashboardLayout({ children }) {
       href: "/dashboard/calificaciones",
       icon: Star,
       current: pathname?.startsWith("/dashboard/calificaciones"),
-    },
-    {
-      name: "Descuento 15%",
-      href: "/dashboard/descuentos",
-      icon: Gift,
-      current: pathname?.startsWith("/dashboard/descuentos"),
-      badge: "Nuevo",
     },
     {
       name: "Trabajos",

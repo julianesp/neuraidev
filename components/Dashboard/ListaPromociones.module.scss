@@ -22,7 +22,7 @@
   justify-content: space-between;
   align-items: center;
   padding: 1.25rem;
-  background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+  background: #f3f4f6;
 }
 
 .badge {
@@ -48,13 +48,13 @@
     font-weight: 600;
 
     &.activo {
-      background: #d4edda;
-      color: #155724;
+      background: #2563eb;
+      color: #ffffff;
     }
 
     &.inactivo {
-      background: #f8d7da;
-      color: #721c24;
+      background: #e5e7eb;
+      color: #374151;
     }
   }
 }
@@ -107,7 +107,7 @@
   }
 
   .valorFecha {
-    color: #60a5fa;
+    color: #2563eb;
     font-size: 0.8rem;
     font-weight: 500;
   }
@@ -134,20 +134,20 @@
 }
 
 .btnEditar {
-  background: #60a5fa;
+  background: #2563eb;
   color: white;
 
   &:hover {
-    background: #60a5fa;
+    background: #2563eb;
   }
 }
 
 .btnEliminar {
-  background: #e53e3e;
+  background: #4b5563;
   color: white;
 
   &:hover {
-    background: #c53030;
+    background: #374151;
   }
 }
 

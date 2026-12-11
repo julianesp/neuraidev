@@ -18,7 +18,6 @@ import {
   BarChart3,
   FileText,
   ArrowRight,
-  Tag,
   MessageSquare,
 } from "lucide-react";
 async function obtenerEstadisticasProductos() {
@@ -261,16 +260,10 @@ export default function DashboardPage() {
             icon={Package}
           />
           <QuickAction
-            title="Ofertas"
-            description="Crea descuentos y promociones"
+            title="Descuentos y combos"
+            description="Rebaja productos, crea combos y avisa a clientes"
             href="/dashboard/ofertas"
             icon={Percent}
-          />
-          <QuickAction
-            title="Promociones"
-            description="Gestiona combos y ofertas especiales"
-            href="/dashboard/promociones"
-            icon={Tag}
           />
           <QuickAction
             title="Payment Links"
