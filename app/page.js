@@ -32,7 +32,7 @@ export const metadata = {
         url: "https://neurai.dev/og-neurai.png",
         width: 1200,
         height: 630,
-        type: "image/jpeg",
+        type: "image/png",
         alt: "neurai.dev | Tienda Online de Tecnología y Servicios Profesionales",
       },
     ],
