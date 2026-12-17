@@ -22,7 +22,7 @@ export default function ArticleSchema({
     "@type": "BlogPosting",
     "headline": title,
     "description": description || title,
-    "image": image || "https://neurai.dev/images/logo.png",
+    "image": image || "https://neurai.dev/logo-neurai.png",
     "datePublished": datePublished || new Date().toISOString(),
     "dateModified": dateModified || datePublished || new Date().toISOString(),
     "author": {

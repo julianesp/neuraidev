@@ -54,7 +54,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
        .replace(/^\//, `${baseUrl}/`);
   const ogImageUrl = imagenPrincipal
     ? normalizeImageUrl(imagenPrincipal)
-    : `${baseUrl}/android-chrome-512x512.png`;
+    : `${baseUrl}/logo-neurai.png`;
 
   // Generar keywords estratégicos para SEO
   const categoriaNombre = producto.categoria?.replace(/-/g, ' ') || '';
