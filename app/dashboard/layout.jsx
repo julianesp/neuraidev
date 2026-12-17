@@ -187,6 +187,12 @@ export default function DashboardLayout({ children }) {
       current: pathname?.startsWith("/dashboard/noticias"),
     },
     {
+      name: "Avisos de entidades",
+      href: "/dashboard/avisos",
+      icon: Megaphone,
+      current: pathname?.startsWith("/dashboard/avisos"),
+    },
+    {
       name: "Carrusel",
       href: "/dashboard/carrusel",
       icon: Images,

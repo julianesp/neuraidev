@@ -1,7 +1,7 @@
 export const metadata = {
   title: "Noticias",
   description:
-    "Noticias y novedades de neurai.dev: nuevos productos, servicios de tecnología y anuncios para clientes del Valle de Sibundoy y Colombia.",
+    "Avisos de la comunidad del Valle de Sibundoy: daños en el acueducto, cortes de servicio programados y noticias de Colón y la región.",
   alternates: { canonical: "/noticias" },
 };
 

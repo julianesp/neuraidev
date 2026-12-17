@@ -7,6 +7,7 @@ import LugaresColon from "./LugaresColon";
 import ClimaColon from "./ClimaColon";
 import { Eye } from "lucide-react";
 import OtrosPueblos from "./OtrosPueblos";
+import ListaAvisos from "@/components/avisos/ListaAvisos";
 
 export default function ColonPage() {
   const [config, setConfig] = useState(null);
@@ -78,6 +79,9 @@ export default function ColonPage() {
           )}
         </div>
       </div>
+
+      {/* Avisos del acueducto y otras entidades (solo si hay alguno) */}
+      <ListaAvisos pueblo="colon" limite={5} titulo="Avisos de Colón" ocultarSiVacio />
 
       {/* Lugares: parque, termales, iglesia… */}
       <LugaresColon lugaresDb={lugaresDb} media={media} onCambio={cargar} />
