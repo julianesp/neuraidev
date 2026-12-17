@@ -12,7 +12,7 @@ export const metadata = {
     locale: "es_CO",
     images: [
       {
-        url: "/og-image.png",
+        url: "/og-neurai.png",
         width: 1200,
         height: 630,
         alt: "Neurai.dev - Sobre Nosotros",
@@ -23,7 +23,7 @@ export const metadata = {
     card: "summary_large_image",
     title: "Sobre Nosotros - Neurai.dev",
     description: "Conoce nuestra historia, valores y el equipo detrás de Neurai.dev",
-    images: ["/og-image.png"],
+    images: ["/og-neurai.png"],
     creator: "@neuraidev",
   },
   robots: {

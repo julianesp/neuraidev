@@ -20,7 +20,7 @@ export const metadata = {
     locale: "es_CO",
     images: [
       {
-        url: "/og-image.png",
+        url: "/og-neurai.png",
         width: 1200,
         height: 630,
         alt: "Neurai.dev - Servicios Profesionales",
@@ -32,7 +32,7 @@ export const metadata = {
     title: "Servicios Profesionales | Neurai.dev",
     description:
       "Servicios de desarrollo web, soporte técnico en sistemas y mantenimiento de computadores.",
-    images: ["/og-image.png"],
+    images: ["/og-neurai.png"],
     creator: "@neuraidev",
   },
   alternates: {

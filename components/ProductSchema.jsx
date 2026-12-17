@@ -74,7 +74,7 @@ export default function ProductSchema({ producto }) {
     ...(producto.marca && {
       brand: { "@type": "Brand", name: producto.marca },
     }),
-    image: imagenes.length > 0 ? imagenes : ["https://neurai.dev/og-image.png"],
+    image: imagenes.length > 0 ? imagenes : ["https://neurai.dev/og-neurai.png"],
     url,
     category: producto.categoria,
     offers: {

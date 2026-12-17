@@ -101,7 +101,7 @@ export const metadata = {
     siteName: "neurai.dev",
     images: [
       {
-        url: "/og-image.png",
+        url: "/og-neurai.png",
         width: 1200,
         height: 630,
         alt: "Tienda Online de Tecnología y Servicios Profesionales | neurai.dev",
@@ -116,7 +116,7 @@ export const metadata = {
     title: "Tienda Online de Tecnología y Servicios Profesionales",
     description:
       "Accesorios para celulares y computadoras. Servicios de desarrollo web y soporte técnico en sistemas.",
-    images: ["/og-image.png"],
+    images: ["/og-neurai.png"],
     creator: "@neuraidev",
   },
   robots: {

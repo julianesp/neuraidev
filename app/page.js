@@ -29,7 +29,7 @@ export const metadata = {
     type: "website",
     images: [
       {
-        url: "https://neurai.dev/og-image.png",
+        url: "https://neurai.dev/og-neurai.png",
         width: 1200,
         height: 630,
         type: "image/jpeg",
@@ -43,7 +43,7 @@ export const metadata = {
     description:
       "Compra celulares, computadoras, accesorios y más. Servicios profesionales de desarrollo web y soporte técnico.",
     images: [
-      "https://neurai.dev/og-image.png",
+      "https://neurai.dev/og-neurai.png",
     ],
   },
   robots: {
