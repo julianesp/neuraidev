@@ -68,6 +68,13 @@ export default function DashboardLayout({ children }) {
       badge: "Nuevo",
     },
     {
+      name: "Comisiones",
+      href: "/dashboard/comisiones",
+      icon: DollarSign,
+      current: pathname?.startsWith("/dashboard/comisiones"),
+      badge: "Nuevo",
+    },
+    {
       name: "Ventas",
       href: "/dashboard/ventas",
       icon: Receipt,
