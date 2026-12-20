@@ -20,6 +20,7 @@ import {
   Newspaper,
   Receipt,
   Mic,
+  Radio,
   Images,
   ShoppingBag,
   MessageSquare,
@@ -198,6 +199,13 @@ export default function DashboardLayout({ children }) {
       href: "/dashboard/avisos",
       icon: Megaphone,
       current: pathname?.startsWith("/dashboard/avisos"),
+    },
+    {
+      name: "Radio en vivo",
+      href: "/dashboard/radio",
+      icon: Radio,
+      current: pathname?.startsWith("/dashboard/radio"),
+      badge: "Nuevo",
     },
     {
       name: "Carrusel",

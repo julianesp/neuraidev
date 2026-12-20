@@ -41,6 +41,9 @@ const Footer = () => {
                 <Link href="/noticias">Noticias</Link>
               </li>
               <li>
+                <Link href="/radio">Radio en vivo</Link>
+              </li>
+              <li>
                 <Link href="/accesorios">Tienda</Link>
               </li>
               <li>
