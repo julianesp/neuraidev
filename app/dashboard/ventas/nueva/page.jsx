@@ -5,7 +5,8 @@ import { useUser } from '@clerk/nextjs';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { Search, Star, Gift, X, Package as PackageIcon, Plus, Trash2 } from 'lucide-react';
-import { stockPorColor } from '@/lib/stockColor';
+import { stockPorColor, leerMetadata } from '@/lib/stockColor';
+import { COLORES_PREDEFINIDOS } from '@/components/ColorSelector';
 
 export default function NuevaVentaPage() {
   const { isLoaded, isSignedIn } = useUser();
@@ -26,6 +27,8 @@ export default function NuevaVentaPage() {
   // Unidad exacta vendida: color (si el producto maneja stock por color) o un detalle libre
   const [colorSeleccionado, setColorSeleccionado] = useState('');
   const [detalleItem, setDetalleItem] = useState('');
+  // Color elegido de la paleta general cuando el producto no tiene colores guardados
+  const [colorPaleta, setColorPaleta] = useState('');
   const [busquedaProducto, setBusquedaProducto] = useState('');
   const [mostrarListaProductos, setMostrarListaProductos] = useState(false);
 
@@ -117,6 +120,7 @@ export default function NuevaVentaPage() {
     setBusquedaProducto(producto.nombre);
     setMostrarListaProductos(false);
     setDetalleItem('');
+    setColorPaleta('');
     // Si solo un color tiene unidades, se elige solo
     const mapa = stockPorColor(producto.metadata);
     const conUnidades = mapa ? Object.keys(mapa).filter((c) => mapa[c] > 0) : [];
@@ -127,6 +131,14 @@ export default function NuevaVentaPage() {
   const coloresProducto = !esProductoManual && productoSeleccionado
     ? stockPorColor(productoSeleccionado.metadata)
     : null;
+
+  // Colores guardados en el producto pero sin unidades por color
+  const listaColores = !esProductoManual && productoSeleccionado && !coloresProducto
+    ? (Array.isArray(leerMetadata(productoSeleccionado.metadata).colores_disponibles)
+        ? leerMetadata(productoSeleccionado.metadata).colores_disponibles.filter((c) => typeof c === 'string' && c.trim())
+        : [])
+    : [];
+  const tieneColores = Boolean(coloresProducto) || listaColores.length > 0;
 
   // Filtrar productos según búsqueda
   const productosFiltrados = productos.filter(p => {
@@ -149,6 +161,7 @@ export default function NuevaVentaPage() {
     setNumeroSerie('');
     setColorSeleccionado('');
     setDetalleItem('');
+    setColorPaleta('');
     setBusquedaProducto('');
     setMostrarListaProductos(false);
     setEsProductoManual(false);
@@ -182,7 +195,7 @@ export default function NuevaVentaPage() {
     }
 
     // Si el producto tiene colores, hay que decir cuál se vendió
-    if (coloresProducto && !colorSeleccionado) {
+    if (tieneColores && !colorSeleccionado) {
       setError(`Elige cuál se vendió de "${productoSeleccionado.nombre}" (color)`);
       return;
     }
@@ -208,8 +221,15 @@ export default function NuevaVentaPage() {
       }
     }
 
-    const color = coloresProducto ? colorSeleccionado : null;
-    const detalle = !coloresProducto && !esProductoManual ? detalleItem.trim() || null : null;
+    if (!tieneColores && colorPaleta === 'otro' && !detalleItem.trim()) {
+      setError('Escribe el color o detalle, o elige un color de la lista');
+      return;
+    }
+
+    const color = tieneColores ? colorSeleccionado : null;
+    const detalle = !tieneColores && !esProductoManual
+      ? (colorPaleta === 'otro' ? detalleItem.trim() : colorPaleta) || null
+      : null;
     const nombreBase = esProductoManual ? nombreProductoManual.trim() : productoSeleccionado.nombre;
     const sufijo = color || detalle;
 
@@ -612,22 +632,66 @@ export default function NuevaVentaPage() {
               </div>
             )}
 
-            {productoSeleccionado && !esProductoManual && !coloresProducto && (
+            {listaColores.length > 0 && (
               <div className="mt-4">
-                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-                  Color o detalle (opcional)
-                </label>
-                <input
-                  type="text"
-                  value={detalleItem}
-                  onChange={(e) => setDetalleItem(e.target.value)}
-                  placeholder="Ej: Negra"
-                  maxLength={60}
-                  autoComplete="off"
-                  className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
-                />
+                <p className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                  ¿Cuál se vendió? *
+                </p>
+                <div className="flex flex-wrap gap-2">
+                  {listaColores.map((c) => (
+                    <BotonColor
+                      key={c}
+                      nombre={c}
+                      activo={colorSeleccionado === c}
+                      onClick={() => setColorSeleccionado(c)}
+                    />
+                  ))}
+                </div>
                 <p className="mt-2 text-xs text-gray-500 dark:text-gray-400">
-                  Queda en el nombre de la venta para saber cuál unidad salió.
+                  Para ver cuántas quedan de cada color, ponle unidades a cada color en el producto.
+                </p>
+              </div>
+            )}
+
+            {productoSeleccionado && !esProductoManual && !tieneColores && (
+              <div className="mt-4">
+                <p className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                  Color (opcional)
+                </p>
+                <div className="flex flex-wrap gap-2">
+                  {COLORES_PREDEFINIDOS.map(({ nombre }) => (
+                    <BotonColor
+                      key={nombre}
+                      nombre={nombre}
+                      activo={colorPaleta === nombre}
+                      onClick={() => setColorPaleta(colorPaleta === nombre ? '' : nombre)}
+                    />
+                  ))}
+                  <BotonColor
+                    nombre="Otro"
+                    activo={colorPaleta === 'otro'}
+                    onClick={() => setColorPaleta(colorPaleta === 'otro' ? '' : 'otro')}
+                  />
+                </div>
+                {colorPaleta === 'otro' && (
+                  <input
+                    type="text"
+                    value={detalleItem}
+                    onChange={(e) => setDetalleItem(e.target.value)}
+                    placeholder="Ej: Transparente, Azul marino..."
+                    maxLength={60}
+                    autoComplete="off"
+                    className="mt-3 w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
+                  />
+                )}
+                <p className="mt-2 text-xs text-gray-500 dark:text-gray-400">
+                  Este producto no tiene colores guardados, así que no se descuenta por color.{' '}
+                  <Link
+                    href={`/dashboard/productos/editar/${productoSeleccionado.id}`}
+                    className="text-blue-600 dark:text-blue-400 underline"
+                  >
+                    Agregar sus colores y unidades
+                  </Link>
                 </p>
               </div>
             )}
@@ -1016,5 +1080,33 @@ export default function NuevaVentaPage() {
         </form>
       </div>
     </div>
+  );
+}
+
+// Botón de color con su muestra (si es un color conocido)
+function BotonColor({ nombre, activo, onClick }) {
+  const hex = COLORES_PREDEFINIDOS.find(
+    (c) => c.nombre.toLowerCase() === String(nombre).toLowerCase()
+  )?.hex;
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      aria-pressed={activo}
+      className={`flex items-center gap-2 px-3 py-2 rounded-lg border-2 text-sm font-medium transition-colors ${
+        activo
+          ? 'border-blue-600 bg-blue-600 text-white'
+          : 'border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-800 dark:text-gray-200 hover:border-blue-400'
+      }`}
+    >
+      {hex && (
+        <span
+          className="w-4 h-4 rounded-full border border-gray-300"
+          style={{ backgroundColor: hex }}
+          aria-hidden="true"
+        />
+      )}
+      {nombre}
+    </button>
   );
 }

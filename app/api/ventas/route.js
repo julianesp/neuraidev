@@ -121,6 +121,7 @@ export async function POST(request) {
     // Color vendido cuando el producto maneja stock por color
     let colorVendido = null;
     let metadataProducto = null;
+    let colorEnNombre = null;
 
     // Si es un producto del inventario, obtener info y validar stock
     if (producto_id) {
@@ -158,12 +159,23 @@ export async function POST(request) {
         }
         colorVendido = color;
         metadataProducto = leerMetadata(producto.metadata);
+      } else {
+        // Colores guardados sin unidades por color: el color va en el nombre
+        const lista = leerMetadata(producto.metadata).colores_disponibles;
+        if (Array.isArray(lista) && lista.length > 0) {
+          if (typeof color !== 'string' || !lista.includes(color)) {
+            return NextResponse.json({
+              error: `Elige el color vendido de "${producto.nombre}"`
+            }, { status: 400 });
+          }
+          colorEnNombre = color;
+        }
       }
 
-      const detalleLimpio = !colorVendido && typeof detalle === 'string'
+      const detalleLimpio = !colorVendido && !colorEnNombre && typeof detalle === 'string'
         ? detalle.trim().slice(0, 60)
         : '';
-      const sufijo = colorVendido || detalleLimpio;
+      const sufijo = colorVendido || colorEnNombre || detalleLimpio;
       nombreProducto = sufijo ? `${producto.nombre} (${sufijo})` : producto.nombre;
       actualizarStock = true;
     }
