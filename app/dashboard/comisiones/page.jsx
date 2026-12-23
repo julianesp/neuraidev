@@ -40,7 +40,7 @@ const calcular = (pagado, porcentaje) => {
   return { pagado: p, comision, neto: p - comision };
 };
 
-const ETIQUETA_ORIGEN = { venta: "Venta", orden: "Pedido online", manual: "Manual" };
+const ETIQUETA_ORIGEN = { venta: "Venta en tienda", orden: "Pedido online", manual: "Manual" };
 
 const formularioVacio = (config) => ({
   origen: "manual",
