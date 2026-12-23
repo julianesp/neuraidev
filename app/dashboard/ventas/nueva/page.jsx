@@ -5,6 +5,7 @@ import { useUser } from '@clerk/nextjs';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { Search, Star, Gift, X, Package as PackageIcon, Plus, Trash2 } from 'lucide-react';
+import { stockPorColor } from '@/lib/stockColor';
 
 export default function NuevaVentaPage() {
   const { isLoaded, isSignedIn } = useUser();
@@ -22,6 +23,9 @@ export default function NuevaVentaPage() {
   const [precioCompra, setPrecioCompra] = useState('');
   const [codigoBarras, setCodigoBarras] = useState('');
   const [numeroSerie, setNumeroSerie] = useState('');
+  // Unidad exacta vendida: color (si el producto maneja stock por color) o un detalle libre
+  const [colorSeleccionado, setColorSeleccionado] = useState('');
+  const [detalleItem, setDetalleItem] = useState('');
   const [busquedaProducto, setBusquedaProducto] = useState('');
   const [mostrarListaProductos, setMostrarListaProductos] = useState(false);
 
@@ -110,7 +114,17 @@ export default function NuevaVentaPage() {
     setPrecioCompra(producto.precio_compra || '');
     setBusquedaProducto(producto.nombre);
     setMostrarListaProductos(false);
+    setDetalleItem('');
+    // Si solo un color tiene unidades, se elige solo
+    const mapa = stockPorColor(producto.metadata);
+    const conUnidades = mapa ? Object.keys(mapa).filter((c) => mapa[c] > 0) : [];
+    setColorSeleccionado(conUnidades.length === 1 ? conUnidades[0] : '');
   };
+
+  // Colores con sus unidades del producto elegido (null si no maneja colores)
+  const coloresProducto = !esProductoManual && productoSeleccionado
+    ? stockPorColor(productoSeleccionado.metadata)
+    : null;
 
   // Filtrar productos según búsqueda
   const productosFiltrados = productos.filter(p => {
@@ -131,6 +145,8 @@ export default function NuevaVentaPage() {
     setPrecioCompra('');
     setCodigoBarras('');
     setNumeroSerie('');
+    setColorSeleccionado('');
+    setDetalleItem('');
     setBusquedaProducto('');
     setMostrarListaProductos(false);
     setEsProductoManual(false);
@@ -163,6 +179,12 @@ export default function NuevaVentaPage() {
       return;
     }
 
+    // Si el producto tiene colores, hay que decir cuál se vendió
+    if (coloresProducto && !colorSeleccionado) {
+      setError(`Elige cuál se vendió de "${productoSeleccionado.nombre}" (color)`);
+      return;
+    }
+
     // Validar stock del inventario considerando lo ya agregado
     if (!esProductoManual && productoSeleccionado) {
       const yaAgregado = itemsVenta
@@ -172,14 +194,31 @@ export default function NuevaVentaPage() {
         setError(`Stock insuficiente para "${productoSeleccionado.nombre}". Disponible: ${productoSeleccionado.stock}, ya agregado: ${yaAgregado}`);
         return;
       }
+      if (coloresProducto) {
+        const yaDelColor = itemsVenta
+          .filter(i => i.producto_id === productoSeleccionado.id && i.color === colorSeleccionado)
+          .reduce((sum, i) => sum + i.cantidad, 0);
+        const disponibleColor = coloresProducto[colorSeleccionado] ?? 0;
+        if (yaDelColor + cantidad > disponibleColor) {
+          setError(`Solo hay ${disponibleColor} de color ${colorSeleccionado}${yaDelColor ? ` y ya agregaste ${yaDelColor}` : ''}`);
+          return;
+        }
+      }
     }
+
+    const color = coloresProducto ? colorSeleccionado : null;
+    const detalle = !coloresProducto && !esProductoManual ? detalleItem.trim() || null : null;
+    const nombreBase = esProductoManual ? nombreProductoManual.trim() : productoSeleccionado.nombre;
+    const sufijo = color || detalle;
 
     const nuevoItem = {
       // ID local único para poder renderizar/eliminar
       _key: crypto.randomUUID(),
       producto_id: esProductoManual ? null : productoSeleccionado.id,
-      nombre: esProductoManual ? nombreProductoManual.trim() : productoSeleccionado.nombre,
+      nombre: sufijo ? `${nombreBase} (${sufijo})` : nombreBase,
       es_manual: esProductoManual,
+      color,
+      detalle,
       cantidad,
       precio_venta: parseFloat(precioVenta),
       precio_compra: parseFloat(precioCompra),
@@ -250,6 +289,8 @@ export default function NuevaVentaPage() {
             precio_compra: item.precio_compra,
             codigo_barras: item.codigo_barras,
             numero_serie: item.numero_serie,
+            color: item.color,
+            detalle: item.detalle,
             ...datosComunes,
           })
         });
@@ -323,7 +364,7 @@ export default function NuevaVentaPage() {
             🛒 Registrar Nueva Venta
           </h1>
           <p className="text-gray-600 dark:text-gray-400">
-            Agrega uno o varios productos a la venta
+            Venta presencial en la tienda (pago hecho en persona, no por la web). Agrega uno o varios productos.
           </p>
         </div>
 
@@ -502,6 +543,61 @@ export default function NuevaVentaPage() {
                     </span>
                   </div>
                 </div>
+              </div>
+            )}
+
+            {/* Cuál unidad se vendió: color con stock propio, o un detalle libre */}
+            {coloresProducto && (
+              <div className="mt-4">
+                <p className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                  ¿Cuál se vendió? *
+                </p>
+                <div className="flex flex-wrap gap-2">
+                  {Object.entries(coloresProducto).map(([c, n]) => {
+                    const activo = colorSeleccionado === c;
+                    return (
+                      <button
+                        key={c}
+                        type="button"
+                        disabled={n <= 0}
+                        onClick={() => setColorSeleccionado(c)}
+                        aria-pressed={activo}
+                        className={`px-4 py-3 rounded-lg border-2 text-sm font-medium transition-colors ${
+                          activo
+                            ? 'border-blue-600 bg-blue-600 text-white'
+                            : n <= 0
+                              ? 'border-gray-200 dark:border-gray-700 text-gray-400 dark:text-gray-500 line-through cursor-not-allowed'
+                              : 'border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-800 dark:text-gray-200 hover:border-blue-400'
+                        }`}
+                      >
+                        {c} · {n} {n === 1 ? 'unidad' : 'unidades'}
+                      </button>
+                    );
+                  })}
+                </div>
+                <p className="mt-2 text-xs text-gray-500 dark:text-gray-400">
+                  Se descuenta del color que elijas.
+                </p>
+              </div>
+            )}
+
+            {productoSeleccionado && !esProductoManual && !coloresProducto && (
+              <div className="mt-4">
+                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                  Color o detalle (opcional)
+                </label>
+                <input
+                  type="text"
+                  value={detalleItem}
+                  onChange={(e) => setDetalleItem(e.target.value)}
+                  placeholder="Ej: Negra"
+                  maxLength={60}
+                  autoComplete="off"
+                  className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
+                />
+                <p className="mt-2 text-xs text-gray-500 dark:text-gray-400">
+                  Queda en el nombre de la venta para saber cuál unidad salió.
+                </p>
               </div>
             )}
 
@@ -818,9 +914,12 @@ export default function NuevaVentaPage() {
 
           {/* Método de pago */}
           <div className="bg-white dark:bg-gray-800 rounded-lg shadow p-6">
-            <h2 className="text-xl font-bold text-gray-900 dark:text-white mb-4">
+            <h2 className="text-xl font-bold text-gray-900 dark:text-white mb-1">
               Método de Pago
             </h2>
+            <p className="text-sm text-gray-500 dark:text-gray-400 mb-4">
+              Cómo te pagó el cliente en la tienda.
+            </p>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-4">
               {['nequi', 'efectivo', 'transferencia', 'tarjeta'].map((metodo) => (
                 <button

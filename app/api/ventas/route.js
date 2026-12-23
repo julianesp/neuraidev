@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import { d1Select } from '@/lib/db-d1';
 import { getSupabaseServerClient } from '@/lib/db';
 import { auth } from '@clerk/nextjs/server';
+import { leerMetadata, stockPorColor } from '@/lib/stockColor';
 
 // GET /api/ventas - Obtener historial de ventas
 export async function GET(request) {
@@ -89,6 +90,8 @@ export async function POST(request) {
       numero_serie,
       notas,
       fecha_venta,
+      color,
+      detalle,
     } = body;
 
     // Validaciones
@@ -115,12 +118,15 @@ export async function POST(request) {
 
     let nombreProducto = producto_nombre_manual;
     let actualizarStock = false;
+    // Color vendido cuando el producto maneja stock por color
+    let colorVendido = null;
+    let metadataProducto = null;
 
     // Si es un producto del inventario, obtener info y validar stock
     if (producto_id) {
       const { data: producto, error: errorProducto } = await supabase
         .from('products')
-        .select('nombre, stock, disponible')
+        .select('nombre, stock, disponible, metadata')
         .eq('id', producto_id)
         .single();
 
@@ -137,7 +143,28 @@ export async function POST(request) {
         }, { status: 400 });
       }
 
-      nombreProducto = producto.nombre;
+      // Producto con varios colores (p. ej. fundas): hay que decir cuál se vendió
+      const mapa = stockPorColor(producto.metadata);
+      if (mapa) {
+        if (typeof color !== 'string' || !(color in mapa)) {
+          return NextResponse.json({
+            error: `Elige el color vendido de "${producto.nombre}"`
+          }, { status: 400 });
+        }
+        if (mapa[color] < cantidad) {
+          return NextResponse.json({
+            error: `Stock insuficiente del color ${color}. Disponible: ${mapa[color]}, solicitado: ${cantidad}`
+          }, { status: 400 });
+        }
+        colorVendido = color;
+        metadataProducto = leerMetadata(producto.metadata);
+      }
+
+      const detalleLimpio = !colorVendido && typeof detalle === 'string'
+        ? detalle.trim().slice(0, 60)
+        : '';
+      const sufijo = colorVendido || detalleLimpio;
+      nombreProducto = sufijo ? `${producto.nombre} (${sufijo})` : producto.nombre;
       actualizarStock = true;
     }
 
@@ -191,17 +218,28 @@ export async function POST(request) {
     if (actualizarStock && producto_id) {
       const { data: producto } = await supabase
         .from('products')
-        .select('stock')
+        .select('stock, metadata')
         .eq('id', producto_id)
         .single();
 
       const nuevoStock = producto.stock - cantidad;
+      const cambios = {
+        stock: nuevoStock,
+        disponible: nuevoStock > 0
+      };
+      // Descontar también del color vendido
+      if (colorVendido) {
+        const meta = leerMetadata(producto.metadata ?? metadataProducto);
+        const mapa = stockPorColor(meta) || {};
+        meta.stock_por_color = {
+          ...mapa,
+          [colorVendido]: Math.max((mapa[colorVendido] ?? 0) - cantidad, 0),
+        };
+        cambios.metadata = JSON.stringify(meta);
+      }
       const { error: errorStock } = await supabase
         .from('products')
-        .update({
-          stock: nuevoStock,
-          disponible: nuevoStock > 0
-        })
+        .update(cambios)
         .eq('id', producto_id);
 
       if (errorStock) {
