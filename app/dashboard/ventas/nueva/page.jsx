@@ -49,6 +49,8 @@ export default function NuevaVentaPage() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
   const [success, setSuccess] = useState(false);
+  // Resultado de guardar al cliente en "Clientes frecuentes"
+  const [clienteGuardado, setClienteGuardado] = useState(null);
 
   // Cargar productos y clientes
   useEffect(() => {
@@ -302,6 +304,28 @@ export default function NuevaVentaPage() {
         }
       }
 
+      // Guardar al cliente en la lista de clientes frecuentes y sumar la compra.
+      // Si falla, la venta ya quedó registrada: solo se avisa.
+      if (clienteSeleccionado || clienteNombre.trim() || clienteTelefono.trim() || clienteEmail.trim()) {
+        try {
+          const resCliente = await fetch('/api/clientes/compra', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              cliente_id: clienteSeleccionado?.id || null,
+              nombre: clienteNombre,
+              telefono: clienteTelefono,
+              email: clienteEmail,
+              total: subtotalVenta,
+            }),
+          });
+          const dataCliente = await resCliente.json().catch(() => ({}));
+          setClienteGuardado(resCliente.ok ? dataCliente.accion : 'error');
+        } catch {
+          setClienteGuardado('error');
+        }
+      }
+
       setSuccess(true);
 
       // Redirigir después de 2 segundos
@@ -339,6 +363,13 @@ export default function NuevaVentaPage() {
               Ganancia total: ${gananciaTotal.toLocaleString('es-CO')}
             </p>
           </div>
+          {clienteGuardado && clienteGuardado !== 'omitido' && (
+            <p className={`text-sm mb-4 ${clienteGuardado === 'error' ? 'text-red-600 dark:text-red-400' : 'text-purple-700 dark:text-purple-300'}`}>
+              {clienteGuardado === 'creado' && '👤 Cliente guardado en Clientes frecuentes'}
+              {clienteGuardado === 'actualizado' && '👤 Compra sumada al cliente frecuente'}
+              {clienteGuardado === 'error' && 'La venta quedó registrada, pero no se pudo guardar el cliente'}
+            </p>
+          )}
           <p className="text-sm text-gray-500 dark:text-gray-400">
             Redirigiendo al historial...
           </p>
@@ -784,9 +815,14 @@ export default function NuevaVentaPage() {
           {/* Cliente (opcional) */}
           <div className="bg-white dark:bg-gray-800 rounded-lg shadow p-6">
             <div className="flex items-center justify-between mb-4">
-              <h2 className="text-xl font-bold text-gray-900 dark:text-white">
-                Cliente (Opcional)
-              </h2>
+              <div>
+                <h2 className="text-xl font-bold text-gray-900 dark:text-white">
+                  Cliente (Opcional)
+                </h2>
+                <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">
+                  Con el nombre, queda guardado en Clientes frecuentes.
+                </p>
+              </div>
               <button
                 type="button"
                 onClick={() => setMostrarBusquedaCliente(!mostrarBusquedaCliente)}
