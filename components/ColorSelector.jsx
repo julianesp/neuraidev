@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { X, Plus } from "lucide-react";
 
-const COLORES_PREDEFINIDOS = [
+export const COLORES_PREDEFINIDOS = [
   { nombre: "Negro", hex: "#000000" },
   { nombre: "Blanco", hex: "#FFFFFF" },
   { nombre: "Rojo", hex: "#EF4444" },
