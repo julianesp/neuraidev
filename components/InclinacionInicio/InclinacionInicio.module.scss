@@ -70,8 +70,8 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 34px;
-  height: 34px;
+  width: 48px;
+  height: 40px;
   border-radius: 10px;
   background: #ffffff;
   color: v.$color-primario;
@@ -142,12 +142,11 @@
   padding: 10px 6px 10px 12px;
   border-radius: 14px;
 
-  p {
-    flex: 1;
-    margin: 0;
-    font-size: 0.8rem;
-    line-height: 1.35;
-  }
+}
+
+.avisoTexto {
+  flex: 1;
+  min-width: 0;
 }
 
 @keyframes entrar {

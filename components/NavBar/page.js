@@ -6,6 +6,8 @@ import ThemeSwitcher from "@/app/_components/ThemeSwitcher";
 import AccesibilidadMenu from "@/app/_components/AccesibilidadMenu";
 import useUbicacionA11y from "@/hooks/useUbicacionA11y";
 import useNavegarInclinando from "@/hooks/useNavegarInclinando";
+import AvisoSensores from "@/components/AvisoSensores/AvisoSensores";
+import AnimacionInclinar from "@/components/AnimacionInclinar/AnimacionInclinar";
 import StoreStatus from "../StoreStatus";
 import {
   SignInButton,
@@ -580,13 +582,13 @@ const NavBar = () => {
                 aria-pressed={inclinacionActiva}
                 className={`${styles.tiltBtn} ${inclinacionActiva ? styles.tiltBtnOn : ""}`}
               >
-                <Smartphone size={18} aria-hidden="true" />
+                <AnimacionInclinar size={20} />
                 {inclinacionActiva ? "Inclinando: toca para parar" : "Navegar inclinando"}
               </button>
               {inclinacionAviso && (
-                <p className={styles.tiltAviso} role="status">
-                  {inclinacionAviso}
-                </p>
+                <div className={styles.tiltAviso}>
+                  <AvisoSensores />
+                </div>
               )}
             </li>
           )}
