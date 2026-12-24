@@ -29,6 +29,9 @@ import {
   ChevronRight,
 } from "lucide-react";
 
+const AVISO_SENSORES =
+  "Tu navegador está bloqueando los sensores de movimiento en este sitio. Permítelos en la configuración del sitio (Sensores de movimiento) y vuelve a tocar el botón.";
+
 const NavBar = () => {
   const { user } = useUser();
   const { isMinecraftTheme, toggleMinecraftTheme } = useMinecraftTheme();
@@ -59,7 +62,8 @@ const NavBar = () => {
     setBurgerOpen(!burgerOpen);
   };
 
-  // iOS pide permiso para leer el movimiento, y solo tras un toque del usuario
+  // iOS (y algunos navegadores como Brave) piden permiso para leer el
+  // movimiento, y solo tras un toque del usuario
   const alternarInclinacion = async () => {
     setInclinacionAviso("");
     if (inclinacionActiva) {
@@ -75,11 +79,11 @@ const NavBar = () => {
       try {
         const permiso = await Evento.requestPermission();
         if (permiso !== "granted") {
-          setInclinacionAviso("No se dio permiso para usar el movimiento.");
+          setInclinacionAviso(AVISO_SENSORES);
           return;
         }
       } catch {
-        setInclinacionAviso("No se pudo pedir permiso para el movimiento.");
+        setInclinacionAviso(AVISO_SENSORES);
         return;
       }
     }
@@ -247,9 +251,9 @@ const NavBar = () => {
     const sinSensor = setTimeout(() => {
       if (!recibido) {
         setInclinacionActiva(false);
-        setInclinacionAviso("Este celular no envía la inclinación.");
+        setInclinacionAviso(AVISO_SENSORES);
       }
-    }, 1500);
+    }, 1200);
 
     window.addEventListener("deviceorientation", leer);
     cuadro = requestAnimationFrame(mover);
