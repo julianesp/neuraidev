@@ -421,7 +421,8 @@
     bottom: auto;
     width: min(300px, calc(100vw - 24px));
     height: auto;
-    max-height: calc(100dvh - 90px);
+    /* El pie del panel queda por encima de los botones flotantes del chat */
+    max-height: calc(100dvh - 190px);
     padding: 10px;
     align-items: stretch;
     gap: 4px;
@@ -522,10 +523,16 @@
   }
 
   .tiltAviso {
-    margin: 6px 4px 0;
+    margin: 8px 2px 0;
+    padding: 8px 10px;
     font-size: 0.8rem;
+    line-height: 1.35;
     color: #ffffff;
-    text-align: center;
+    text-align: left;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    background: rgba(0, 20, 70, 0.55);
+    border-radius: 10px;
   }
 }
 
