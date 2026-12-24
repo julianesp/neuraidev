@@ -19,6 +19,15 @@ import CartIcon from "../CartIcon";
 import GlobalSearch from "../GlobalSearch/GlobalSearch";
 import { useMinecraftTheme } from "@/contexts/MinecraftThemeContext";
 import LogoNeurai from "@/components/LogoNeurai/LogoNeurai";
+import {
+  Smartphone,
+  Laptop,
+  Package,
+  LayoutGrid,
+  Wrench,
+  CodeXml,
+  ChevronRight,
+} from "lucide-react";
 
 const NavBar = () => {
   const { user } = useUser();
@@ -249,30 +258,44 @@ const NavBar = () => {
               </span>
             </Link>
             {dropdownOpen && (
-              <ul className={`${styles.dropdown} backdrop-blur-sm`}>
-                <li>
-                  <Link
-                    href="/accesorios/celulares"
-                    onClick={handleLinkClick}
-                    title="Accesorios para celulares"
-                  >
-                    Accesorios Celulares
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    href="/accesorios/computadoras"
-                    onClick={handleLinkClick}
-                  >
-                    Accesorios computadoras
-                  </Link>
-                </li>
-
-                <li>
-                  <Link href="/accesorios/generales" onClick={handleLinkClick}>
-                    Generales
-                  </Link>
-                </li>
+              <ul className={styles.dropdown}>
+                {[
+                  {
+                    href: "/accesorios/celulares",
+                    label: "Accesorios Celulares",
+                    title: "Accesorios para celulares",
+                    Icon: Smartphone,
+                  },
+                  {
+                    href: "/accesorios/computadoras",
+                    label: "Accesorios computadoras",
+                    Icon: Laptop,
+                  },
+                  {
+                    href: "/accesorios/generales",
+                    label: "Generales",
+                    Icon: Package,
+                  },
+                ].map(({ href, label, title, Icon }, i) => (
+                  <li key={href} style={{ "--i": i }}>
+                    <Link
+                      href={href}
+                      onClick={handleLinkClick}
+                      title={title}
+                      className={styles.dropdown_item}
+                    >
+                      <span className={styles.dropdown_icon} aria-hidden="true">
+                        <Icon size={20} strokeWidth={2} />
+                      </span>
+                      <span className={styles.dropdown_label}>{label}</span>
+                      <ChevronRight
+                        className={styles.dropdown_chevron}
+                        size={18}
+                        aria-hidden="true"
+                      />
+                    </Link>
+                  </li>
+                ))}
               </ul>
             )}
           </li>
@@ -313,32 +336,44 @@ const NavBar = () => {
             </Link>
             {serviciosDropdownOpen && (
               <ul className={styles.dropdown}>
-                <li>
-                  <Link
-                    href="/servicios"
-                    onClick={handleLinkClick}
-                    title="Ver todos los servicios profesionales"
-                  >
-                    Ver servicios profesionales
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    href="/servicios/tecnico-sistemas"
-                    onClick={handleLinkClick}
-                    title="Técnico en sistemas"
-                  >
-                    Técnico en Sistemas
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    href="/servicios/desarrollador-software"
-                    onClick={handleLinkClick}
-                  >
-                    Desarrollador Web
-                  </Link>
-                </li>
+                {[
+                  {
+                    href: "/servicios",
+                    label: "Ver servicios profesionales",
+                    title: "Ver todos los servicios profesionales",
+                    Icon: LayoutGrid,
+                  },
+                  {
+                    href: "/servicios/tecnico-sistemas",
+                    label: "Técnico en Sistemas",
+                    title: "Técnico en sistemas",
+                    Icon: Wrench,
+                  },
+                  {
+                    href: "/servicios/desarrollador-software",
+                    label: "Desarrollador Web",
+                    Icon: CodeXml,
+                  },
+                ].map(({ href, label, title, Icon }, i) => (
+                  <li key={href} style={{ "--i": i }}>
+                    <Link
+                      href={href}
+                      onClick={handleLinkClick}
+                      title={title}
+                      className={styles.dropdown_item}
+                    >
+                      <span className={styles.dropdown_icon} aria-hidden="true">
+                        <Icon size={20} strokeWidth={2} />
+                      </span>
+                      <span className={styles.dropdown_label}>{label}</span>
+                      <ChevronRight
+                        className={styles.dropdown_chevron}
+                        size={18}
+                        aria-hidden="true"
+                      />
+                    </Link>
+                  </li>
+                ))}
                 {/* <li>
                   <Link
                     href="/para-tiendas"
