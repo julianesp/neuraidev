@@ -45,12 +45,45 @@ const NavBar = () => {
 
   const [mounted, setMounted] = useState(false);
 
+  // Navegar el menú móvil inclinando el celular (opcional, se activa con un toque)
+  const listaMenuRef = useRef(null);
+  const [inclinacionDisponible, setInclinacionDisponible] = useState(false);
+  const [inclinacionActiva, setInclinacionActiva] = useState(false);
+  const [inclinacionAviso, setInclinacionAviso] = useState("");
+
   // Verificar si el usuario es administrador o dueño de tienda
   const userIsAdmin = user && isAdmin(user);
   const userIsTienda = user?.publicMetadata?.role === "tienda";
 
   const menuBurger = () => {
     setBurgerOpen(!burgerOpen);
+  };
+
+  // iOS pide permiso para leer el movimiento, y solo tras un toque del usuario
+  const alternarInclinacion = async () => {
+    setInclinacionAviso("");
+    if (inclinacionActiva) {
+      setInclinacionActiva(false);
+      return;
+    }
+    const Evento = window.DeviceOrientationEvent;
+    if (!Evento) {
+      setInclinacionAviso("Tu celular no permite navegar inclinando.");
+      return;
+    }
+    if (typeof Evento.requestPermission === "function") {
+      try {
+        const permiso = await Evento.requestPermission();
+        if (permiso !== "granted") {
+          setInclinacionAviso("No se dio permiso para usar el movimiento.");
+          return;
+        }
+      } catch {
+        setInclinacionAviso("No se pudo pedir permiso para el movimiento.");
+        return;
+      }
+    }
+    setInclinacionActiva(true);
   };
 
   const toggleDropdown = (e) => {
@@ -164,6 +197,69 @@ const NavBar = () => {
     }
   };
 
+  // Solo en pantallas táctiles con sensor de orientación
+  useEffect(() => {
+    setInclinacionDisponible(
+      "DeviceOrientationEvent" in window &&
+        window.matchMedia("(pointer: coarse)").matches,
+    );
+  }, []);
+
+  // Al cerrar el menú se apaga la inclinación
+  useEffect(() => {
+    if (!burgerOpen) {
+      setInclinacionActiva(false);
+      setInclinacionAviso("");
+    }
+  }, [burgerOpen]);
+
+  // Inclinar hacia adelante baja por la lista; hacia atrás, sube.
+  // La posición en que se activa es el punto neutro, con un margen
+  // para que el menú no se mueva con temblores pequeños.
+  useEffect(() => {
+    if (!inclinacionActiva || !burgerOpen) return;
+    const lista = listaMenuRef.current;
+    if (!lista) return;
+
+    const ZONA_MUERTA = 6; // grados
+    const VELOCIDAD_MAX = 12; // px por cuadro
+    let base = null;
+    let inclinacion = 0;
+    let recibido = false;
+    let cuadro;
+
+    const leer = (e) => {
+      if (e.beta == null) return;
+      recibido = true;
+      if (base === null) base = e.beta;
+      inclinacion = e.beta - base;
+    };
+
+    const mover = () => {
+      const exceso = Math.abs(inclinacion) - ZONA_MUERTA;
+      if (exceso > 0) {
+        const velocidad = Math.min(exceso * 0.6, VELOCIDAD_MAX);
+        lista.scrollTop += inclinacion < 0 ? velocidad : -velocidad;
+      }
+      cuadro = requestAnimationFrame(mover);
+    };
+
+    const sinSensor = setTimeout(() => {
+      if (!recibido) {
+        setInclinacionActiva(false);
+        setInclinacionAviso("Este celular no envía la inclinación.");
+      }
+    }, 1500);
+
+    window.addEventListener("deviceorientation", leer);
+    cuadro = requestAnimationFrame(mover);
+    return () => {
+      window.removeEventListener("deviceorientation", leer);
+      cancelAnimationFrame(cuadro);
+      clearTimeout(sinSensor);
+    };
+  }, [inclinacionActiva, burgerOpen]);
+
   useEffect(() => {
     setMounted(true);
     document.addEventListener("click", handleOutsideClick);
@@ -199,6 +295,7 @@ const NavBar = () => {
 
       <nav className={styles.nav_container} aria-label="Navegación principal">
         <ul
+          ref={listaMenuRef}
           className={`${styles.enlaces__menu}  ${
             burgerOpen ? styles.open : styles.closed
           } `}
@@ -549,6 +646,26 @@ const NavBar = () => {
           {ubicacionA11y === "menu" && (
             <li className={styles.mobileAccessibilityItem}>
               <AccesibilidadMenu variante="menu" alAbrir={handleLinkClick} />
+            </li>
+          )}
+
+          {/* Navegar inclinando: fijo al pie del panel móvil */}
+          {inclinacionDisponible && (
+            <li className={styles.tiltItem}>
+              <button
+                type="button"
+                onClick={alternarInclinacion}
+                aria-pressed={inclinacionActiva}
+                className={`${styles.tiltBtn} ${inclinacionActiva ? styles.tiltBtnOn : ""}`}
+              >
+                <Smartphone size={18} aria-hidden="true" />
+                {inclinacionActiva ? "Inclinando: toca para parar" : "Navegar inclinando"}
+              </button>
+              {inclinacionAviso && (
+                <p className={styles.tiltAviso} role="status">
+                  {inclinacionAviso}
+                </p>
+              )}
             </li>
           )}
         </ul>

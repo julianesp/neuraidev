@@ -246,12 +246,22 @@
      y todo entra en cascada al abrir. */
   @media (max-width: 1023px) {
     .dropdown_toggle {
-      display: inline-flex;
-      padding: 10px 22px;
-      border-radius: 999px;
+      display: flex;
+      width: 100%;
+      justify-content: space-between;
+      padding: 12px 14px;
+      font-size: 1rem;
+      border-radius: 12px;
+      text-shadow: 0 1px 2px rgba(0, 20, 70, 0.35);
       transition:
         background 0.2s ease,
         box-shadow 0.2s ease;
+
+      &:hover {
+        text-decoration: none;
+        transform: none;
+        background: rgba(255, 255, 255, 0.15);
+      }
 
       &.active {
         color: #ffffff;
@@ -261,50 +271,26 @@
       }
     }
 
+    /* Dentro del panel, el submenú se abre en su lugar y el panel
+       se desplaza si no cabe todo. */
     .dropdown {
       position: relative;
       display: grid;
-      gap: 8px;
+      gap: 6px;
       list-style: none;
-      padding: 10px;
-      margin: 14px 0 6px;
+      padding: 6px;
+      margin: 6px 0 4px;
       width: 100%;
-      background: rgba(0, 32, 96, 0.38);
-      border-radius: 20px;
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      box-shadow:
-        0 18px 40px rgba(0, 20, 70, 0.35),
-        inset 0 1px 0 rgba(255, 255, 255, 0.2);
-      backdrop-filter: blur(18px) saturate(150%);
-      -webkit-backdrop-filter: blur(18px) saturate(150%);
+      background: rgba(0, 32, 96, 0.3);
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.15);
       transform-origin: top center;
       animation: submenuReveal 0.32s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
-
-      /* Pequeña flecha que apunta al botón que abrió el submenú */
-      &::before {
-        content: "";
-        position: absolute;
-        top: -7px;
-        left: 50%;
-        width: 14px;
-        height: 14px;
-        transform: translateX(-50%) rotate(45deg);
-        background: rgba(0, 32, 96, 0.38);
-        border-top: 1px solid rgba(255, 255, 255, 0.25);
-        border-left: 1px solid rgba(255, 255, 255, 0.25);
-        border-top-left-radius: 3px;
-        backdrop-filter: blur(18px);
-        -webkit-backdrop-filter: blur(18px);
-      }
 
       :global(.dark) & {
         background: rgba(0, 16, 52, 0.55);
         border-color: rgba(255, 255, 255, 0.18);
-
-        &::before {
-          background: rgba(0, 16, 52, 0.55);
-          border-color: rgba(255, 255, 255, 0.18);
-        }
       }
 
       li {
@@ -315,10 +301,10 @@
       .dropdown_item {
         display: flex;
         align-items: center;
-        gap: 14px;
+        gap: 12px;
         margin: 0;
-        padding: 10px 12px 10px 10px;
-        font-size: 1rem;
+        padding: 8px 10px 8px 8px;
+        font-size: 0.95rem;
         font-weight: 600;
         text-align: left;
         color: #ffffff;
@@ -364,10 +350,10 @@
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        width: 40px;
-        height: 40px;
+        width: 34px;
+        height: 34px;
         margin: 0;
-        border-radius: 12px;
+        border-radius: 10px;
         background: #ffffff;
         color: v.$color-primario;
         box-shadow: 0 4px 12px rgba(0, 20, 70, 0.25);
@@ -424,6 +410,125 @@
   transform: translateY(-12px);
 }
 
+/* Móvil: el menú es un panel compacto de vidrio bajo el botón ☰, a la
+   derecha y encima de la página, que se ve difuminada detrás. Si los
+   enlaces no caben, el panel se desplaza (con el dedo o inclinando). */
+@media (max-width: 1023px) {
+  .enlaces__menu {
+    top: 70px;
+    right: 12px;
+    left: auto;
+    bottom: auto;
+    width: min(300px, calc(100vw - 24px));
+    height: auto;
+    max-height: calc(100dvh - 90px);
+    padding: 10px;
+    align-items: stretch;
+    gap: 4px;
+    background-color: rgba(v.$color-primario, 0.78);
+    backdrop-filter: blur(18px) saturate(160%);
+    -webkit-backdrop-filter: blur(18px) saturate(160%);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 22px;
+    box-shadow:
+      0 20px 50px rgba(0, 30, 90, 0.35),
+      inset 0 1px 0 rgba(255, 255, 255, 0.25);
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, 0.55) transparent;
+    transform-origin: top right;
+
+    :global(.dark) & {
+      background-color: rgba(0, 40, 110, 0.82);
+      border-color: rgba(255, 255, 255, 0.2);
+    }
+
+    li {
+      max-width: none;
+      text-align: left;
+    }
+
+    > li > a {
+      padding: 12px 14px;
+      font-size: 1rem;
+      border-radius: 12px;
+      text-shadow: 0 1px 2px rgba(0, 20, 70, 0.35);
+
+      &:hover,
+      &:focus-visible {
+        background: rgba(255, 255, 255, 0.15);
+      }
+    }
+  }
+
+  .enlaces__menu.closed {
+    transform: translateY(-8px) scale(0.96);
+  }
+
+  .enlaces__menu.open {
+    transform: none;
+  }
+
+  /* Con el menú abierto el botón ☰ queda azul con la X blanca,
+     visible sobre cualquier fondo */
+  .circleOpen {
+    background-color: v.$color-primario !important;
+    border-color: rgba(255, 255, 255, 0.7) !important;
+  }
+}
+
+/* Botón "Navegar inclinando": solo en el panel móvil */
+.tiltItem {
+  display: none;
+}
+
+@media (max-width: 1023px) {
+  .enlaces__menu .tiltItem {
+    display: block;
+    position: sticky;
+    bottom: -10px;
+    margin-top: 6px;
+    padding: 6px 0 10px;
+  }
+
+  .tiltBtn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    padding: 10px 12px;
+    border: none;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.94);
+    color: v.$color-primario;
+    font-size: 0.9rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 6px 18px rgba(0, 20, 70, 0.3);
+    transition: background 0.15s ease;
+
+    svg {
+      fill: none;
+    }
+  }
+
+  .tiltBtnOn {
+    background: #0a2d6e;
+    color: #ffffff;
+    box-shadow:
+      inset 0 0 0 1px rgba(255, 255, 255, 0.5),
+      0 6px 18px rgba(0, 20, 70, 0.3);
+  }
+
+  .tiltAviso {
+    margin: 6px 4px 0;
+    font-size: 0.8rem;
+    color: #ffffff;
+    text-align: center;
+  }
+}
+
 /* Estilos para el dropdown */
 .dropdown {
   position: relative;
@@ -467,6 +572,12 @@
   align-items: center;
   margin-right: 10px;
   opacity: 0.9;
+}
+
+/* globals.css pone `svg { fill: currentColor }`, que rellena los íconos de línea */
+.dropdown_icon svg,
+.dropdown_chevron {
+  fill: none;
 }
 
 .dropdown_chevron {
