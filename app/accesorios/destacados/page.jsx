@@ -186,8 +186,8 @@ export default function AccesoriosDestacadosPage() {
                       {accesorio.stock &&
                         accesorio.stock <= 5 &&
                         accesorio.stock > 0 && (
-                          <div className="absolute top-2 left-2 bg-orange-500 text-white text-xs font-bold px-2 py-1 rounded-full">
-                            ¡Últimas {accesorio.stock}!
+                          <div className="absolute top-2 left-2 bg-blue-600 text-white text-xs font-bold px-2 py-1 rounded-full">
+                            Disponibles: {accesorio.stock}
                           </div>
                         )}
 
