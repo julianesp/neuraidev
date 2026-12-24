@@ -261,22 +261,28 @@
       }
     }
 
+    /* El submenú flota encima: no empuja los enlaces de abajo,
+       que se siguen viendo difuminados a través del vidrio. */
     .dropdown {
-      position: relative;
+      position: absolute;
+      top: calc(100% + 12px);
+      left: 0;
+      right: 0;
+      z-index: 20;
       display: grid;
       gap: 8px;
       list-style: none;
       padding: 10px;
-      margin: 14px 0 6px;
-      width: 100%;
-      background: rgba(0, 32, 96, 0.38);
+      margin: 0;
+      width: auto;
+      background: rgba(0, 32, 96, 0.3);
       border-radius: 20px;
       border: 1px solid rgba(255, 255, 255, 0.25);
       box-shadow:
         0 18px 40px rgba(0, 20, 70, 0.35),
         inset 0 1px 0 rgba(255, 255, 255, 0.2);
-      backdrop-filter: blur(18px) saturate(150%);
-      -webkit-backdrop-filter: blur(18px) saturate(150%);
+      backdrop-filter: blur(12px) saturate(150%);
+      -webkit-backdrop-filter: blur(12px) saturate(150%);
       transform-origin: top center;
       animation: submenuReveal 0.32s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
 
@@ -289,12 +295,12 @@
         width: 14px;
         height: 14px;
         transform: translateX(-50%) rotate(45deg);
-        background: rgba(0, 32, 96, 0.38);
+        background: rgba(0, 32, 96, 0.3);
         border-top: 1px solid rgba(255, 255, 255, 0.25);
         border-left: 1px solid rgba(255, 255, 255, 0.25);
         border-top-left-radius: 3px;
-        backdrop-filter: blur(18px);
-        -webkit-backdrop-filter: blur(18px);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
       }
 
       :global(.dark) & {
@@ -467,6 +473,12 @@
   align-items: center;
   margin-right: 10px;
   opacity: 0.9;
+}
+
+/* globals.css pone `svg { fill: currentColor }`, que rellena los íconos de línea */
+.dropdown_icon svg,
+.dropdown_chevron {
+  fill: none;
 }
 
 .dropdown_chevron {
