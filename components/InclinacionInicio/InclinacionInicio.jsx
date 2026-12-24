@@ -1,8 +1,10 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Smartphone, X } from "lucide-react";
+import { X } from "lucide-react";
 import useNavegarInclinando from "@/hooks/useNavegarInclinando";
+import AvisoSensores from "@/components/AvisoSensores/AvisoSensores";
+import AnimacionInclinar from "@/components/AnimacionInclinar/AnimacionInclinar";
 import styles from "./InclinacionInicio.module.scss";
 
 const CLAVE = "neurai_inclinacion_inicio"; // "cerrado" | "usado"
@@ -57,8 +59,10 @@ export default function InclinacionInicio() {
   return (
     <div className={styles.zona}>
       {aviso && (
-        <div className={styles.aviso} role="status">
-          <p>{aviso}</p>
+        <div className={styles.aviso}>
+          <div className={styles.avisoTexto}>
+            <AvisoSensores />
+          </div>
           <button
             type="button"
             className={styles.cerrar}
@@ -72,13 +76,13 @@ export default function InclinacionInicio() {
 
       {activa ? (
         <button type="button" className={styles.parar} onClick={detener}>
-          <Smartphone size={18} aria-hidden="true" />
+          <AnimacionInclinar size={20} />
           Inclinando · Parar
         </button>
       ) : mostrarAviso && !eleccion ? (
         <div className={styles.invitacion}>
           <span className={styles.icono} aria-hidden="true">
-            <Smartphone size={20} />
+            <AnimacionInclinar size={28} />
           </span>
           <p>Puedes recorrer la página inclinando tu celular.</p>
           <button type="button" className={styles.activar} onClick={alActivar}>
@@ -101,7 +105,7 @@ export default function InclinacionInicio() {
           aria-label="Navegar inclinando el celular"
           title="Navegar inclinando el celular"
         >
-          <Smartphone size={20} aria-hidden="true" />
+          <AnimacionInclinar size={22} />
         </button>
       ) : null}
     </div>

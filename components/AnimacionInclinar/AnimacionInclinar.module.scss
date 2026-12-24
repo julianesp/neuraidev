@@ -1,0 +1,99 @@
+/* Ciclo de 3.2 s: quieto → adelante (sube) → quieto → atrás (baja) */
+.anim {
+  display: block;
+  flex-shrink: 0;
+  overflow: visible;
+  fill: none; /* globals.css rellena los svg */
+}
+
+.celular {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: inclinar 3.2s ease-in-out infinite;
+}
+
+.lineas {
+  animation: desplazar 3.2s ease-in-out infinite;
+}
+
+.flechaArriba {
+  opacity: 0;
+  animation: mostrarArriba 3.2s ease-in-out infinite;
+}
+
+.flechaAbajo {
+  opacity: 0;
+  animation: mostrarAbajo 3.2s ease-in-out infinite;
+}
+
+@keyframes inclinar {
+  0%,
+  8%,
+  50%,
+  58%,
+  100% {
+    transform: rotate(0deg);
+  }
+  22%,
+  38% {
+    transform: rotate(22deg); /* hacia adelante */
+  }
+  72%,
+  88% {
+    transform: rotate(-22deg); /* hacia atrás */
+  }
+}
+
+@keyframes desplazar {
+  0%,
+  12%,
+  100% {
+    transform: translateY(0);
+  }
+  42%,
+  62% {
+    transform: translateY(6px); /* sube: aparece lo de arriba */
+  }
+  92% {
+    transform: translateY(0);
+  }
+}
+
+@keyframes mostrarArriba {
+  0%,
+  14%,
+  46%,
+  100% {
+    opacity: 0;
+  }
+  22%,
+  38% {
+    opacity: 1;
+  }
+}
+
+@keyframes mostrarAbajo {
+  0%,
+  64%,
+  96%,
+  100% {
+    opacity: 0;
+  }
+  72%,
+  88% {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .celular,
+  .lineas {
+    animation: none;
+  }
+
+  .flechaArriba,
+  .flechaAbajo {
+    animation: none;
+    opacity: 1;
+  }
+}
