@@ -266,8 +266,8 @@ export default function ProductoCascada({
 
                 {/* Badge de stock bajo */}
                 {!isOutOfStock && producto.stock && producto.stock <= 5 && (
-                  <div className="absolute top-3 left-3 z-20 bg-orange-500 text-white px-3 py-1 rounded-full text-xs font-bold shadow-lg">
-                    ¡Últimas {producto.stock}!
+                  <div className="absolute top-3 left-3 z-20 bg-blue-600 text-white px-3 py-1 rounded-full text-xs font-bold shadow-lg">
+                    Disponibles: {producto.stock}
                   </div>
                 )}
 
