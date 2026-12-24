@@ -9,7 +9,8 @@ const ZONA_MUERTA = 6; // grados que se ignoran para que no tiemble
 const VELOCIDAD_MAX = 12; // px por cuadro
 
 // Desplaza un elemento (o la página, si no se da ninguno) inclinando el
-// celular: hacia adelante baja, hacia atrás sube. La posición en que se
+// celular: hacia atrás (acercando la parte de arriba) baja, hacia adelante
+// sube. La posición en que se
 // activa es el punto neutro.
 //
 // obtenerObjetivo: () => elemento a desplazar, o null para la página.
@@ -93,7 +94,7 @@ export default function useNavegarInclinando({ obtenerObjetivo, estaPausado } = 
         const exceso = Math.abs(inclinacion) - ZONA_MUERTA;
         if (exceso > 0) {
           const velocidad = Math.min(exceso * 0.6, VELOCIDAD_MAX);
-          acumulado += inclinacion < 0 ? velocidad : -velocidad;
+          acumulado += inclinacion > 0 ? velocidad : -velocidad;
           const paso = Math.trunc(acumulado);
           if (paso !== 0) {
             acumulado -= paso;
