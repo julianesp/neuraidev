@@ -4,6 +4,7 @@ import crypto from "crypto";
 import { getSupabaseClient, d1Select } from "@/lib/db";
 import { obtenerCampanasVigentes } from "@/lib/ofertas-server";
 import { calcularPrecioVigente } from "@/lib/precios";
+import { stockPorColor } from "@/lib/stockColor";
 import { obtenerPromocionesVigentes } from "@/lib/promociones-server";
 import { calcularDescuentosPromociones } from "@/lib/promociones";
 import { montoDescuentoCliente, descuentoUsable, baseDescuentoCliente } from "@/lib/descuento-cliente";
@@ -79,7 +80,7 @@ async function recalcularTotalServidor(items) {
   const ids = [...new Set(normalizados.map((i) => i.id))];
   const placeholders = ids.map(() => "?").join(", ");
   const rows = await d1Select(
-    `SELECT id, nombre, precio, precio_oferta, metadata FROM products WHERE id IN (${placeholders})`,
+    `SELECT id, nombre, precio, precio_oferta, metadata, stock, disponible FROM products WHERE id IN (${placeholders})`,
     ids,
   );
   // Oferta / precio de lanzamiento / campaña vigente: el mismo cálculo que
@@ -87,6 +88,45 @@ async function recalcularTotalServidor(items) {
   const campanas = await obtenerCampanasVigentes();
 
   const porId = new Map((rows || []).map((p) => [String(p.id), p]));
+
+  // Existencias: no se cobra más de lo que hay (en total y por color). El
+  // carrito ya lo limita, pero cualquiera puede manipularlo desde el navegador.
+  const pedidoPorId = new Map();
+  const pedidoPorColor = new Map();
+  for (const item of normalizados) {
+    const id = String(item.id);
+    pedidoPorId.set(id, (pedidoPorId.get(id) || 0) + item.cantidad);
+    if (item.color) {
+      const clave = `${id}::${item.color}`;
+      pedidoPorColor.set(clave, (pedidoPorColor.get(clave) || 0) + item.cantidad);
+    }
+  }
+  for (const item of normalizados) {
+    const producto = porId.get(String(item.id));
+    if (!producto) continue; // se rechaza abajo como producto no válido
+    const nombre = producto.nombre || item.name || item.id;
+    const stock = producto.stock === null || producto.stock === undefined ? null : Number(producto.stock);
+    if (producto.disponible === 0 || producto.disponible === false || (stock !== null && stock <= 0)) {
+      return { ok: false, error: `"${nombre}" está agotado. Quítalo del carrito para continuar.` };
+    }
+    const pedido = pedidoPorId.get(String(item.id));
+    if (stock !== null && pedido > stock) {
+      return { ok: false, error: `Solo quedan ${stock} unidades de "${nombre}" y en el carrito hay ${pedido}.` };
+    }
+    const mapa = stockPorColor(producto.metadata);
+    if (item.color && mapa && item.color in mapa) {
+      const deColor = mapa[item.color];
+      const pedidoColor = pedidoPorColor.get(`${item.id}::${item.color}`);
+      if (pedidoColor > deColor) {
+        return {
+          ok: false,
+          error: deColor > 0
+            ? `Solo quedan ${deColor} unidades de "${nombre}" en color ${item.color} y en el carrito hay ${pedidoColor}.`
+            : `"${nombre}" en color ${item.color} está agotado. Quítalo del carrito para continuar.`,
+        };
+      }
+    }
+  }
 
   let total = 0;
   const itemsVerificados = [];
