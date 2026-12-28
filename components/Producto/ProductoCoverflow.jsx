@@ -34,7 +34,6 @@ const LADOS = 2;
  * @param {boolean}  giro360       permite el giro de 360° de la foto central (mouse en
  *                                 computador, botón «360°» en celular) cuando el admin lo
  *                                 tiene activado en /dashboard/configuracion
- * @param {boolean}  grande        escena más grande en pantallas anchas (inicio)
  */
 export default function ProductoCoverflow({
   productos,
@@ -50,7 +49,6 @@ export default function ProductoCoverflow({
   etiqueta = "productos",
   titulo,
   giro360 = false,
-  grande = false,
 }) {
   const [indice, setIndice] = useState(0);
   const [pausado, setPausado] = useState(false);
@@ -114,7 +112,7 @@ export default function ProductoCoverflow({
 
   return (
     <div
-      className={`${styles.coverflow} ${grande ? styles.grande : ""} ${giroActivo ? styles.conGiro : ""} ${giroActivo && girando ? styles.girando : ""}`}
+      className={`${styles.coverflow} ${giroActivo ? styles.conGiro : ""} ${giroActivo && girando ? styles.girando : ""}`}
       onMouseEnter={avanzando ? () => setMouseEncima(true) : undefined}
       onMouseLeave={avanzando ? () => setMouseEncima(false) : undefined}
     >
@@ -171,7 +169,7 @@ export default function ProductoCoverflow({
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src={cloudflareImageUrl(getImagen(producto), { width: grande ? 960 : 640, quality: 75 })}
+                src={cloudflareImageUrl(getImagen(producto), { width: 640, quality: 75 })}
                 alt={esCentro ? "" : ""}
                 loading="lazy"
                 draggable={false}

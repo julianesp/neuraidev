@@ -85,7 +85,6 @@ const AccesoriosDestacados = () => {
 
   return (
     <ProductoCoverflow
-      grande
       titulo="Productos destacados"
       giro360
       productos={destacados}
