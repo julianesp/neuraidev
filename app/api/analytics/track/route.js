@@ -67,11 +67,12 @@ export async function POST(request) {
       [today, countryCode, country, city, page, device, nowIso]
     );
 
-    // Visitante nuevo → aviso por Telegram (sin frenar la respuesta)
-    if (body.nuevo === true && !BOTS.test(ua)) {
+    // Ingreso a neurai.dev (nuevo o recurrente) → aviso por Telegram (sin frenar la respuesta)
+    if ((body.ingreso === true || body.nuevo === true) && !BOTS.test(ua)) {
       const referrer = typeof body.referrer === "string" ? body.referrer.slice(0, 300) : null;
+      const veces = Math.min(Math.max(parseInt(body.veces, 10) || 1, 1), 100000);
       after(() =>
-        notifyNuevoVisitante({ page, country, city, device, referrer }).catch(() => {})
+        notifyNuevoVisitante({ page, country, city, device, referrer, veces }).catch(() => {})
       );
     }
 

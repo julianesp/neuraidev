@@ -3,7 +3,9 @@
 import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 
-const CLAVE_VISITANTE = "neurai_visitante";
+const CLAVE_VISITANTE = "neurai_visitante"; // fecha de la primera visita
+const CLAVE_VECES = "neurai_visitas"; // cuántas veces ha entrado este navegador
+const CLAVE_SESION = "neurai_ingreso"; // ya se avisó en esta visita
 
 // Registra una visita por página visitada (una vez por sesión de pestaña)
 export default function VisitasTracker() {
@@ -17,13 +19,20 @@ export default function VisitasTracker() {
     if (tracked.current.has(pathname)) return;
     tracked.current.add(pathname);
 
-    // Visitante nuevo: la primera vez que este navegador entra a neurai.dev
-    // (se avisa por Telegram una sola vez)
-    let nuevo = false;
+    // Cada vez que alguien entra a neurai.dev (una vez por visita, no por
+    // cada página que abra) se avisa por Telegram, con cuántas veces ha venido
+    // desde este navegador.
+    let ingreso = false;
+    let vecesVisita = 1;
     try {
-      if (!localStorage.getItem(CLAVE_VISITANTE)) {
-        localStorage.setItem(CLAVE_VISITANTE, new Date().toISOString());
-        nuevo = true;
+      if (!sessionStorage.getItem(CLAVE_SESION)) {
+        sessionStorage.setItem(CLAVE_SESION, "1");
+        ingreso = true;
+        vecesVisita = (parseInt(localStorage.getItem(CLAVE_VECES), 10) || (localStorage.getItem(CLAVE_VISITANTE) ? 1 : 0)) + 1;
+        localStorage.setItem(CLAVE_VECES, String(vecesVisita));
+        if (!localStorage.getItem(CLAVE_VISITANTE)) {
+          localStorage.setItem(CLAVE_VISITANTE, new Date().toISOString());
+        }
       }
     } catch {}
 
@@ -32,7 +41,7 @@ export default function VisitasTracker() {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         page: pathname,
-        ...(nuevo && { nuevo: true, referrer: document.referrer || null }),
+        ...(ingreso && { ingreso: true, veces: vecesVisita, referrer: document.referrer || null }),
       }),
     }).catch(() => {});
   }, [pathname]);
