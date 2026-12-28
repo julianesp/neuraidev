@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react";
 import { ShoppingCart, Package, Truck, CheckCircle, XCircle, Search, Filter, RefreshCw, Menu, Trash2, CheckCheck } from "lucide-react";
 import { useSidebar } from "../layout";
+import { ubicacionDePedido } from "@/lib/ubicacionPedido";
 
 export default function PedidosPage() {
   const { toggleSidebar } = useSidebar();
@@ -475,10 +476,20 @@ export default function PedidosPage() {
                               📱 {pedido.customer_phone}
                             </div>
                           )}
-                          {pedido.customer_address && (
+                          {(pedido.direccion_envio || pedido.customer_address) && (
                             <div className="text-xs text-gray-500 dark:text-gray-400 mt-1">
-                              📍 {pedido.customer_address}
+                              🏠 {pedido.direccion_envio || pedido.customer_address}
                             </div>
+                          )}
+                          {ubicacionDePedido(pedido) && (
+                            <a
+                              href={ubicacionDePedido(pedido).url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="mt-1 inline-flex items-center gap-1 text-xs font-medium text-blue-600 hover:underline dark:text-blue-400"
+                            >
+                              📍 Ver ubicación en Google Maps
+                            </a>
                           )}
                         </td>
                         {/* Productos */}

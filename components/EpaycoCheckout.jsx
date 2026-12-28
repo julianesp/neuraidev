@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import { useCart } from "@/context/CartContext";
 import { useAuth } from "@clerk/nextjs";
 import { useToast } from "@/contexts/ToastContext";
+import UbicacionEntrega from "@/components/UbicacionEntrega";
 
 /**
  * Componente de Checkout con ePayco
@@ -33,6 +34,9 @@ export default function EpaycoCheckout({ onClose }) {
     city: "",
     region: "",
   });
+  // Ubicación de entrega opcional (punto en el mapa y/o enlace de Google Maps).
+  // No se guarda en el navegador: puede cambiar de una compra a otra.
+  const [ubicacion, setUbicacion] = useState(null);
 
   // Cargar datos guardados del usuario al montar el componente
   useEffect(() => {
@@ -284,6 +288,7 @@ export default function EpaycoCheckout({ onClose }) {
           customerRegion: customerData.region,
           customerTypeDoc: customerData.typeDoc,
           customerNumberDoc: customerData.numberDoc,
+          customerLocation: ubicacion,
           items: cart.map((item) => ({
             id: item.id,
             name: item.nombre,
@@ -463,6 +468,9 @@ export default function EpaycoCheckout({ onClose }) {
             className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 dark:bg-gray-700 dark:text-white"
           />
         </div>
+
+        {/* Ubicación en el mapa (opcional) */}
+        <UbicacionEntrega value={ubicacion} onChange={setUbicacion} />
 
         {/* Ciudad */}
         <div>
