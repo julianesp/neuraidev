@@ -22,6 +22,7 @@ import ShareButton from "@/components/ShareButton";
 // import ProductMetaTags from "@/components/ProductMetaTags"; // REMOVIDO: Causa conflictos con generateMetadata
 import PriceWithDiscount from "@/components/PriceWithDiscount";
 import AddToCartButton from "@/components/AddToCartButton";
+import { stockDeColor } from "@/lib/stockColor";
 import PanelKiosko from "@/app/_components/productos/PanelKiosko";
 import EtiquetaOferta from "@/app/_components/precios/EtiquetaOferta";
 import ServiciosCombo from "@/app/_components/servicios/ServiciosCombo";
@@ -75,6 +76,7 @@ const AccesoriosContainer = ({
   const [imageError, setImageError] = useState({}); // Controlar errores de carga de imágenes
   const [imageRetries, setImageRetries] = useState({}); // Controlar reintentos de carga
   const [cantidadCompra, setCantidadCompra] = useState(1); // selector − / + junto al precio
+  const [colorCompra, setColorCompra] = useState(null); // color elegido en AddToCartButton
   const [isImageModalOpen, setIsImageModalOpen] = useState(false); // Modal de imagen expandida
   const [currentUrl, setCurrentUrl] = useState(""); // URL actual para evitar problemas de hidratación
   const [showVideo, setShowVideo] = useState(false); // Controlar si se muestra video o imagen
@@ -1127,7 +1129,9 @@ const AccesoriosContainer = ({
                         }
                       >
                         {accesorio.stock > 0
-                          ? `Cantidad: ${accesorio.stock}`
+                          ? colorCompra && stockDeColor(accesorio.metadata, colorCompra) !== null
+                            ? `Cantidad (${colorCompra}): ${Math.min(stockDeColor(accesorio.metadata, colorCompra), accesorio.stock)}`
+                            : `Cantidad: ${accesorio.stock}`
                           : "Agotado"}
                       </span>
                     </div>
@@ -1214,7 +1218,21 @@ const AccesoriosContainer = ({
                     </span>
                     <button
                       type="button"
-                      onClick={() => setCantidadCompra((c) => Math.min(accesorio.stock || c + 1, c + 1))}
+                      onClick={() => {
+                        // Tope: unidades del color elegido (si lleva stock por color) o el stock total
+                        const deColor = stockDeColor(accesorio.metadata, colorCompra);
+                        const tope = deColor !== null ? Math.min(deColor, accesorio.stock) : accesorio.stock;
+                        if (tope && cantidadCompra >= tope) {
+                          toast?.warning?.(
+                            colorCompra && deColor !== null
+                              ? `Solo hay ${tope} unidades en color ${colorCompra}`
+                              : `Solo hay ${tope} unidades disponibles`,
+                            { title: "Stock limitado", duration: 3000 },
+                          );
+                          return;
+                        }
+                        setCantidadCompra((c) => c + 1);
+                      }}
                       aria-label="Aumentar cantidad"
                       style={{ width: 44, height: 44, fontSize: "1.4rem", fontWeight: 700, background: "#2563eb", color: "#fff", border: 0, cursor: "pointer" }}
                     >
@@ -1271,7 +1289,8 @@ const AccesoriosContainer = ({
                     cantidad={cantidadCompra}
                     onCantidadChange={setCantidadCompra}
                     ocultarSelector
-                    onColorChange={(_color, foto) => {
+                    onColorChange={(color, foto) => {
+                      setColorCompra(color || null);
                       // Al elegir un color, la galería muestra la foto de ese color
                       if (!foto) return;
                       const idx = (accesorio?.imagenes || []).findIndex(
