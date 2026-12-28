@@ -248,6 +248,12 @@ export async function POST(request) {
           [colorVendido]: Math.max((mapa[colorVendido] ?? 0) - cantidad, 0),
         };
         cambios.metadata = JSON.stringify(meta);
+      } else if (colorEnNombre) {
+        // Sin unidades por color: el color vendido queda agotado y deja de
+        // mostrarse en la tienda (los demás siguen usando el stock general)
+        const meta = leerMetadata(producto.metadata ?? metadataProducto);
+        meta.stock_por_color = { ...(stockPorColor(meta) || {}), [colorEnNombre]: 0 };
+        cambios.metadata = JSON.stringify(meta);
       }
       const { error: errorStock } = await supabase
         .from('products')

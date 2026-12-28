@@ -40,16 +40,18 @@ export default function AddToCartButton({
       metadataProducto = {};
     }
   }
-  const coloresDisponibles = Array.isArray(metadataProducto?.colores_disponibles)
+  // Unidades por color (si el producto las maneja)
+  const stockColores = stockPorColor(metadataProducto);
+  // Los colores agotados (stock 0 en la base) no se ofrecen al cliente
+  const coloresDisponibles = (Array.isArray(metadataProducto?.colores_disponibles)
     ? metadataProducto.colores_disponibles
-    : [];
+    : []
+  ).filter((c) => !(stockColores && stockColores[c] === 0));
   // Foto de cada color (se asigna en el panel al editar el producto)
   const imagenesPorColor =
     metadataProducto?.imagenes_por_color && typeof metadataProducto.imagenes_por_color === "object"
       ? metadataProducto.imagenes_por_color
       : {};
-  // Unidades por color (si el producto las maneja): un color agotado no se puede elegir
-  const stockColores = stockPorColor(metadataProducto);
   const [vendidosColor, setVendidosColor] = useState({}); // lo agregado en esta visita
   const stockDelColor = (c) =>
     stockColores && c && c in stockColores
@@ -338,11 +340,7 @@ export default function AddToCartButton({
           coloresDisponibles={coloresDisponibles}
           colorSeleccionado={colorSeleccionado}
           onColorChange={elegirColor}
-          stockPorColor={
-            stockColores
-              ? Object.fromEntries(coloresDisponibles.map((c) => [c, stockDelColor(c)]))
-              : null
-          }
+          stockPorColor={stockColores}
         />
       )}
 
