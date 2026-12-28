@@ -1,6 +1,8 @@
 import { NextResponse, after } from "next/server";
 import { d1Execute } from "@/lib/db-d1";
 import { notifyNuevoVisitante } from "@/lib/notificationService";
+import { getCurrentUserWithRole } from "@/lib/auth/server-roles";
+import { esVisitaInterna } from "@/lib/auth/roles";
 
 const BOTS = /bot|crawl|spider|slurp|preview|headless|lighthouse|facebookexternalhit|whatsapp|telegram/i;
 
@@ -68,7 +70,15 @@ export async function POST(request) {
     );
 
     // Ingreso a neurai.dev (nuevo o recurrente) → aviso por Telegram (sin frenar la respuesta)
-    if ((body.ingreso === true || body.nuevo === true) && !BOTS.test(ua)) {
+    // No se avisan las visitas del admin ni de los correos del equipo
+    let interna = body.interna === true;
+    if (!interna && (body.ingreso === true || body.nuevo === true)) {
+      try {
+        const { user, isAdmin } = await getCurrentUserWithRole();
+        interna = esVisitaInterna(user, isAdmin);
+      } catch {}
+    }
+    if ((body.ingreso === true || body.nuevo === true) && !interna && !BOTS.test(ua)) {
       const referrer = typeof body.referrer === "string" ? body.referrer.slice(0, 300) : null;
       const veces = Math.min(Math.max(parseInt(body.veces, 10) || 1, 1), 100000);
       after(() =>
