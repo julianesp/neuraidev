@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { getSupabaseClient } from "@/lib/db";
 import { auth } from "@clerk/nextjs/server";
+import { leerMetadata } from "@/lib/ubicacionPedido";
 
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
@@ -32,10 +33,17 @@ export async function GET(request) {
     const supabase = getSupabaseClient();
 
     // Obtener todas las órdenes, ordenadas por fecha de creación (más recientes primero)
-    const { data: orders, error } = await supabase
+    const { data: filas, error } = await supabase
       .from('orders')
       .select('*')
       .order('created_at', { ascending: false });
+
+    // metadata se guarda como texto JSON en D1: se entrega como objeto para
+    // que el panel lea productos y ubicación de entrega.
+    const orders = (filas || []).map((o) => ({
+      ...o,
+      metadata: leerMetadata(o.metadata) || o.metadata,
+    }));
 
     if (error) {
       console.error("Error obteniendo órdenes:", error);

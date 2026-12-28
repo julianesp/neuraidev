@@ -5,6 +5,8 @@ import { X, CreditCard, Download, MessageCircle, Copy, Check, UserPlus, LogIn } 
 import { generateNequiInvoicePDF } from "@/utils/generateNequiInvoicePDF";
 import { useUser } from "@clerk/nextjs";
 import { generateProductSlug, buildProductUrl } from "@/utils/slugify";
+import UbicacionEntrega from "@/components/UbicacionEntrega";
+import { urlGoogleMaps } from "@/lib/ubicacionPedido";
 
 /**
  * Modal para seleccionar método de pago desde el carrito
@@ -32,6 +34,8 @@ export default function CartPaymentMethodModal({
   const [numeroFactura, setNumeroFactura] = useState('');
   const [copiado, setCopiado] = useState(false);
   const [pdfGenerado, setPdfGenerado] = useState(false);
+  // Ubicación de entrega opcional para el pedido en efectivo
+  const [ubicacion, setUbicacion] = useState(null);
 
   // IMPORTANTE: Todos los hooks deben estar ANTES de cualquier return condicional
   useEffect(() => {
@@ -46,6 +50,7 @@ export default function CartPaymentMethodModal({
       setNumeroFactura('');
       setCopiado(false);
       setPdfGenerado(false);
+      setUbicacion(null);
     }
   }, [isOpen]);
 
@@ -228,6 +233,10 @@ export default function CartPaymentMethodModal({
     });
 
     mensaje += `\n💰 Total: $${totalPrice.toLocaleString('es-CO')}\n`;
+    const enlaceUbicacion = urlGoogleMaps(ubicacion);
+    if (enlaceUbicacion) {
+      mensaje += `\n📍 Mi ubicación para la entrega:\n${enlaceUbicacion}\n`;
+    }
     mensaje += `\n¿Cómo coordinamos la entrega y el pago? ¡Gracias!`;
 
     const whatsappUrl = `https://wa.me/57${numeroNequi}?text=${encodeURIComponent(mensaje)}`;
@@ -459,7 +468,7 @@ export default function CartPaymentMethodModal({
         onClick={onClose}
       >
         <div
-          className="bg-white dark:bg-gray-800 rounded-2xl shadow-2xl max-w-lg w-full p-6 relative animate-in fade-in zoom-in duration-300"
+          className="bg-white dark:bg-gray-800 rounded-2xl shadow-2xl max-w-lg w-full max-h-[90vh] overflow-y-auto p-6 relative animate-in fade-in zoom-in duration-300"
           onClick={(e) => e.stopPropagation()}
         >
           {/* Botón cerrar */}
@@ -544,6 +553,11 @@ export default function CartPaymentMethodModal({
                 Coordina la entrega y el pago por WhatsApp
               </div>
             </button>
+
+            {/* Ubicación opcional: se envía en el mensaje de WhatsApp */}
+            {metodoSeleccionado === "efectivo" && (
+              <UbicacionEntrega value={ubicacion} onChange={setUbicacion} />
+            )}
           </div>
 
           {/* Botones de acción */}

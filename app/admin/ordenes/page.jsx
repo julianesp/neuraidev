@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import { useUser } from "@clerk/nextjs";
 import { isAdmin } from "@/lib/auth/roles";
 import { getSupabaseBrowserClient } from "@/lib/db";
+import { ubicacionDePedido } from "@/lib/ubicacionPedido";
 import {
   ShoppingCart,
   Package,
@@ -705,6 +706,17 @@ export default function OrdenesPage() {
                         <MapPin className="w-4 h-4 text-gray-400" />
                         <p className="text-gray-900 dark:text-white">{selectedOrder.direccion_envio}</p>
                       </div>
+                    )}
+                    {ubicacionDePedido(selectedOrder) && (
+                      <a
+                        href={ubicacionDePedido(selectedOrder).url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex items-center gap-2 font-medium text-blue-600 hover:underline dark:text-blue-400"
+                      >
+                        <MapPin className="w-4 h-4" />
+                        Ver ubicación de entrega en Google Maps
+                      </a>
                     )}
                   </div>
                 </div>

@@ -7,6 +7,7 @@ import { calcularPrecioVigente } from "@/lib/precios";
 import { stockPorColor } from "@/lib/stockColor";
 import { obtenerPromocionesVigentes } from "@/lib/promociones-server";
 import { calcularDescuentosPromociones } from "@/lib/promociones";
+import { normalizarUbicacion } from "@/lib/ubicacionPedido";
 import { montoDescuentoCliente, descuentoUsable, baseDescuentoCliente } from "@/lib/descuento-cliente";
 import {
   usuarioDePeticion,
@@ -203,6 +204,8 @@ export async function POST(request) {
       customerRegion,
       customerTypeDoc,
       customerNumberDoc,
+      // Opcional: punto en el mapa y/o enlace de Google Maps para la entrega
+      customerLocation = null,
       items = [],
       // Opcional: solo lo envía la app móvil (usuario Clerk). La web no lo manda,
       // así la orden queda con clerk_user_id = null igual que antes.
@@ -372,6 +375,8 @@ export async function POST(request) {
           customer_region: customerRegion,
           customer_type_doc: customerTypeDoc,
           customer_number_doc: customerNumberDoc,
+          // { lat, lng, enlace } o null si el cliente no la agregó
+          ubicacion: normalizarUbicacion(customerLocation),
         },
       });
 

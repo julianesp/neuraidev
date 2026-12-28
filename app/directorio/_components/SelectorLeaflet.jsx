@@ -9,7 +9,7 @@ const CENTRO_PUTUMAYO = [1.0, -76.65];
 
 // Mapa para marcar la ubicación exacta del negocio: toca el mapa, arrastra el
 // pin o usa "mi ubicación actual". Devuelve { lat, lng } con onChange.
-export default function SelectorLeaflet({ municipio, lat, lng, onChange }) {
+export default function SelectorLeaflet({ municipio, lat, lng, onChange, lugar = "tu negocio" }) {
   const contenedor = useRef(null);
   const mapa = useRef(null);
   const pin = useRef(null);
@@ -133,7 +133,7 @@ export default function SelectorLeaflet({ municipio, lat, lng, onChange }) {
         <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0" />
         {lat != null
           ? "Pin colocado. Puedes arrastrarlo para ajustarlo."
-          : "Toca el mapa en el lugar de tu negocio para colocar el pin."}
+          : `Toca el mapa en el lugar de ${lugar} para colocar el pin.`}
       </p>
       {aviso && <p className="mt-1 text-xs text-red-700">{aviso}</p>}
     </div>
