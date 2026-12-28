@@ -1,5 +1,8 @@
-import { NextResponse } from "next/server";
+import { NextResponse, after } from "next/server";
 import { d1Execute } from "@/lib/db-d1";
+import { notifyNuevoVisitante } from "@/lib/notificationService";
+
+const BOTS = /bot|crawl|spider|slurp|preview|headless|lighthouse|facebookexternalhit|whatsapp|telegram/i;
 
 function getDevice(userAgent = "") {
   if (/mobile|android|iphone|ipad|ipod/i.test(userAgent)) return "mobile";
@@ -63,6 +66,14 @@ export async function POST(request) {
       `INSERT INTO visit_details (date, country_code, country, city, page, device, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)`,
       [today, countryCode, country, city, page, device, nowIso]
     );
+
+    // Visitante nuevo → aviso por Telegram (sin frenar la respuesta)
+    if (body.nuevo === true && !BOTS.test(ua)) {
+      const referrer = typeof body.referrer === "string" ? body.referrer.slice(0, 300) : null;
+      after(() =>
+        notifyNuevoVisitante({ page, country, city, device, referrer }).catch(() => {})
+      );
+    }
 
     return NextResponse.json({ ok: true });
   } catch (e) {
