@@ -698,7 +698,9 @@ $primary: $color-primario;
     & .destacados {
       grid-area: destacados;
       width: 100%;
-      margin: 20px 0 0; // Solo margen superior; el inferior lo da la fila siguiente
+      // auto a los lados: la sección tiene max-width, y con margen lateral 0
+      // quedaba pegada a la izquierda en pantallas anchas.
+      margin: 20px auto 0; // Margen superior; el inferior lo da la fila siguiente
       padding: 0 10px;
       box-sizing: border-box;
     }
@@ -820,6 +822,7 @@ $primary: $color-primario;
     }
 
     & .destacados {
+      max-width: 1400px; // Carruseles más grandes en monitores anchos
       margin-top: 80px; // Agregar espacio superior
       margin-bottom: 60px;
       padding: 0 40px;
