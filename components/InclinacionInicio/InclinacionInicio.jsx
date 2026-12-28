@@ -9,14 +9,18 @@ import styles from "./InclinacionInicio.module.scss";
 
 const CLAVE = "neurai_inclinacion_inicio"; // "cerrado" | "usado"
 
-// En el inicio (celular): invita a recorrer la página inclinando el celular.
+// En toda la tienda (celular): invita a recorrer la página inclinando el celular.
 // No bloquea nada: es un aviso pequeño que se puede cerrar, y la elección
 // se recuerda para no mostrarlo en cada visita.
 export default function InclinacionInicio() {
   const { disponible, activa, aviso, activar, detener, setAviso } =
     useNavegarInclinando({
-      // Mientras el menú está abierto, la página no se mueve
-      estaPausado: () => document.documentElement.dataset.menuMovil === "abierto",
+      // Mientras el menú o una ventana (carrito, modal, visor de fotos) está
+      // abierta, la página de fondo no se mueve
+      estaPausado: () =>
+        document.documentElement.dataset.menuMovil === "abierto" ||
+        document.body.style.overflow === "hidden" ||
+        document.documentElement.style.overflow === "hidden",
     });
   const [eleccion, setEleccion] = useState(undefined); // undefined = aún no leída
   const [mostrarAviso, setMostrarAviso] = useState(false);
@@ -33,7 +37,8 @@ export default function InclinacionInicio() {
     }
   }, []);
 
-  // Al salir del inicio se apaga
+  // Se monta en todo el sitio: al cambiar de página sigue activa. Solo se
+  // apaga si se desmonta (p. ej. al entrar al panel de administración).
   useEffect(() => () => detener(), [detener]);
 
   const guardar = (valor) => {

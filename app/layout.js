@@ -27,6 +27,7 @@ import { ClerkProvider } from "@clerk/nextjs";
 import { esES } from "@clerk/localizations/es-ES";
 import AIChat from "@/components/AIChat/AIChat";
 import ChatSoporte from "@/components/ChatSoporte/ChatSoporte";
+import InclinacionGlobal from "@/components/InclinacionInicio/InclinacionGlobal";
 import { CartProvider } from "@/context/CartContext";
 import ShoppingCart from "@/components/ShoppingCart/page";
 import AnnouncementsProvider from "@/components/AnnouncementsProvider";
@@ -279,6 +280,8 @@ gtag('consent','update',{analytics_storage:g(m[2]),ad_storage:g(m[3]),ad_user_da
                     <ShoppingCart />
                     <AIChat />
                     <ChatSoporte />
+                    {/* Celular: recorrer la tienda inclinando el teléfono */}
+                    <InclinacionGlobal />
                     <ToastContainer />
                     <AnnouncementsProvider />
                     {/* <AccessibilityPanel /> */}

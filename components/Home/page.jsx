@@ -18,7 +18,6 @@ import GuiaCompraEpayco from "@/app/_components/guia-compra/GuiaCompraEpayco";
 import FacturaElectronicaAviso from "@/app/_components/guia-compra/FacturaElectronicaAviso";
 import VitrinaTecnico from "@/app/_components/home/VitrinaTecnico";
 import Carnaval from "@/app/_components/temporadas/Carnaval";
-import InclinacionInicio from "@/components/InclinacionInicio/InclinacionInicio";
 import {
   Smartphone,
   Monitor,
@@ -258,8 +257,6 @@ export default function Inicio() {
 
   return (
     <>
-      {/* Celular: recorrer el inicio inclinando el teléfono */}
-      <InclinacionInicio />
       <div data-pagina
         className={`${styles.container} bg-white text-black dark:bg-gray-800 dark:text-white`}
         style={{
