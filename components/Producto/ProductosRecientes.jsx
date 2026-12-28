@@ -91,6 +91,7 @@ const ProductosRecientes = () => {
 
   return (
     <ProductoCoverflow
+      grande
       titulo="Productos nuevos"
       giro360
       productos={recientes}
