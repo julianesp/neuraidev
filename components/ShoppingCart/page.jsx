@@ -10,6 +10,15 @@ import EpaycoCheckout from "../EpaycoCheckout";
 import CartPaymentMethodModal from "../CartPaymentMethodModal";
 import styles from "./ShoppingCart.module.scss";
 import { MINIMO_PAGO_DAVIPAY } from "@/lib/minimo-pago";
+import { stockDeColor } from "@/lib/stockColor";
+
+// Tope de una línea del carrito: las unidades del color elegido si el
+// producto lleva stock por color; si no, el stock general.
+function stockLinea(item) {
+  const deColor = stockDeColor(item.metadata, item.variacion);
+  if (deColor === null) return item.stock;
+  return item.stock !== undefined ? Math.min(deColor, item.stock) : deColor;
+}
 import ResumenPromociones from "@/app/_components/carrito/ResumenPromociones";
 
 export default function ShoppingCart() {
@@ -265,9 +274,9 @@ export default function ShoppingCart() {
                       );
                     })()}
 
-                    {item.stock !== undefined && item.stock <= 5 && (
+                    {stockLinea(item) !== undefined && stockLinea(item) <= 5 && (
                       <p className="text-xs text-blue-700 dark:text-blue-300 mt-0.5">
-                        ¡Últimas {item.stock} unidades!
+                        ¡Últimas {stockLinea(item)} unidades!
                       </p>
                     )}
 
@@ -288,18 +297,18 @@ export default function ShoppingCart() {
                         </span>
                         <button
                           onClick={() => {
-                            if (item.stock !== undefined && item.cantidad >= item.stock) {
+                            if (stockLinea(item) !== undefined && item.cantidad >= stockLinea(item)) {
                               toast.warning(
-                                `No hay más existencias disponibles de "${item.nombre}". Stock máximo: ${item.stock}`,
+                                `No hay más existencias disponibles de "${item.nombre}". Stock máximo: ${stockLinea(item)}`,
                                 { title: "Stock agotado", duration: 4000 },
                               );
                               return;
                             }
                             updateQuantity(item.id, item.variacion, item.cantidad + 1);
                           }}
-                          disabled={item.stock !== undefined && item.cantidad >= item.stock}
+                          disabled={stockLinea(item) !== undefined && item.cantidad >= stockLinea(item)}
                           className={`p-1.5 rounded-md text-gray-700 dark:text-gray-300 transition-colors ${
-                            item.stock !== undefined && item.cantidad >= item.stock
+                            stockLinea(item) !== undefined && item.cantidad >= stockLinea(item)
                               ? "opacity-40 cursor-not-allowed"
                               : "hover:bg-white dark:hover:bg-gray-600"
                           }`}

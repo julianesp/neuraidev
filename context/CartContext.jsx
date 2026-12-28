@@ -6,7 +6,7 @@ import { useToast } from "@/contexts/ToastContext";
 import { calcularDescuentosPromociones } from "@/lib/promociones";
 import { useUser } from "@clerk/nextjs";
 import { montoDescuentoCliente, descuentoUsable, baseDescuentoCliente } from "@/lib/descuento-cliente";
-import { leerMetadata } from "@/lib/stockColor";
+import { leerMetadata, stockDeColor } from "@/lib/stockColor";
 import { buildProductUrl, generateProductSlug } from "@/utils/slugify";
 
 const CartContext = createContext();
@@ -109,6 +109,11 @@ export function CartProvider({ children }) {
       }
     }
 
+    // Tope de unidades: las del color elegido si el producto lleva stock por color
+    const stockGeneral = producto.stock ?? 999;
+    const deColor = stockDeColor(producto?.metadata, variacion);
+    const stockAgregado = deColor === null ? stockGeneral : Math.min(deColor, stockGeneral);
+
     setCart((prevCart) => {
       const existingItemIndex = prevCart.findIndex(
         (item) =>
@@ -118,9 +123,11 @@ export function CartProvider({ children }) {
 
       if (existingItemIndex > -1) {
         const newCart = [...prevCart];
+        const previo = newCart[existingItemIndex];
         newCart[existingItemIndex] = {
-          ...newCart[existingItemIndex],
-          cantidad: newCart[existingItemIndex].cantidad + cantidad,
+          ...previo,
+          stock: stockAgregado,
+          cantidad: Math.min(previo.cantidad + cantidad, stockAgregado),
         };
         return newCart;
       }
@@ -159,7 +166,7 @@ export function CartProvider({ children }) {
         cantidad,
         variacion,
         categoria: producto.categoria,
-        stock: producto.stock ?? 999,
+        stock: stockAgregado,
         metadata: producto.metadata || {},
         // seller_clerk_user_id solo aplica a tiendas externas (tienen seller_whatsapp)
         seller_clerk_user_id: producto.seller_whatsapp ? (producto.seller_clerk_user_id || null) : null,

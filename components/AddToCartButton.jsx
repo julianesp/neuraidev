@@ -59,6 +59,9 @@ export default function AddToCartButton({
       : null;
   const elegirColor = (c) => {
     setColorSeleccionado(c);
+    // Si la cantidad elegida supera las unidades de ese color, se ajusta
+    const tope = stockDelColor(c);
+    if (tope !== null && tope > 0) setCantidad((v) => Math.min(v, tope));
     onColorChange?.(c, imagenesPorColor[c] || null);
   };
 
