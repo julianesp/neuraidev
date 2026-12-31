@@ -290,7 +290,11 @@ export function CartProvider({ children }) {
     descuentosPromociones: promosCarrito.descuentos,
     getDescuentoLinea,
     descuentoCliente: descuentoCliente > 0
-      ? { monto: descuentoCliente, porcentaje: descuentoUsable(user?.publicMetadata)?.porcentaje }
+      ? {
+          monto: descuentoCliente,
+          porcentaje: descuentoUsable(user?.publicMetadata)?.porcentaje,
+          origen: descuentoUsable(user?.publicMetadata)?.origen || "calificacion",
+        }
       : null,
     descuentoClienteGuardado,
     promociones,

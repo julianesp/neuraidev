@@ -31,6 +31,9 @@ export default function SignUpPage() {
               Únete a neurai.dev y crea tu tienda online
             </p>
           )}
+          <p className="mt-3 inline-block rounded-full bg-blue-50 px-4 py-1.5 text-xs sm:text-sm font-semibold text-blue-700">
+            🎁 Regístrate y recibe 7% de descuento en tu primera compra (15% si ya nos compraste)
+          </p>
         </div>
 
         <SignUp

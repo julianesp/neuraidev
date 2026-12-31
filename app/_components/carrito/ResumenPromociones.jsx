@@ -56,7 +56,10 @@ export default function ResumenPromociones() {
           ))}
           {descuentoCliente && (
             <div className="flex items-center justify-between text-blue-700 dark:text-blue-300 font-medium">
-              <span>⭐ Descuento cliente ({descuentoCliente.porcentaje}%)</span>
+              <span>
+                {descuentoCliente.origen === "registro" ? "🎁 Descuento de bienvenida" : "⭐ Descuento cliente"} (
+                {descuentoCliente.porcentaje}%)
+              </span>
               <span>-${descuentoCliente.monto.toLocaleString("es-CO")}</span>
             </div>
           )}

@@ -135,6 +135,7 @@ export default function PerfilPage() {
           <div>
             <p className="text-lg font-bold text-blue-700 dark:text-blue-300">
               🎁 Tienes {descuento.porcentaje || 15}% de descuento
+              {descuento.origen === "registro" ? " de bienvenida" : ""}
             </p>
             <p className="text-sm text-gray-700 dark:text-gray-300">
               Se aplica solo en el carrito en tu próxima compra de la tienda, con esta cuenta y pagando con ePayco (Davipay). Es de una sola compra.
@@ -147,9 +148,9 @@ export default function PerfilPage() {
             Ir a la tienda
           </Link>
         </div>
-      ) : descuento?.estado === "usado" ? (
+      ) : descuento?.estado === "usado" && descuento.origen !== "registro" ? (
         <p className="mt-6 text-sm text-gray-600 dark:text-gray-400 text-center">
-          Ya usaste tu 15% de descuento. ¡Gracias por tu calificación!
+          Ya usaste tu {descuento.porcentaje || 15}% de descuento. ¡Gracias por tu calificación!
         </p>
       ) : datos && !yaCalifico ? (
         <div className="mt-6 rounded-2xl border border-blue-200 dark:border-blue-800 bg-blue-50 dark:bg-blue-950/40 p-5 flex flex-col sm:flex-row items-center justify-between gap-4">

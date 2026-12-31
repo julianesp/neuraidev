@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { useCart } from "@/context/CartContext";
-import { useAuth } from "@clerk/nextjs";
+import { useAuth, useUser } from "@clerk/nextjs";
 import { useToast } from "@/contexts/ToastContext";
 import UbicacionEntrega from "@/components/UbicacionEntrega";
 
@@ -13,6 +13,7 @@ import UbicacionEntrega from "@/components/UbicacionEntrega";
 export default function EpaycoCheckout({ onClose }) {
   const { cart, getTotalPrice, clearCart } = useCart();
   const { getToken } = useAuth();
+  const { user } = useUser();
   const toast = useToast();
 
   // Envío gratis al Alto Putumayo solo desde este monto.
@@ -302,6 +303,9 @@ export default function EpaycoCheckout({ onClose }) {
       const data = await response.json();
 
       if (!response.ok) {
+        // El servidor retiró el descuento de bienvenida (ya se usó con estos
+        // datos en otra cuenta): recargar la cuenta actualiza el total del carrito
+        if (data.codigo === "bienvenida_ya_usada") await user?.reload().catch(() => {});
         throw new Error(data.error || "Error al crear sesión de pago");
       }
 

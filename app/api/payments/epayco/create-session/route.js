@@ -12,6 +12,8 @@ import { montoDescuentoCliente, descuentoUsable, baseDescuentoCliente } from "@/
 import {
   usuarioDePeticion,
   reservarDescuentoCliente,
+  bienvenidaUsadaPorOtraCuenta,
+  anularDescuentoRegistro,
 } from "@/lib/descuento-cliente-server";
 
 // Solo loguear en desarrollo
@@ -286,6 +288,29 @@ export async function POST(request) {
       const montoCliente = usuarioCheckout
         ? montoDescuentoCliente(recalculo.baseCliente, usuarioCheckout.publicMetadata)
         : 0;
+      const usable = montoCliente > 0 ? descuentoUsable(usuarioCheckout.publicMetadata) : null;
+      // Bienvenida: una por persona, no por cuenta. Si otra cuenta ya la pagó
+      // con este teléfono, documento o correo, se retira y el carrito se
+      // actualiza antes de cobrar (el cliente vuelve a pagar sin descuento).
+      if (
+        usable?.origen === "registro" &&
+        (await bienvenidaUsadaPorOtraCuenta({
+          userId: usuarioCheckout.id,
+          email: sanitizeEmail(customerEmail),
+          telefono: customerPhone,
+          documento: customerNumberDoc,
+        }))
+      ) {
+        await anularDescuentoRegistro(usuarioCheckout, "datos_ya_usados");
+        return NextResponse.json(
+          {
+            error:
+              "El descuento de bienvenida ya se usó con este teléfono, documento o correo en otra cuenta. Actualizamos tu carrito sin el descuento: revisa el total y vuelve a pagar.",
+            codigo: "bienvenida_ya_usada",
+          },
+          { status: 409, headers: corsHeaders },
+        );
+      }
       if (montoCliente > 0) finalAmount -= montoCliente;
       if (finalAmount < MINIMO_PAGO_DAVIPAY) {
         return NextResponse.json(
@@ -298,7 +323,8 @@ export async function POST(request) {
       if (montoCliente > 0) {
         descuentoCliente = {
           user_id: usuarioCheckout.id,
-          porcentaje: descuentoUsable(usuarioCheckout.publicMetadata).porcentaje,
+          porcentaje: usable.porcentaje,
+          origen: usable.origen || "calificacion",
           monto: montoCliente,
         };
         await reservarDescuentoCliente(usuarioCheckout, reference);
