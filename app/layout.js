@@ -41,6 +41,7 @@ import { clerkAppearance, clerkSocialCss } from "@/lib/clerkAppearance";
 import CookieConsent from "@/app/_components/CookieConsent";
 import NotificacionesModal from "@/app/_components/NotificacionesModal";
 import AvisoDescuento from "@/app/_components/AvisoDescuento";
+import BienvenidaDescuento from "@/app/_components/BienvenidaDescuento";
 
 const pressStart2P = Press_Start_2P({
   weight: "400",
@@ -291,6 +292,8 @@ gtag('consent','update',{analytics_storage:g(m[2]),ad_storage:g(m[3]),ad_user_da
                     <NotificacionesModal />
                     {/* Aviso de días con descuento (7 y 24 de diciembre) */}
                     <AvisoDescuento />
+                    {/* 15% / 7% de bienvenida al registrarse */}
+                    <BienvenidaDescuento />
                   </CartProvider>
                 </ToastProvider>
               </MinecraftThemeProvider>
