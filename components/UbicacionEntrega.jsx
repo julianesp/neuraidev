@@ -5,9 +5,12 @@ import dynamic from "next/dynamic";
 import { ExternalLink, Loader2, MapPin, X } from "lucide-react";
 import { coordenadasDeEnlace, enlaceGoogleMapsValido, urlGoogleMaps } from "@/lib/ubicacionPedido";
 
-// El mapa (Google Maps si hay clave, si no OpenStreetMap) solo se descarga
-// cuando el cliente decide marcar su ubicación.
-const SelectorUbicacion = dynamic(() => import("@/app/directorio/_components/SelectorUbicacion"), {
+// El mapa es de OpenStreetMap (Leaflet): no necesita clave ni facturación.
+// No se usa el de Google aquí: con la clave actual Google muestra "Esta página
+// no puede cargar Google Maps correctamente" y el cliente no puede marcar nada.
+// El enlace que se guarda sigue abriendo Google Maps. Solo se descarga cuando
+// el cliente decide marcar su ubicación.
+const SelectorUbicacion = dynamic(() => import("@/app/directorio/_components/SelectorLeaflet"), {
   ssr: false,
   loading: () => (
     <div className="flex h-72 items-center justify-center rounded-xl border border-gray-300 text-sm text-gray-500 dark:border-gray-700">
